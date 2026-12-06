@@ -140,11 +140,13 @@ kbd {
   position: relative;
   display: grid;
   --stops: 6; /* number of stops in about.md */
+  --end-gap: 2rem; /* last stop (B.S.) sits right by the 2021 terminal */
   grid-template-columns: repeat(var(--stops), minmax(0, 1fr));
   margin: 0;
-  /* Extra half column on each side, so terminal-to-dot equals dot-to-dot:
-     the space between the terminals splits into --stops + 1 equal gaps. */
-  padding: 0 calc(var(--pill) + (100% - 2 * var(--pill)) / (2 * (var(--stops) + 1)));
+  /* Each stop is shifted half a column right (see .stop), so its dot sits
+     on its column's right edge: Now-to-dot and dot-to-dot are all one
+     column wide, and the last dot ends --end-gap before 2021. */
+  padding: 0 calc(var(--pill) + var(--end-gap)) 0 var(--pill);
   list-style: none;
 }
 
@@ -187,6 +189,7 @@ kbd {
   align-items: center;
   margin: 0;
   padding: var(--name-h) 0 0;
+  translate: 50% 0;
 }
 
 .stop-name {
@@ -361,7 +364,11 @@ kbd {
     box-sizing: border-box;
     height: 7rem;
     padding: 0 0 0 3rem;
+    translate: none;
   }
+
+  /* Last stop (B.S.) stays close to the 2021 terminal */
+  .stop:last-child { height: auto; }
 
   .stop-name {
     position: static;
