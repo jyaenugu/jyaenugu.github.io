@@ -21,7 +21,7 @@ title: Ask
   <p class="ask-intro">Please write in Korean or English.</p>
   <p class="ask-intro">
     Don't need to stay anonymous? Just email me at
-    <a href="mailto:jyaenugu@gmail.com">jyaenugu@gmail.com</a>.
+    <a href="mailto:jyaenugu@naver.com">jyaenugu@naver.com</a>.
   </p>
 
   <form class="ask-form" id="ask-form" novalidate>
