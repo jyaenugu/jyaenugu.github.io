@@ -42,6 +42,7 @@ order: 1
       <div class="stop-info">
         <span class="stop-date">2025.06&nbsp;– 2025.08</span>
         <strong>Research Intern</strong>
+        <span>Drug Side Effect Prediction</span>
       </div>
     </li>
 
@@ -60,6 +61,7 @@ order: 1
       <div class="stop-info">
         <span class="stop-date">2023.01&nbsp;– 2025.12</span>
         <strong>Undergraduate Researcher</strong>
+        <span>FPGA Design</span>
       </div>
     </li>
 
