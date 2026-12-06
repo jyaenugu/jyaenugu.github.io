@@ -29,7 +29,6 @@ order: 1
           <circle class="train-wheel" cx="51" cy="26" r="3" />
         </svg>
       </span>
-      <div class="stop-name"><span class="stop-place">South Korea</span></div>
       <span class="stop-dot"></span>
       <div class="stop-info">
         <span class="stop-date">2026.03&nbsp;– now</span>
@@ -65,7 +64,6 @@ order: 1
     </li>
 
     <li class="stop">
-      <div class="stop-name"><span class="stop-place">South Korea</span></div>
       <span class="stop-dot"></span>
       <div class="stop-info">
         <span class="stop-date">2021.03&nbsp;– 2026.02</span>
