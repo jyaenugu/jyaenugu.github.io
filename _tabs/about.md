@@ -6,11 +6,13 @@ order: 1
 
 ## Timeline
 
+<!-- Newest on the left. Research topics are small stops after M.S.;
+     B.S. sits in the last column, right by the 2021 terminal. -->
 <div class="metro" markdown="0">
   <span class="metro-terminal metro-start">Now</span>
   <ol class="metro-stops">
 
-    <li class="stop stop-current">
+    <li class="stop stop-minor stop-current">
       <span class="metro-train" role="img" aria-label="Train leaving the current stop, heading toward now">
         <svg viewBox="0 0 84 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <g class="train-speed">
@@ -31,13 +33,45 @@ order: 1
       </span>
       <span class="stop-dot"></span>
       <div class="stop-info">
+        <span class="stop-date">2026.09&nbsp;– now</span>
+        <strong>Protein Generation</strong>
+      </div>
+    </li>
+
+    <li class="stop stop-minor">
+      <span class="stop-dot"></span>
+      <div class="stop-info">
+        <span class="stop-date">2026.08</span>
+        <strong>Protein Structure Prediction</strong>
+      </div>
+    </li>
+
+    <li class="stop stop-minor">
+      <span class="stop-dot"></span>
+      <div class="stop-info">
+        <span class="stop-date">2026.06</span>
+        <strong>Generative Models</strong>
+      </div>
+    </li>
+
+    <li class="stop stop-minor">
+      <span class="stop-dot"></span>
+      <div class="stop-info">
+        <span class="stop-date">2026.03</span>
+        <strong>Drug–Target Affinity &amp; GNNs</strong>
+      </div>
+    </li>
+
+    <li class="stop">
+      <span class="stop-dot"></span>
+      <div class="stop-info">
         <span class="stop-date">2026.03&nbsp;– now</span>
         <strong>M.S. Student</strong>
         <span>Department of AI</span>
       </div>
     </li>
 
-    <li class="stop">
+    <li class="stop stop-far">
       <span class="stop-dot"></span>
       <div class="stop-info">
         <span class="stop-date">2021.03&nbsp;– 2026.02</span>
@@ -48,35 +82,4 @@ order: 1
 
   </ol>
   <span class="metro-terminal metro-end">2021</span>
-</div>
-
-## Research Path
-
-<!-- Thin wavy branch line, oldest at the bottom right, newest at the top
-     left. Rows are 64px (y = 32 + 64*row). The SVG spans --x0 … --x0+--span
-     (see .path in the SCSS) and each stop sits at --f of that span, so the
-     bottom label ends as far from the right edge as the top dot is from the
-     left. Adding a stop means new --f values and a new SVG path. -->
-<div class="path" markdown="0">
-  <svg class="path-line" viewBox="0 0 100 256" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M100 246 V224 C100 192 66.67 192 66.67 160 C66.67 128 33.33 128 33.33 96 C33.33 64 0 64 0 32 V10" />
-  </svg>
-  <ol class="path-stops">
-    <li class="path-now" style="--f: 0">
-      <span class="path-dot"></span>
-      <div class="path-info"><span class="path-date">2026.09&nbsp;– now</span><strong>Protein Generation</strong></div>
-    </li>
-    <li style="--f: 0.3333">
-      <span class="path-dot"></span>
-      <div class="path-info"><span class="path-date">2026.08</span><strong>Protein Structure Prediction</strong></div>
-    </li>
-    <li style="--f: 0.6667">
-      <span class="path-dot"></span>
-      <div class="path-info"><span class="path-date">2026.06</span><strong>Generative Models</strong></div>
-    </li>
-    <li style="--f: 1">
-      <span class="path-dot"></span>
-      <div class="path-info"><span class="path-date">2026.03</span><strong>Drug–Target Affinity &amp; GNNs</strong></div>
-    </li>
-  </ol>
 </div>
