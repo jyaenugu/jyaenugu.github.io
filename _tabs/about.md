@@ -6,9 +6,8 @@ order: 1
 
 ## Timeline
 
-<!-- Newest on the left. Research topics and the leave of absence are
-     small stops; degrees are big ones. One stop per grid column: adding or
-     removing a stop means updating --stops on .metro-stops in the SCSS. -->
+<!-- One stop per grid column: adding or removing a stop means updating
+     --stops on .metro-stops in the SCSS. -->
 <div class="metro" markdown="0">
   <span class="metro-terminal metro-start">Now</span>
   <ol class="metro-stops">
@@ -34,55 +33,11 @@ order: 1
       </span>
       <span class="stop-dot"></span>
       <div class="stop-info">
-        <span class="stop-date">2026.09&nbsp;– now</span>
-        <strong>Protein Generation</strong>
-      </div>
-    </li>
-
-    <li class="stop stop-minor">
-      <span class="stop-dot"></span>
-      <div class="stop-info">
-        <span class="stop-date">2026.06</span>
-        <strong>Generative Models</strong>
-      </div>
-    </li>
-
-    <li class="stop stop-minor">
-      <span class="stop-dot"></span>
-      <div class="stop-info">
-        <span class="stop-date">2026.03</span>
-        <strong>Drug–Target Affinity &amp; GNNs</strong>
-      </div>
-    </li>
-
-    <li class="stop">
-      <span class="stop-dot"></span>
-      <div class="stop-info">
-        <span class="stop-date">2026.03&nbsp;– now</span>
-        <strong>M.S. Student</strong>
-        <span>Department of AI</span>
-      </div>
-    </li>
-
-    <li class="stop stop-minor">
-      <span class="stop-dot"></span>
-      <div class="stop-info">
-        <span class="stop-date">2024.03&nbsp;– 2025.02</span>
-        <strong>Leave of Absence</strong>
-        <span>Completed a first EP</span>
-        <span>[누의공과]</span>
-      </div>
-    </li>
-
-    <li class="stop">
-      <span class="stop-dot"></span>
-      <div class="stop-info">
-        <span class="stop-date">2021.03&nbsp;– 2026.02</span>
-        <strong>B.S.</strong>
-        <span>Division of Software</span>
+        <span class="stop-date">2027.01</span>
+        <strong>Blog Start</strong>
       </div>
     </li>
 
   </ol>
-  <span class="metro-terminal metro-end">2021</span>
+  <span class="metro-terminal metro-end">Start</span>
 </div>
