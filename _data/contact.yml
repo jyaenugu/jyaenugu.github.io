@@ -1,9 +1,5 @@
 #  The contact options.
 
-- type: github
-  icon: "fab fa-github"
-  url: "https://github.com/jyaenugu"
-
 - type: instagram
   icon: "fab fa-instagram"
   url: "https://www.instagram.com/icantquit_official"
