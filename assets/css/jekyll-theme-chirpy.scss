@@ -266,6 +266,12 @@ kbd {
   color: var(--heading-color);
 }
 
+/* Degrees: whole block bold and dark, department included */
+.stop:not(.stop-minor) .stop-info {
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
 /* Small stops read lighter, so the degrees stand out */
 .stop-minor .stop-info strong {
   font-weight: 500;
