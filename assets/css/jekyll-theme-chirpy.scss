@@ -266,6 +266,17 @@ kbd {
   color: var(--heading-color);
 }
 
+/* Small stops read lighter, so the degrees stand out */
+.stop-minor .stop-info strong {
+  font-weight: 500;
+  color: var(--text-muted-color);
+}
+
+.stop-minor .stop-date {
+  color: var(--text-muted-color);
+  background: rgba(245, 180, 0, 0.12);
+}
+
 .stop-date {
   margin-bottom: 0.25rem;
   padding: 0.05rem 0.3rem;
