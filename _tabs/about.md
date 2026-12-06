@@ -11,7 +11,7 @@ order: 1
   <ol class="metro-stops">
 
     <li class="stop stop-current">
-      <span class="metro-train" role="img" aria-label="Train leaving Graduate School, heading toward now">
+      <span class="metro-train" role="img" aria-label="Train leaving the current stop, heading toward now">
         <svg viewBox="0 0 84 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <g class="train-speed">
             <line x1="68" y1="9" x2="82" y2="9" />
@@ -29,13 +29,12 @@ order: 1
           <circle class="train-wheel" cx="51" cy="26" r="3" />
         </svg>
       </span>
-      <div class="stop-name">Graduate School <span class="stop-place">South Korea</span></div>
+      <div class="stop-name"><span class="stop-place">South Korea</span></div>
       <span class="stop-dot"></span>
       <div class="stop-info">
         <span class="stop-date">2026.03&nbsp;– now</span>
         <strong>M.S. Student</strong>
         <span>Department of AI</span>
-        
       </div>
     </li>
 
@@ -44,8 +43,6 @@ order: 1
       <div class="stop-info">
         <span class="stop-date">2025.06&nbsp;– 2025.08</span>
         <strong>Research Intern</strong>
-        <span>Research Lab</span>
-        
       </div>
     </li>
 
@@ -63,14 +60,12 @@ order: 1
       <span class="stop-dot"></span>
       <div class="stop-info">
         <span class="stop-date">2023.01&nbsp;– 2025.12</span>
-        <strong>Undergraduate Research Trainee</strong>
-        <span>Research Lab</span>
-        
+        <strong>Undergraduate Researcher</strong>
       </div>
     </li>
 
     <li class="stop">
-      <div class="stop-name">University <span class="stop-place">South Korea</span></div>
+      <div class="stop-name"><span class="stop-place">South Korea</span></div>
       <span class="stop-dot"></span>
       <div class="stop-info">
         <span class="stop-date">2021.03&nbsp;– 2026.02</span>

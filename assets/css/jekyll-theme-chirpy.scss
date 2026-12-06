@@ -223,7 +223,7 @@ kbd {
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
 }
 
-/* "You are here": Graduate School dot, filled yellow, with one slow soft glow */
+/* "You are here": current stop dot, filled yellow, with one slow soft glow */
 .stop-current .stop-dot {
   border-color: #222;
   background: var(--metro-yellow);
@@ -267,7 +267,7 @@ kbd {
   border-radius: 4px;
 }
 
-/* Yellow train that just left Graduate School, heading toward "Now" (nose = direction) */
+/* Yellow train that just left the current stop, heading toward "Now" (nose = direction) */
 .metro-train {
   position: absolute;
   z-index: 2;
