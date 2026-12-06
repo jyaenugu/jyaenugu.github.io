@@ -139,11 +139,12 @@ kbd {
   --dot: 26px;
   position: relative;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  --stops: 6; /* number of stops in about.md */
+  grid-template-columns: repeat(var(--stops), minmax(0, 1fr));
   margin: 0;
   /* Extra half column on each side, so terminal-to-dot equals dot-to-dot:
-     the space between the terminals splits into 8 equal gaps. */
-  padding: 0 calc(var(--pill) + (100% - 2 * var(--pill)) / 16);
+     the space between the terminals splits into --stops + 1 equal gaps. */
+  padding: 0 calc(var(--pill) + (100% - 2 * var(--pill)) / (2 * (var(--stops) + 1)));
   list-style: none;
 }
 

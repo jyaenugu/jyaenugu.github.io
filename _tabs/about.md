@@ -7,7 +7,8 @@ order: 1
 ## Timeline
 
 <!-- Newest on the left. Research topics and the leave of absence are
-     small stops; degrees are big ones. One stop per grid column. -->
+     small stops; degrees are big ones. One stop per grid column: adding or
+     removing a stop means updating --stops on .metro-stops in the SCSS. -->
 <div class="metro" markdown="0">
   <span class="metro-terminal metro-start">Now</span>
   <ol class="metro-stops">
@@ -35,14 +36,6 @@ order: 1
       <div class="stop-info">
         <span class="stop-date">2026.09&nbsp;– now</span>
         <strong>Protein Generation</strong>
-      </div>
-    </li>
-
-    <li class="stop stop-minor">
-      <span class="stop-dot"></span>
-      <div class="stop-info">
-        <span class="stop-date">2026.08</span>
-        <strong>Protein Structure Prediction</strong>
       </div>
     </li>
 
