@@ -7,8 +7,9 @@ order: 1
 ## Timeline
 
 <!-- One stop per grid column: adding or removing a stop means updating
-     --stops on .metro-stops in the SCSS. -->
-<div class="metro" markdown="0">
+     --stops on .metro in the SCSS. -->
+<div class="metro-wrap" markdown="0">
+<div class="metro">
   <span class="metro-terminal metro-start">Now</span>
   <ol class="metro-stops">
 
@@ -40,4 +41,5 @@ order: 1
 
   </ol>
   <span class="metro-terminal metro-end">Start</span>
+</div>
 </div>

@@ -127,10 +127,18 @@ kbd {
   --metro-dot: #fff;
 }
 
+/* The wrapper is the size container, so the line itself can stay short */
+.metro-wrap {
+  container-type: inline-size;
+}
+
 .metro {
   --pill: 3.5rem; /* width of the Now / Start terminals */
-  container-type: inline-size;
+  --stops: 1; /* number of stops in about.md */
+  --stop-w: 11rem; /* line length per stop: few stops keep the line short */
+  --end-gap: 2rem; /* last stop sits right by the end terminal */
   position: relative;
+  max-width: calc(var(--stops) * var(--stop-w) + 2 * var(--pill) + var(--end-gap));
   margin: 1.5rem 0 2rem;
 }
 
@@ -139,8 +147,6 @@ kbd {
   --dot: 26px;
   position: relative;
   display: grid;
-  --stops: 1; /* number of stops in about.md */
-  --end-gap: 2rem; /* last stop sits right by the end terminal */
   grid-template-columns: repeat(var(--stops), minmax(0, 1fr));
   margin: 0;
   /* Each stop is shifted half a column right (see .stop), so its dot sits
