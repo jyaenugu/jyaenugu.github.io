@@ -128,6 +128,7 @@ kbd {
 }
 
 .metro {
+  --pill: 3.5rem; /* width of the Now / 2021 terminals */
   container-type: inline-size;
   position: relative;
   margin: 1.5rem 0 2rem;
@@ -140,12 +141,11 @@ kbd {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   margin: 0;
-  padding: 0 3rem 0 4.5rem;
+  /* Extra half column on each side, so terminal-to-dot equals dot-to-dot:
+     the space between the terminals splits into 8 equal gaps. */
+  padding: 0 calc(var(--pill) + (100% - 2 * var(--pill)) / 16);
   list-style: none;
 }
-
-/* Pushed to the last column, leaving a gap of line before it */
-.stop-far { grid-column: -2; }
 
 /* The line itself */
 .metro-stops::before {
@@ -164,7 +164,10 @@ kbd {
   z-index: 2;
   top: calc(2.5rem + 13px); /* matches --name-h on .metro-stops */
   transform: translateY(-50%);
-  padding: 0.1rem 0.65rem;
+  box-sizing: border-box;
+  width: var(--pill);
+  padding: 0.1rem 0;
+  text-align: center;
   font-size: 0.8rem;
   font-weight: 700;
   color: #3a2a00;
@@ -351,9 +354,12 @@ kbd {
     bottom: 0;
   }
 
+  /* Fixed height (fits the tallest stop) keeps the dots evenly spaced */
   .stop {
     display: block;
-    padding: 0 0 1.75rem 3rem;
+    box-sizing: border-box;
+    height: 7rem;
+    padding: 0 0 0 3rem;
   }
 
   .stop-name {

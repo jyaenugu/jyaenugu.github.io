@@ -6,8 +6,8 @@ order: 1
 
 ## Timeline
 
-<!-- Newest on the left. Research topics are small stops after M.S.;
-     B.S. sits in the last column, right by the 2021 terminal. -->
+<!-- Newest on the left. Research topics and the leave of absence are
+     small stops; degrees are big ones. One stop per grid column. -->
 <div class="metro" markdown="0">
   <span class="metro-terminal metro-start">Now</span>
   <ol class="metro-stops">
@@ -71,7 +71,17 @@ order: 1
       </div>
     </li>
 
-    <li class="stop stop-far">
+    <li class="stop stop-minor">
+      <span class="stop-dot"></span>
+      <div class="stop-info">
+        <span class="stop-date">2024.03&nbsp;– 2025.02</span>
+        <strong>Leave of Absence</strong>
+        <span>Completed a first EP</span>
+        <span>[누의공과]</span>
+      </div>
+    </li>
+
+    <li class="stop">
       <span class="stop-dot"></span>
       <div class="stop-info">
         <span class="stop-date">2021.03&nbsp;– 2026.02</span>
