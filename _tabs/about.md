@@ -40,34 +40,6 @@ order: 1
     <li class="stop">
       <span class="stop-dot"></span>
       <div class="stop-info">
-        <span class="stop-date">2025.06&nbsp;– 2025.08</span>
-        <strong>Research Intern</strong>
-        <span>Drug Side Effect Prediction</span>
-      </div>
-    </li>
-
-    <li class="stop stop-minor">
-      <div class="stop-name">Leave of Absence</div>
-      <span class="stop-dot"></span>
-      <div class="stop-info">
-        <span class="stop-date">2024.03&nbsp;– 2025.02</span>
-        <span>Completed a<br>first EP</span>
-        <span>[누의공과]</span>
-      </div>
-    </li>
-
-    <li class="stop">
-      <span class="stop-dot"></span>
-      <div class="stop-info">
-        <span class="stop-date">2023.01&nbsp;– 2025.12</span>
-        <strong>Undergraduate Researcher</strong>
-        <span>FPGA Design</span>
-      </div>
-    </li>
-
-    <li class="stop">
-      <span class="stop-dot"></span>
-      <div class="stop-info">
         <span class="stop-date">2021.03&nbsp;– 2026.02</span>
         <strong>B.S.</strong>
         <span>Division of Software</span>
@@ -108,8 +80,3 @@ order: 1
     </li>
   </ol>
 </div>
-
-## Language
-
-- **Korean** — Native
-- **English** — IELTS 7.0 (Dec 2024)
