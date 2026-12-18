@@ -1,0 +1,123 @@
+# frozen_string_literal: true
+
+# Korean and English versions of the site, switched with the 한국어 | English
+# bar at the bottom of the sidebar.
+#
+# A page under /en/ is the English version of the page at the same address
+# without /en (/en/posts/x/ and /posts/x/). For posts, the same file name in
+# _en_posts/ is all it takes. English series pages are made here, from the
+# *_en texts in _data/study.yml and _data/thought.yml.
+
+module Translations
+  GROUPS = { "study" => "Study Series", "thought" => "Thought Series" }.freeze
+
+  class << self
+    attr_accessor :by_url
+  end
+
+  class Generator < Jekyll::Generator
+    def generate(site)
+      GROUPS.each do |group, name|
+        site.data[group].each do |s|
+          page = Jekyll::PageWithoutAFile.new(site, site.source, "en/#{group}/#{s["slug"]}", "index.html")
+          page.content = %({% include series-posts.html group="#{group}" name="#{name}" %})
+          page.data.merge!(
+            "layout" => "page", "lang" => "en", "locale" => "en_US", "series" => s["slug"],
+            "title" => s["title_en"] || s["title"], "description" => s["desc_en"] || s["desc"]
+          )
+          site.pages << page
+        end
+      end
+
+      # English posts belong to the same series as the Korean ones.
+      korean = site.posts.docs.to_h { |p| [p.basename, p] }
+      site.collections["en_posts"].docs.each do |post|
+        original = korean[post.basename]
+        if original
+          post.data["series"] = original.data["series"]
+        else
+          Jekyll.logger.warn "Translations:", "no Korean post named #{post.basename}"
+        end
+      end
+    end
+  end
+
+  def self.pair(site)
+    self.by_url = (site.pages + site.documents).to_h { |p| [p.url, p] }
+    by_url.each do |url, en|
+      next unless url.start_with?("/en/") && url.end_with?("/")
+
+      ko = by_url[url.delete_prefix("/en")]
+      next unless ko
+
+      ko.data["translation"] = en.data["translation"] = { "ko" => ko.url, "en" => url }
+    end
+  end
+
+  def self.finish(page)
+    return unless page.output&.include?('id="sidebar"')
+
+    to_english(page) if page.data["lang"] == "en"
+    bar = toggle(page)
+    return if page.output.sub!('<div class="sidebar-bottom') { |bottom| bar + bottom }
+
+    Jekyll.logger.warn "Translations:", "no place for the language bar in #{page.url}"
+  end
+
+  def self.toggle(page)
+    base = page.site.config["baseurl"]
+    pair = page.data["translation"]
+    if page.data["lang"] == "en"
+      url = pair ? pair["ko"] : "/"
+      %(<a class="lang-toggle" lang="ko" hreflang="ko" href="#{base}#{url}" aria-label="한국어로 보기" title="한국어로 보기"><span>한국어</span><span class="on">English</span></a>)
+    else
+      is_post = page.respond_to?(:collection) && page.collection.label == "posts"
+      url = pair ? pair["en"] : "/en/#{"#korean-only" if is_post}"
+      %(<a class="lang-toggle" lang="en" hreflang="en" href="#{base}#{url}" aria-label="Read in English" title="Read in English"><span class="on">한국어</span><span>English</span></a>)
+    end
+  end
+
+  # The theme only knows one language per site: swap in the English names,
+  # links, post lists and search on the finished page.
+  def self.to_english(page)
+    config = page.site.config
+    head, body = page.output.split("<body", 2)
+    return unless body
+
+    names = { config["title"] => config["title_en"], config["tagline"] => config["tagline_en"] }
+    names.each do |ko, en|
+      head = head.gsub(ko, en)
+      body = body.gsub(/(class="site-(?:title|subtitle)[^>]*>|id="topbar-title">)\s*#{Regexp.escape(ko)}/) { $1 + en }
+    end
+
+    body = body.gsub(/<section id="access-lastmod">.*?<\/section>/m) { |list| recent(page.site, list) }
+    body = body.gsub(/<section>\s*<h2 class="panel-heading">(?:(?!<\/section>).)*post-tag.*?<\/section>/m, "")
+    body = body.gsub("/assets/js/data/search.json", "/en/search.json")
+
+    root = /(?:#{Regexp.escape(config["url"])})?#{Regexp.escape(config["baseurl"].to_s)}/
+    body = body.gsub(/href="#{root}(\/[^"#]*)/) do |link|
+      by_url.key?("/en#{$1}") ? %(href="#{config["baseurl"]}/en#{$1}) : link
+    end
+    body = body.gsub(/<li class="nav-item">(\s*<a href="#{Regexp.escape("#{config["baseurl"]}#{page.url}")}")/) do
+      %(<li class="nav-item active">#{$1})
+    end
+
+    # The theme's home layout lists Korean posts only; en/index.html has the cards.
+    body = body.sub(/<div id="post-list"[^>]*>/) { |list| list + page.content } if page.url == "/en/"
+
+    page.output = "#{head}<body#{body}"
+  end
+
+  def self.recent(site, list)
+    posts = site.collections["en_posts"].docs.sort_by(&:date).reverse.first(5)
+    return "" if posts.empty?
+
+    items = posts.map do |p|
+      %(<li class="text-truncate lh-lg"><a href="#{site.config["baseurl"]}#{p.url}">#{CGI.escapeHTML(p.data["title"])}</a></li>)
+    end
+    list.sub(/(<ul[^>]*>).*<\/ul>/m) { "#{$1}#{items.join}</ul>" }
+  end
+end
+
+Jekyll::Hooks.register(:site, :pre_render) { |site| Translations.pair(site) }
+Jekyll::Hooks.register(%i[pages documents], :post_render) { |page| Translations.finish(page) }

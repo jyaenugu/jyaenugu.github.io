@@ -1,0 +1,23 @@
+<!-- One series page: intro from _data/<group>.yml, then its posts, newest first.
+     Use: include series-posts.html group="study" name="Study Series" -->
+{%- assign s = site.data[include.group] | where: 'slug', page.series | first -%}
+{%- assign all_posts = site.posts -%}
+{%- if page.lang == 'en' -%}{%- assign all_posts = site.en_posts | sort: 'date' | reverse -%}{%- endif -%}
+{%- assign posts = all_posts | where: 'series', page.series -%}
+<div class="study-head">
+  <p class="study-desc">{% if page.lang == 'en' %}{{ s.desc_en | default: s.desc }}{% else %}{{ s.desc }}{% endif %}</p>
+  <p class="study-topics">{% if page.lang == 'en' %}{{ s.topics_en | default: s.topics }}{% else %}{{ s.topics }}{% endif %}</p>
+</div>
+{% if posts.size > 0 %}
+<ul class="study-posts">
+  {%- for post in posts -%}
+    <li>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+    </li>
+  {%- endfor -%}
+</ul>
+{% else %}
+<p class="study-empty">{% if page.lang == 'en' %}No posts in English here yet.{% else %}아직 글이 없어요. 준비 중입니다.{% endif %}</p>
+{% endif %}
+<p class="study-back"><a href="{{ include.group | prepend: '/' | append: '/' | relative_url }}">← {{ include.name }}</a></p>

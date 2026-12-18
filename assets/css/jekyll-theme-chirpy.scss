@@ -1,0 +1,810 @@
+---
+---
+
+@use "main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}";
+
+/* append your custom style below */
+
+#sidebar {
+  background-color: #eab308 !important;
+}
+
+/* Title + tagline + menu text in gray */
+#sidebar .site-title,
+#sidebar .site-subtitle,
+#sidebar .nav-link {
+  color: #4a4a4a !important;
+}
+
+/* Tagline upright, not italic */
+#sidebar .site-subtitle {
+  font-style: normal !important;
+}
+
+/* Motto under the tagline. Lives here, not in `tagline`, so it stays out of the
+   SEO title that jekyll-seo-tag builds from that field. */
+#sidebar .site-subtitle::after {
+  content: "Decoding dreams into reality";
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.85em;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+/* Keep the menu icons white */
+#sidebar .nav-link i {
+  color: #fff !important;
+}
+
+/* The mode-toggle button is also a .nav-link — keep its icon visible (not white) */
+#sidebar #mode-toggle i {
+  color: #4a4a4a !important;
+}
+
+/* Remove the avatar circle entirely */
+#sidebar #avatar,
+#sidebar .profile-wrapper #avatar {
+  display: none !important;
+}
+
+/* Profile picture removed — pull the title/nav up a bit */
+#sidebar .profile-wrapper {
+  margin-top: 1.5rem !important;
+}
+
+/* Center the name under the title. Chirpy pads the left side more than the
+   right, so even that out or the block sits off-center. */
+#sidebar .profile-wrapper {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  text-align: center;
+}
+
+#sidebar .site-title {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---- Dark mode: deeper gold + everything white for contrast ---- */
+html[data-bs-theme="dark"] #sidebar {
+  background-color: #1e4d40 !important; /* dark money-green (₩10,000 note) */
+}
+
+html[data-bs-theme="dark"] #sidebar .site-title,
+html[data-bs-theme="dark"] #sidebar .site-subtitle,
+html[data-bs-theme="dark"] #sidebar .nav-link,
+html[data-bs-theme="dark"] #sidebar .nav-link i,
+html[data-bs-theme="dark"] #sidebar #mode-toggle i,
+html[data-bs-theme="dark"] #sidebar .sidebar-bottom a i {
+  color: #fff !important;
+}
+
+/* Right panel separator */
+#panel-wrapper {
+  border-left: 1px solid #d1d5db;
+}
+
+/* Editorial serif typeface (Lora for Latin, Noto Serif KR for Korean) */
+:root {
+  --bs-body-font-family: "Lora", "Noto Serif KR", Georgia, serif;
+}
+
+body {
+  font-family: "Lora", "Noto Serif KR", Georgia, serif;
+}
+
+/* Headings + titles use the same serif (Chirpy hardcodes Lato here) */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.post-title,
+header .post-desc {
+  font-family: "Lora", "Noto Serif KR", Georgia, serif !important;
+}
+
+/* Unify the remaining UI bits too (Chirpy hardcodes Lato / Source Sans Pro).
+   Icon fonts (.fa*) and code/monospace are intentionally left untouched. */
+:root {
+  --bs-font-sans-serif: "Lora", "Noto Serif KR", Georgia, serif;
+}
+
+.pagination,
+#topbar-title,
+#toc-bar .label,
+#search-results a,
+#toc,
+#toc .toc-link,
+#toc-popup,
+#toc-popup .header .label,
+#toc-popup #toc-popup-content,
+#toc-solo-trigger .label,
+#notification .toast-body,
+#archives .date.day,
+kbd {
+  font-family: "Lora", "Noto Serif KR", Georgia, serif !important;
+}
+
+/* ---- About: timeline drawn as a subway line map ----
+   Wide: one horizontal line, station names slanted above, details below.
+   Narrow (container < 720px): the same line, smaller. */
+:root {
+  --metro-yellow: #f5b400;
+  --metro-ring: #222;
+  --metro-dot: #fff;
+}
+
+/* The wrapper is the size container, so the line itself can stay short */
+.metro-wrap {
+  container-type: inline-size;
+}
+
+.metro {
+  --pill: 3.5rem; /* width of the Now / Start terminals */
+  --stops: 1; /* number of stops in _includes/metro.html */
+  --stop-w: 11rem; /* line length per stop: few stops keep the line short */
+  --end-gap: 2rem; /* last stop sits right by the end terminal */
+  position: relative;
+  max-width: calc(var(--stops) * var(--stop-w) + 2 * var(--pill) + var(--end-gap));
+  margin: 1.5rem 0 2rem;
+}
+
+.metro-stops {
+  --name-h: 2.5rem; /* room for the train above the line */
+  --dot: 26px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--stops), minmax(0, 1fr));
+  margin: 0;
+  /* Each stop is shifted half a column right (see .stop), so its dot sits
+     on its column's right edge: Now-to-dot and dot-to-dot are all one
+     column wide, and the last dot ends --end-gap before the end terminal. */
+  padding: 0 calc(var(--pill) + var(--end-gap)) 0 var(--pill);
+  list-style: none;
+}
+
+/* The line itself */
+.metro-stops::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--name-h) + var(--dot) / 2 - 5px);
+  left: 1rem;
+  right: 1rem;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--metro-yellow);
+}
+
+.metro-terminal {
+  position: absolute;
+  z-index: 2;
+  top: calc(2.5rem + 13px); /* matches --name-h on .metro-stops */
+  transform: translateY(-50%);
+  box-sizing: border-box;
+  width: var(--pill);
+  padding: 0.1rem 0;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #3a2a00;
+  background: var(--metro-yellow);
+  border: 2px solid var(--main-bg);
+  border-radius: 999px;
+}
+
+.metro-start { left: 0; }
+.metro-end { right: 0; }
+
+.stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: var(--name-h) 0 0;
+  translate: 50% 0;
+}
+
+.stop-name {
+  position: absolute;
+  left: calc(50% - 0.35rem);
+  bottom: calc(100% - var(--name-h) + 0.5rem);
+  transform-origin: left bottom;
+  transform: rotate(-40deg);
+  white-space: nowrap;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+
+/* Transfer-station style dot */
+.stop-dot {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  border: 5px solid var(--metro-ring);
+  background: var(--metro-dot);
+}
+
+/* Ordinary small station */
+.stop-minor .stop-name {
+  font-weight: 500;
+  font-style: italic;
+  color: var(--text-muted-color);
+}
+
+.stop-minor .stop-dot {
+  width: 14px;
+  height: 14px;
+  margin: 6px 0;
+  border: 3px solid #fff;
+  background: var(--metro-yellow);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+/* "You are here": current stop dot, filled yellow, with one slow soft glow */
+.stop-current .stop-dot {
+  border-color: #222;
+  background: var(--metro-yellow);
+  animation: metro-glow 6s ease-in-out infinite;
+}
+
+@keyframes metro-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 180, 0, 0.7); }
+  50% { box-shadow: 0 0 14px 6px rgba(245, 180, 0, 0.65); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stop-current .stop-dot { animation: none; }
+}
+
+.stop-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  margin-top: 0.75rem;
+  padding: 0 0.15rem;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--text-muted-color);
+}
+
+.stop-info strong {
+  color: var(--heading-color);
+}
+
+/* Degrees: whole block bold and dark, department included */
+.stop:not(.stop-minor) .stop-info {
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+/* Small stops read lighter, so the degrees stand out */
+.stop-minor .stop-info strong {
+  font-weight: 500;
+  color: var(--text-muted-color);
+}
+
+.stop-minor .stop-date {
+  color: var(--text-muted-color);
+  background: rgba(245, 180, 0, 0.12);
+}
+
+.stop-date {
+  margin-bottom: 0.25rem;
+  padding: 0.05rem 0.3rem;
+  font-size: 0.84rem;
+  white-space: normal;
+  width: min-content; /* wide: "start –" over "end" */
+  color: var(--heading-color);
+  background: rgba(245, 180, 0, 0.22);
+  border-radius: 4px;
+}
+
+/* Yellow train that just left the current stop, heading toward "Now" (nose = direction) */
+.metro-train {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--name-h) + 13px - 26px);
+  right: calc(50% + 17px);
+  width: 64px;
+  height: 23px;
+  animation: train-bob 1.2s ease-in-out infinite;
+}
+
+.metro-train svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.train-body {
+  fill: var(--metro-yellow);
+  stroke: #222;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.train-glass { fill: #2f3b48; }
+.train-stripe { fill: #fff; }
+.train-light { fill: #fffbe6; stroke: #222; stroke-width: 0.6; }
+.train-wheel { fill: #222; }
+
+.train-speed line {
+  stroke: var(--text-muted-color);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 6 4;
+  animation: train-speed 0.6s linear infinite;
+}
+
+@keyframes train-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -1px; }
+}
+
+@keyframes train-speed {
+  to { stroke-dashoffset: -10; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metro-train,
+  .train-speed line { animation: none; }
+}
+
+/* ---- Narrow: the same horizontal line, smaller ----
+   Fits about three stops on a phone; with more, raise this again. */
+@container (max-width: 720px) {
+  .metro {
+    --pill: 2.9rem;
+    --stop-w: 7.5rem;
+    --end-gap: 1.5rem;
+  }
+
+  .metro-stops { --name-h: 1.6rem; }
+
+  .metro-stops::before {
+    top: calc(var(--name-h) + var(--dot) / 2 - 4px);
+    height: 8px;
+  }
+
+  .metro-terminal {
+    top: calc(1.6rem + 13px); /* matches --name-h above */
+    font-size: 0.7rem;
+  }
+
+  .metro-train {
+    top: calc(var(--name-h) + 13px - 19px);
+    right: calc(50% + 14px);
+    width: 46px;
+    height: 16.5px;
+  }
+
+  .stop-info {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+  }
+
+  .stop-date {
+    margin-bottom: 0.1rem;
+    font-size: 0.78rem;
+  }
+}
+
+.nowrap { white-space: nowrap; }
+
+/* ---- Series lists: plain, like a table of contents (no boxes or badges) ---- */
+.content .study-list,
+.content .study-posts {
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+  word-break: keep-all;
+}
+
+.study-card {
+  position: relative; /* the title link stretches over the whole entry */
+  margin: 0;
+  padding: 1.4rem 0 1.5rem;
+  border-top: 1px solid var(--text-muted-color);
+}
+
+.content .study-card .study-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--heading-color) !important;
+  border-bottom: 0;
+  text-decoration: none;
+}
+
+.study-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Highlighter in the sidebar yellow (#eab308), drawn with a worn marker: ragged
+   ends (in em, so long and short titles match). Darker on hover; the letters keep their color. */
+.study-title span {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.study-title span::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.04em -0.45em 0;
+  background: rgba(234, 179, 8, 0.55);
+  clip-path: polygon(
+    0.28em 6%, 30% 2%, 65% 5%, calc(100% - 0.1em) 0,
+    calc(100% - 0.22em) 16%, calc(100% - 0.02em) 30%, calc(100% - 0.26em) 47%,
+    calc(100% - 0.08em) 62%, calc(100% - 0.34em) 80%, calc(100% - 0.25em) 95%,
+    60% 98%, 25% 95%, 0.06em 100%,
+    0.2em 82%, 0 66%, 0.22em 50%, 0.08em 34%, 0.3em 20%
+  );
+  transition: background-color 0.15s;
+}
+
+.study-card:hover .study-title span::before,
+.study-title:focus-visible span::before {
+  background: rgba(234, 179, 8, 0.9);
+}
+
+.content .study-card a.study-title:hover {
+  color: var(--heading-color) !important;
+  border-bottom: 0;
+}
+
+/* Every other link: a yellow marker on hover instead of Chirpy's red */
+#main-wrapper :is(.content, .post-meta, .post-tail-wrapper, .post-edit, #breadcrumb, #access-lastmod, #page-category, #page-tag, #search-results, footer) a:not(.img-link):not(.study-title):hover {
+  color: var(--heading-color) !important;
+  border-bottom-color: #eab308;
+  background: linear-gradient(transparent 55%, rgba(234, 179, 8, 0.4) 55%);
+}
+
+.content .study-desc { margin: 0.35rem 0 0.5rem; }
+
+.content .study-topics {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted-color);
+}
+
+.study-count { margin-left: 0.75rem; }
+
+.study-empty,
+.study-posts time {
+  font-size: 0.85rem;
+  color: var(--text-muted-color);
+}
+
+.study-empty { margin-top: 2rem; }
+
+.study-posts li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--main-border-color, rgba(128, 128, 128, 0.25));
+}
+
+.study-back { margin-top: 2rem; font-size: 0.9rem; }
+
+/* Two columns on wide screens (see _includes/series-list.html) */
+@media (min-width: 768px) {
+  .study-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+  }
+
+  .split-down {
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+  }
+}
+
+/* ---- Wide screens: content starts next to the sidebar and is wider ----
+   Chirpy centers a 1250px column, which leaves a big gap beside the menu. */
+@media (min-width: 1650px) {
+  #main-wrapper > .container {
+    max-width: 1500px;
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  /* Chirpy places this button relative to the centered column */
+  #back-to-top { right: 2rem; }
+}
+
+/* A sentence split over two lines (About): a paragraph-sized gap on wide
+   screens, plain running text on phones. */
+.pc-gap {
+  display: block;
+  height: 1rem;
+}
+
+/* English pages: no last line with just a word or two. <br class="pc-br"> is a
+   plain line break on wide screens only. */
+html[lang="en"] .content :is(p, li) { text-wrap: pretty; }
+
+@media (max-width: 991.98px) {
+  .pc-br { display: none; }
+}
+
+/* ---- Phones ---- */
+@media (max-width: 767.98px) {
+  .pc-gap { display: none; }
+
+  /* Break lines between words, never inside one */
+  .content,
+  .post-title,
+  .post-desc,
+  #post-list .card-title,
+  #post-list .card-text {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .content {
+    margin-top: 1.25rem;
+    font-size: 1rem;
+  }
+
+  .content > p { margin-bottom: 0.9rem; }
+
+  /* Series lists: a little tighter */
+  .content .study-list { margin-top: 0.5rem; }
+  .study-card { padding: 1.1rem 0 1.15rem; }
+  .content .study-list > .study-card:first-child { border-top: 0; }
+  .content .study-card .study-title { font-size: 1.25rem; }
+  .content .study-topics { font-size: 0.85rem; }
+}
+
+/* ---- Dark mode ----
+   Chirpy 7.6 marks the theme with data-bs-theme (it was data-mode before). */
+html:root[data-bs-theme="dark"] {
+  --text-color: #c4c4c2;
+  --text-muted-color: #969693;
+  --heading-color: #e6e5e1;
+}
+
+/* Sidebar: current page and hover as a lighter shade of the green */
+html[data-bs-theme="dark"] #sidebar .nav-item.active .nav-link,
+html[data-bs-theme="dark"] #sidebar .nav-item .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+html[data-bs-theme="dark"] #sidebar .sidebar-bottom #mode-toggle,
+html[data-bs-theme="dark"] #sidebar .sidebar-bottom > a {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+/* Divider lines: visible but quiet */
+html[data-bs-theme="dark"] #panel-wrapper { border-left-color: #3a3a3d; }
+html[data-bs-theme="dark"] .study-card { border-top-color: #55555a; }
+
+/* Highlighter: real yellow with dark letters, not brown with gray ones */
+html[data-bs-theme="dark"] .content .study-card a.study-title {
+  color: #1b1b1e !important;
+}
+
+html[data-bs-theme="dark"] .study-title span::before { background: #dba91f; }
+
+html[data-bs-theme="dark"] .study-card:hover .study-title span::before,
+html[data-bs-theme="dark"] .study-title:focus-visible span::before {
+  background: #f2c238;
+}
+
+/* ---- 한국어 | English bar in the sidebar (_plugins/translations.rb) ----
+   One link; the filled half is the language being read. */
+#sidebar .lang-toggle {
+  --bar: #4a4a4a;
+  --on-text: #fff;
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  margin: 1rem 1.5rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--bar);
+  text-decoration: none;
+  border: 1.5px solid var(--bar);
+  border-radius: 3px;
+}
+
+#sidebar .lang-toggle span {
+  flex: 1;
+  padding: 0.65rem 0;
+  text-align: center;
+  transition: background-color 0.15s;
+}
+
+#sidebar .lang-toggle .on {
+  color: var(--on-text);
+  background: var(--bar);
+}
+
+#sidebar .lang-toggle:hover span:not(.on) { background: rgba(255, 255, 255, 0.35); }
+
+html[data-bs-theme="dark"] #sidebar .lang-toggle {
+  --bar: #fff;
+  --on-text: #1e4d40;
+}
+
+html[data-bs-theme="dark"] #sidebar .lang-toggle:hover span:not(.on) {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Shown on the English home only after switching on a post without English */
+.lang-note { display: none; color: var(--text-muted-color); }
+.lang-note:target { display: block; }
+
+/* ---- Error reports on posts (assets/js/report.js) ---- */
+.report-line { margin: 1.25rem 0 0; }
+
+/* Heart under posts (assets/js/likes.js) */
+.like-line { margin: 3rem 0 0; }
+
+.like {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem 0;
+  font: inherit;
+  color: var(--text-color);
+  background: none;
+  border: 0;
+}
+
+.like svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  fill: transparent;
+  stroke: var(--text-muted-color);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  transition: fill 0.15s, stroke 0.15s;
+}
+
+.like:hover svg { stroke: #eab308; }
+
+.like[aria-pressed="true"] svg {
+  fill: #eab308;
+  stroke: #eab308;
+}
+
+.like-count:empty { display: none; }
+
+.like svg { flex: none; }
+
+.like-text {
+  margin-left: 0.2rem;
+  text-align: left;
+  color: var(--text-muted-color);
+  word-break: keep-all;
+}
+
+.report-open {
+  padding: 0;
+  font: inherit;
+  color: var(--text-muted-color);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--text-muted-color);
+}
+
+.report-open:hover {
+  color: var(--heading-color);
+  border-bottom-color: #eab308;
+  background: linear-gradient(transparent 55%, rgba(234, 179, 8, 0.4) 55%);
+}
+
+.report-float,
+.report-send {
+  padding: 0.3rem 0.8rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: #1b1b1e;
+  background: #eab308;
+  border: 0;
+  border-radius: 3px;
+}
+
+.report-float {
+  position: absolute;
+  z-index: 1030;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.report-send:disabled {
+  color: var(--text-muted-color);
+  background: rgba(128, 128, 128, 0.2);
+  cursor: not-allowed;
+}
+
+.report {
+  width: min(30rem, calc(100vw - 2rem));
+  padding: 1.5rem 1.6rem;
+  color: var(--text-color);
+  background: var(--main-bg);
+  border: 1px solid var(--text-muted-color);
+  border-radius: 3px;
+  word-break: keep-all;
+}
+
+.report::backdrop { background: rgba(0, 0, 0, 0.45); }
+
+.report h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  color: var(--heading-color);
+}
+
+.report-quote {
+  max-height: 8rem;
+  margin: 0 0 1rem;
+  overflow-y: auto;
+  color: var(--heading-color);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline wavy #eab308 1px;
+  text-underline-offset: 0.3em;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.report label { display: block; margin-bottom: 0.4rem; }
+
+.report textarea {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  color: var(--text-color);
+  background: transparent;
+  border: 1px solid var(--text-muted-color);
+  border-radius: 3px;
+}
+
+.report [hidden] { display: none; }
+
+.report-hp {
+  position: absolute;
+  left: -10000px;
+}
+
+.report-status { min-height: 1.5em; margin: 0.5rem 0; }
+
+.report-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.report-cancel {
+  padding: 0.3rem 0.4rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text-muted-color);
+  background: none;
+  border: 0;
+}

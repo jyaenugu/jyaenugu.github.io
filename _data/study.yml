@@ -1,0 +1,51 @@
+# Study series shown on /study/. Order here is the order on the page.
+# Each slug has a page at study/<slug>.md.
+# To put a post in a series, save it in that series' folder under _posts/.
+
+- slug: well
+  title: 뭐랄까
+  topics: 딥러닝
+  desc: 누가 딥러닝이 뭐냐고 물어보면, 뭐라고 할까?
+  title_en: "How Would I Explain It?"
+  topics_en: Deep Learning
+  desc_en: "If someone asked me what deep learning is, what would I say?"
+
+- slug: titles
+  title: 제목으로 이해하는 논문 이야기
+  topics: 논문
+  desc: 논문 제목을 한 단어씩 뜯어보며 내용을 이해합니다.
+  title_en: "Papers, One Title at a Time"
+  topics_en: Research Papers
+  desc_en: "Making sense of research papers by breaking down their titles, one word at a time."
+
+- slug: basics
+  title: 이것도 몰라?
+  topics: CS, AI
+  desc: 이것도 몰라?라는 질문에 시달리는 사람들을 위한 필수 지식.
+  title_en: "You Don't Even Know That?"
+  topics_en: CS, AI
+  desc_en: "Essential knowledge for those haunted by that very question."
+
+- slug: hobbies
+  title: 가짜 취미
+  topics: 과학, 수학, 코딩
+  desc: 이런게 진짜 취미일리 없지만 재미로 공부하는 척 해봅니다.
+  title_en: "Fake Hobbies"
+  topics_en: Science, Math, Coding
+  desc_en: "There's no way this counts as a real hobby, but let's pretend I study for fun."
+
+- slug: industry
+  title: 나만 재밌는 산업 이야기
+  topics: 기업, 이슈, 미래 기술
+  desc: 아무도 안 물어봤지만 혼자 재밌어서 쓰는 이야기.
+  title_en: "Industry Talk No One Asked For"
+  topics_en: Companies, Industry Trends, Emerging Technologies
+  desc_en: "Nobody asked, but I find it interesting enough to write about."
+
+- slug: english
+  title: 진짜 영어 좀 해야되는데
+  topics: 영어
+  desc: 계속 미루다가 시작하는 영어 공부.
+  title_en: "I Really Should Work on My English"
+  topics_en: English
+  desc_en: "Finally studying English after putting it off for far too long."

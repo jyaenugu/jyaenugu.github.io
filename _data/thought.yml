@@ -1,0 +1,27 @@
+# Thought series shown on /thought/. Order here is the order on the page.
+# Each slug has a page at thought/<slug>.md.
+# To put a post in a series, save it in that series' folder under _posts/.
+
+- slug: reviews
+  title: 온갖 리뷰
+  topics: 책, 영화, 음악
+  desc: 보고 듣고 나서 든 생각을 진지하게 적습니다.
+  title_en: "All Sorts of Reviews"
+  topics_en: Books, Films, Music
+  desc_en: "Taking the time to write down my thoughts on what I've read, watched, and listened to."
+
+- slug: taste
+  title: 요즘 취향
+  topics: 콘텐츠 추천
+  desc: 요즘 보고 듣는 것 중에 혼자 보기 아까운 것들.
+  title_en: "What I'm Into Lately"
+  topics_en: Recommendations
+  desc_en: "Things I've been watching and listening to lately that are too good to keep to myself."
+
+- slug: musings
+  title: 굳이 잡생각
+  topics: 일상, 생각
+  desc: 이런 건 사실 일기장에 적어야되는데.
+  title_en: "Unnecessary Thoughts"
+  topics_en: Everyday Life, Thoughts
+  desc_en: "This is probably something I should be writing in my diary instead."

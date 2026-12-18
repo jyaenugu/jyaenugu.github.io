@@ -1,0 +1,47 @@
+<!-- Custom web fonts: Lora (Latin) + Noto Serif KR (Korean) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Noto+Serif+KR:wght@400;500;600;700&display=swap"
+>
+
+<!-- The language bar is remembered, like dark mode: Korean pages then open in English -->
+<script>
+  (function () {
+    const english = {% if page.translation and page.lang != 'en' %}{{ page.translation.en | relative_url | jsonify }}{% else %}null{% endif %};
+    try {
+      if (english && localStorage.getItem('lang') === 'en') {
+        location.replace(english + location.hash);
+      }
+    } catch (err) {}
+    document.addEventListener('click', (e) => {
+      const button = e.target.closest('.lang-toggle');
+      if (!button) return;
+      try {
+        if (button.lang === 'en') localStorage.setItem('lang', 'en');
+        else localStorage.removeItem('lang');
+      } catch (err) {}
+    });
+  })();
+</script>
+
+{% if page.translation %}
+  <link rel="alternate" hreflang="ko" href="{{ page.translation.ko | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ page.translation.en | absolute_url }}">
+{% endif %}
+
+{% if page.layout == 'post' %}
+  <!-- "Found a mistake?" on every post. Reports go to the ask-worker API. -->
+  <script
+    defer
+    src="{{ '/assets/js/report.js' | relative_url }}"
+    data-api="https://ask-worker.jyaenugu.workers.dev"
+  ></script>
+  <!-- Heart under every post, above the report link -->
+  <script
+    defer
+    src="{{ '/assets/js/likes.js' | relative_url }}"
+    data-api="https://ask-worker.jyaenugu.workers.dev"
+  ></script>
+{% endif %}

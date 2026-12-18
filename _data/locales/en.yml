@@ -1,0 +1,13 @@
+# Merged over the theme's own en.yml. Chirpy takes a tab's browser title only
+# from this list, so custom tabs need an entry here (key = title, lowercase).
+tabs:
+  study series: Study Series
+  thought series: Thought Series
+  notice: Notice
+
+# No license line under posts (the theme's default offers CC BY 4.0).
+copyright:
+  license:
+    template: false
+  brief: All rights reserved.
+  verbose: The posts on this site may not be republished without permission.
