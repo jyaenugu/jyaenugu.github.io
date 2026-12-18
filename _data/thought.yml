@@ -1,6 +1,7 @@
 # Thought series shown on /thought/. Order here is the order on the page.
 # Each slug has a page at thought/<slug>.md.
 # To put a post in a series, save it in that series' folder under _posts/.
+# cycle / cycle_en: how often the series runs. Shown after the topics; leave out to show nothing.
 
 - slug: reviews
   title: 온갖 리뷰
@@ -8,6 +9,8 @@
   desc: 보고 듣고 나서 든 생각을 진지하게 적습니다.
   title_en: "All Sorts of Reviews"
   topics_en: Books, Films, Music
+  cycle: 월 1회 연재
+  cycle_en: "Once a month"
   desc_en: "Taking the time to write down my thoughts on what I've read, watched, and listened to."
 
 - slug: taste

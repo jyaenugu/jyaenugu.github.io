@@ -10,7 +10,7 @@
     <li class="study-card">
       <a class="study-title" href="{{ s.slug | prepend: base | append: '/' | relative_url }}"><span>{% if page.lang == 'en' %}{{ s.title_en | default: s.title }}{% else %}{{ s.title }}{% endif %}</span></a>
       <p class="study-desc">{% if page.lang == 'en' %}{{ s.desc_en | default: s.desc }}{% else %}{{ s.desc }}{% endif %}</p>
-      <p class="study-topics">{% if page.lang == 'en' %}{{ s.topics_en | default: s.topics }}{% else %}{{ s.topics }}{% endif %}{% if posts.size > 0 %} <span class="study-count">{% if page.lang == 'en' %}{{ posts.size }} {% if posts.size == 1 %}post{% else %}posts{% endif %}{% else %}글 {{ posts.size }}개{% endif %}</span>{% endif %}</p>
+      <p class="study-topics">{% if page.lang == 'en' %}{{ s.topics_en | default: s.topics }}{% else %}{{ s.topics }}{% endif %}{% if s.cycle %} <span class="study-count">{% if page.lang == 'en' %}{{ s.cycle_en | default: s.cycle }}{% else %}{{ s.cycle }}{% endif %}</span>{% endif %}{% if posts.size > 0 %} <span class="study-count">{% if page.lang == 'en' %}{{ posts.size }} {% if posts.size == 1 %}post{% else %}posts{% endif %}{% else %}글 {{ posts.size }}개{% endif %}</span>{% endif %}</p>
     </li>
   {%- endfor -%}
 </ul>
