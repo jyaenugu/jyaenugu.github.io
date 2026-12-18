@@ -9,8 +9,8 @@
   desc: 누가 딥러닝이 뭐냐고 물어보면, 뭐라고 할까?
   title_en: "How Would I Explain It?"
   topics_en: Deep Learning
-  cycle: 격주 연재
-  cycle_en: "Every other week"
+  cycle: 매달 3일, 18일
+  cycle_en: "3rd and 18th of each month"
   desc_en: "If someone asked me what deep learning is, what would I say?"
 
 - slug: titles
@@ -19,8 +19,8 @@
   desc: 논문 제목을 한 단어씩 뜯어보며 내용을 이해합니다.
   title_en: "Papers, One Title at a Time"
   topics_en: Research Papers
-  cycle: 격주 연재
-  cycle_en: "Every other week"
+  cycle: 매달 9일, 24일
+  cycle_en: "9th and 24th of each month"
   desc_en: "Making sense of research papers by breaking down their titles, one word at a time."
 
 - slug: basics
@@ -29,8 +29,8 @@
   desc: 이것도 몰라?라는 질문에 시달리는 사람들을 위한 필수 지식.
   title_en: "You Don't Even Know That?"
   topics_en: CS, AI
-  cycle: 격주 연재
-  cycle_en: "Every other week"
+  cycle: 매달 6일, 21일
+  cycle_en: "6th and 21st of each month"
   desc_en: "Essential knowledge for those haunted by that very question."
 
 - slug: hobbies
@@ -39,8 +39,8 @@
   desc: 이런게 진짜 취미일리 없지만 재미로 공부하는 척 해봅니다.
   title_en: "Fake Hobbies"
   topics_en: Science, Math, Coding
-  cycle: 격주 연재
-  cycle_en: "Every other week"
+  cycle: 매달 12일, 27일
+  cycle_en: "12th and 27th of each month"
   desc_en: "There's no way this counts as a real hobby, but let's pretend I study for fun."
 
 - slug: industry
@@ -49,8 +49,8 @@
   desc: 아무도 안 물어봤지만 혼자 재밌어서 쓰는 이야기.
   title_en: "Industry Talk No One Asked For"
   topics_en: Companies, Industry Trends, Emerging Technologies
-  cycle: 월 1회 연재
-  cycle_en: "Once a month"
+  cycle: 매달 마지막 날
+  cycle_en: "Last day of each month"
   desc_en: "Nobody asked, but I find it interesting enough to write about."
 
 - slug: english
