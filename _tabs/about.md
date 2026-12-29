@@ -4,12 +4,12 @@ icon: fas fa-info-circle
 order: 3
 title: About
 permalink: /about/
-description: 인공지능을 연구하고 글과 음악, 영상으로 생각을 표현하는 쟤누구입니다.
+description: 한서희의 글과 음악, 영상에 담긴 이야기입니다.
 ---
 
 <div class="about-intro" markdown="1">
 
-안녕하세요. 인공지능을 연구하는 쟤누구입니다.
+안녕하세요. 한서희입니다.
 
 인터넷에 디지털 쓰레기를 보태고 싶지 않다는 생각으로 오래 준비하다 보니 어느덧 시간이 꽤 흘렀네요.
 
