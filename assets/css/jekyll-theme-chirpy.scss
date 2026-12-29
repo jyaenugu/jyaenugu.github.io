@@ -364,6 +364,11 @@ html[data-bs-theme="dark"] .study-title:focus-visible span::before {
   font-size: 1.05rem;
 }
 
+html:lang(ko) #sidebar ul li.nav-item a.nav-link span,
+html:lang(ko) .content .study-card .study-title {
+  font-weight: 900;
+}
+
 /* ---- 한국어 | English bar in the sidebar (_plugins/translations.rb) ----
    One link; the filled half is the language being read. */
 #sidebar .lang-toggle {
