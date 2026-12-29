@@ -809,51 +809,84 @@ html[data-bs-theme="dark"] #sidebar .lang-toggle:hover span:not(.on) {
   border: 0;
 }
 
-/* Home shares the sidebar's icons and the series title highlighter. */
+/* Home only. Size tiles against the space left by the theme's side panels. */
 .content .home-categories {
+  container-type: inline-size;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.75rem, 2vw, 1.5rem);
-}
-
-.content .home-categories > .study-card {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(0.875rem, 1.5vw, 1.5rem);
+  list-style: none;
+  margin: 1.5rem 0;
   padding: 0;
-  margin: 0;
-  border: 1px solid #d1d5db;
-  border-radius: 0.5rem;
-  transition: background-color 0.15s, border-color 0.15s;
 }
 
-.content .home-categories .study-card .study-title {
+.content .home-categories > li {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+#main-wrapper .content .home-categories a.home-category {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.85rem;
-  min-height: clamp(8rem, 18vh, 11rem);
-  border-radius: inherit;
-  font-size: clamp(1rem, 4vw, 1.4rem);
+  gap: clamp(1rem, 2.5cqi, 1.5rem);
+  min-height: clamp(10rem, 25cqi, 14rem);
+  padding: 1.75rem 0.5rem;
+  border: 1px solid rgba(88, 78, 55, 0.18);
+  border-radius: 0.875rem;
+  color: var(--heading-color) !important;
+  background: transparent;
+  font-size: clamp(1.1rem, 3cqi, 1.4rem);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 0.18s, background-color 0.18s;
 }
 
-.home-categories .study-title i {
-  font-size: 2rem;
-  color: var(--heading-color);
+#main-wrapper .content .home-categories a.home-category svg {
+  width: clamp(2.5rem, 7cqi, 3.5rem);
+  height: auto;
+  color: #d49d06;
 }
 
-html[data-bs-theme="dark"] .home-categories > .study-card {
-  border-color: #55555a;
+html[data-bs-theme="dark"] #main-wrapper .content .home-categories a.home-category {
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
-#main-wrapper .home-categories > .study-card:is(:hover, :focus-within) {
-  border-color: #dba91f;
-  background-color: rgba(234, 179, 8, 0.08);
+html[data-bs-theme="dark"] #main-wrapper .content .home-categories a.home-category svg {
+  color: #eab308;
 }
 
-.home-categories .study-title:focus-visible {
+#main-wrapper .content .home-categories a.home-category:hover,
+#main-wrapper .content .home-categories a.home-category:focus-visible {
+  border-color: #eab308;
+  background: rgba(234, 179, 8, 0.065);
+}
+
+#main-wrapper .content .home-categories a.home-category:focus-visible {
   outline: 2px solid var(--heading-color);
   outline-offset: 3px;
 }
 
-@media (max-width: 359px) {
+@media (max-width: 767.98px) {
+  .content .home-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 0.5rem;
+  }
+
+  #main-wrapper .content .home-categories a.home-category {
+    min-height: 8.5rem;
+    padding: 1.25rem 0.25rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 339px) {
   .content .home-categories { grid-template-columns: 1fr; }
 }

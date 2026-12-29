@@ -1,9 +1,9 @@
 {% assign categories = site.tabs | where: 'home_category', true | sort: 'order' %}
-<ul class="study-list study-split home-categories">
+<ul class="home-categories">
   {% for tab in categories %}
-    <li class="study-card">
-      <a class="study-title" href="{{ tab.url | relative_url }}">
-        <i class="{{ tab.icon }}" aria-hidden="true"></i>
+    <li>
+      <a class="home-category" href="{{ tab.url | relative_url }}">
+        {% include home-icon.html category=tab.title %}
         <span>{{ tab.title | escape }}</span>
       </a>
     </li>
