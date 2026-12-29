@@ -33,4 +33,9 @@
   {% endif %}
 </p>
 {% endif %}
-<p class="study-back"><a href="{{ include.group | prepend: '/' | append: '/' | relative_url }}">← {{ include.name }}</a></p>
+<p class="study-back">
+  <a href="{{ include.group | prepend: '/' | append: '/' | relative_url }}">← {{ include.name }}</a>
+  {% if s.other_line %}
+    · <a href="{{ s.other_line.slug | prepend: '/' | append: '/' | relative_url }}">{{ s.other_line.title }} →</a>
+  {% endif %}
+</p>

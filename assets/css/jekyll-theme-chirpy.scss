@@ -179,6 +179,7 @@ kbd {
 
 .route-key a,
 .metro-track,
+.metro-half,
 .metro-line {
   --rail: var(--light-rail);
 }
@@ -186,7 +187,7 @@ kbd {
 html[data-bs-theme="dark"] .route-map {
   --paper: var(--main-bg, #1b1b1e);
 
-  :is(.route-key a, .metro-track, .metro-line) { --rail: var(--dark-rail); }
+  :is(.route-key a, .metro-track, .metro-half, .metro-line) { --rail: var(--dark-rail); }
 }
 
 #main-wrapper .content .route-map .route-key a,
@@ -241,6 +242,9 @@ html[data-bs-theme="dark"] .route-map {
 .metro-track { stroke: var(--rail); stroke-width: 9; }
 .metro-bridge { stroke: var(--ink); stroke-width: 34; }
 .metro-corridor { stroke: var(--paper); stroke-width: 27; }
+
+.metro-hub { stroke: var(--ink); stroke-width: 2; fill: var(--paper); }
+.metro-half { stroke: var(--rail); stroke-width: 5; fill: none; }
 
 .metro-line a { cursor: pointer; }
 .metro-terminal,

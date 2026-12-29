@@ -4,7 +4,6 @@
     ["research/projects","code/research-code"],
     ["code/playground","films/visual-experiments"],
     ["films/short-films","writing/reviews"],
-    ["writing/taste","music/lyrics"],
     ["study/industry","writing/essays"]
   ],
   "wide": {
@@ -16,7 +15,7 @@
       "code": {"d":"M753 188 H741 Q725 188 713 200 L692 221 Q680 233 680 253 V320 Q680 340 666 354 L589 431 Q575 445 555 445 H360 Q340 445 326 431 L238 343 Q224 329 204 329 H126","badge":[753,188]},
       "writing": {"d":"M899 60 H908 Q954 60 954 106 V410 Q954 430 940 444 L920 464 Q906 478 886 478 H715 Q695 478 681 492 L436 737 Q422 751 422 771 V851","badge":[422,851]},
       "music": {"d":"M36 782 H628 Q648 782 662 768 L828 602","badge":[36,782]},
-      "films": {"d":"M558 592 H268 Q248 592 234 578 L160 504 Q146 490 146 470 V306 Q146 270 110 270 H34","badge":[34,270]}
+      "films": {"d":"M709 721 L598 610 Q580 592 558 592 H268 Q248 592 234 578 L160 504 Q146 490 146 470 V306 Q146 270 110 270 H34","badge":[34,270]}
     },
     "stops": {
       "study/well": [101,180,-9,37,"middle",0,3],
@@ -38,18 +37,17 @@
       "code/games": [313,418,-16,28,"end",0,0],
       "code/tools": [216,331,3,-22,"middle",0,0],
       "code/playground": [126,329,-5,56,"end",0,0],
-      "writing/reviews": [589,584,28,20,"start",0,2],
-      "writing/taste": [427,749,-14,-57,"end",0,0],
+      "writing/reviews": [589,584,49,16,"start",0,2],
+      "writing/taste": [499,674,-43,0,"end",0,0],
       "writing/musings": [791,478,0,-27,"middle",0,0],
       "writing/essays": [907,60,-2,43,"end",0,1],
       "music/albums": [96,782,0,39,"middle",0,0],
       "music/singles": [197,782,0,39,"middle",0,0],
       "music/sketches": [310,782,0,39,"middle",0,0],
-      "music/lyrics": [446,782,33,39,"middle",0,0],
-      "music/music-videos": [599,782,0,39,"middle",1,1],
+      "music/lyrics": [422,782,44,39,"middle",0,0],
+      "music/music-videos": [709,721,28,20,"start",0,0],
       "music/behind-the-music": [828,602,20,28,"start",1,1],
       "films/short-films": [558,592,-16,-24,"end",0,0],
-      "films/music-videos": [368,592,0,38,"middle",0,0],
       "films/animations": [210,554,-22,36,"end",0,0],
       "films/visual-experiments": [146,349,23,35,"start",1,1],
       "films/behind-the-scenes": [142,285,26,-5,"start",0,0]
@@ -63,8 +61,8 @@
       "research": {"d":"M29 59H484 Q508 59 508 83 V94 Q508 118 484 118 H308 Q270 118 270 156 V277 Q270 301 253 318 L157 414 Q140 431 140 455 V548 Q140 583 175 583 H301","badge":[29,59]},
       "code": {"d":"M29 454 H253 Q277 454 294 471 L363 540 Q380 557 380 581 V724 Q380 748 363 765 L293 835 Q276 852 252 852 H110","badge":[29,454]},
       "writing": {"d":"M481 420 V901 Q481 925 464 942 L291 1115 Q274 1132 274 1156 V1450","badge":[274,1450]},
-      "music": {"d":"M29 1382 H152 Q176 1382 193 1365 L263 1295 Q280 1278 304 1278 H442 Q481 1278 481 1239 V1114","badge":[29,1382]},
-      "films": {"d":"M27 721 H89 Q140 721 140 772 V880 Q140 900 154 914 L214 974 Q228 988 248 988 H412","badge":[27,721]}
+      "music": {"d":"M29 1382 H152 Q176 1382 193 1365 L263 1295 Q280 1278 304 1278 H442 Q481 1278 481 1239 V1180","badge":[29,1382]},
+      "films": {"d":"M27 721 H89 Q140 721 140 772 V880 Q140 900 154 914 L214 974 Q228 988 248 988 H387 Q405 988 405 1006 V1278","badge":[27,721]}
     },
     "stops": {
       "study/well": [93,189,-1,39,"middle",0,3],
@@ -86,18 +84,17 @@
       "code/games": [380,713,-25,5,"end",0,0],
       "code/tools": [267,849,-10,-26,"middle",0,0],
       "code/playground": [119,852,5,-28,"end",0,0],
-      "writing/reviews": [432,974,8,64,"middle",0,2],
-      "writing/taste": [274,1256,-25,-30,"end",0,0],
+      "writing/reviews": [432,974,40,53,"middle",0,2],
+      "writing/taste": [274,1165,-25,6,"end",0,0],
       "writing/musings": [481,789,-28,24,"end",0,1],
       "writing/essays": [481,422,-26,24,"end",0,1],
       "music/albums": [83,1382,-4,39,"middle",0,0],
       "music/singles": [174,1376,24,45,"middle",0,0],
       "music/sketches": [237,1321,-42,1,"end",0,0],
-      "music/lyrics": [299,1278,19,42,"middle",0,0],
-      "music/music-videos": [441,1278,1,37,"middle",1,1],
-      "music/behind-the-music": [481,1114,-29,12,"end",1,1],
-      "films/short-films": [405,988,-20,-25,"end",0,0],
-      "films/music-videos": [246,988,0,39,"middle",0,0],
+      "music/lyrics": [274,1286,45,43,"middle",0,0],
+      "music/music-videos": [405,1278,3,39,"middle",1,1],
+      "music/behind-the-music": [481,1180,-8,-42,"middle",1,1],
+      "films/short-films": [401,993,-22,-30,"end",0,0],
       "films/animations": [163,923,-23,30,"end",0,0],
       "films/visual-experiments": [140,873,57,20,"start",1,1],
       "films/behind-the-scenes": [105,723,0,-51,"middle",2,2]

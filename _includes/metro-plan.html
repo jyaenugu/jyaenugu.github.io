@@ -29,6 +29,7 @@
         <text class="metro-number" text-anchor="middle" y="7">{{ forloop.index }}</text>
       </a>
       {% for stop in route.stops %}
+        {% if stop.shared_from %}{% continue %}{% endif %}
         {% assign key = route.slug | append: '/' | append: stop.slug %}
         {% assign point = plan.stops[key] %}
         {% if route.slug == 'research' %}
@@ -42,9 +43,15 @@
           {% assign label = stop.title_en | default: stop.title %}
           {% assign wrap = point[6] %}
         {% endif %}
-        <a class="metro-station" href="{{ url | relative_url }}" aria-label="{{ route.title }} · {{ label | escape }}" transform="translate({{ point[0] }} {{ point[1] }})">
+        <a class="metro-station" href="{{ url | relative_url }}" aria-label="{{ route.title }}{% if stop.other_line %} / {{ stop.other_line.title }}{% endif %} · {{ label | escape }}" transform="translate({{ point[0] }} {{ point[1] }})">
           <circle r="17" fill="transparent"/>
-          <circle class="metro-dot" r="9"/>
+          {% if stop.other_line %}
+            <circle class="metro-hub" r="16"/>
+            <circle class="metro-dot" r="11"/>
+            <path class="metro-half" style="--light-rail:{{ stop.other_line.color }};--dark-rail:{{ stop.other_line.dark }}" d="M-11 0 A11 11 0 0 1 11 0"/>
+          {% else %}
+            <circle class="metro-dot" r="9"/>
+          {% endif %}
           <text x="{{ point[2] }}" y="{{ point[3] }}" text-anchor="{{ point[4] }}">
             {%- if wrap > 0 -%}
               {%- assign words = label | split: ' ' -%}

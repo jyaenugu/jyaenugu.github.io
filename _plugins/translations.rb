@@ -15,7 +15,9 @@ module Translations
 
   class Generator < Jekyll::Generator
     def generate(site)
-      site.data.fetch("routes").each do |route|
+      routes = site.data.fetch("routes")
+      link_shared_stops(routes)
+      routes.each do |route|
         group = route.fetch("slug")
         next if group == "research" # All CV sections live on the Research page.
 
@@ -44,6 +46,25 @@ module Translations
     end
 
     private
+
+    # Both category indexes use the original archive. Keep the other URL
+    # available for direct links and pair it with its own translation.
+    def link_shared_stops(routes)
+      lines = routes.to_h { |route| [route.fetch("slug"), route] }
+      routes.each do |line|
+        Array(line["stops"]).each do |stop|
+          next unless stop["shared_from"]
+
+          source = lines.fetch(stop["shared_from"])
+          original = source.fetch("stops").find { |s| s["slug"] == stop["slug"] }
+          raise "Unknown shared station: #{stop["slug"]}" unless original
+
+          stop.merge!(original)
+          stop["other_line"] = source.slice("slug", "title")
+          original["other_line"] = line.slice("slug", "title", "color", "dark")
+        end
+      end
+    end
 
     def add_archive(site, route, stop, lang)
       group = route.fetch("slug")
