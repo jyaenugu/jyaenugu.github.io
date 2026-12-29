@@ -1,5 +1,8 @@
 ---
 layout: page
+icon: fas fa-music
+order: 6
+home_category: true
 title: Music
 permalink: /music/
 ---

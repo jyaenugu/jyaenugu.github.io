@@ -1,5 +1,8 @@
 ---
 layout: page
+icon: fas fa-code
+order: 4
+home_category: true
 title: Code
 permalink: /code/
 ---

@@ -2,6 +2,11 @@
 # from this list, so custom tabs need an entry here (key = title, lowercase).
 tabs:
   knowledge: Knowledge
+  research: Research
+  code: Code
+  writing: Writing
+  music: Music
+  films: Films
   notice: Notice
 
 # No license line under posts (the theme's default offers CC BY 4.0).
