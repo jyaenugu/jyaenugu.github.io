@@ -17,13 +17,7 @@ module Translations
     def generate(site)
       site.data.fetch("routes").each do |route|
         group = route.fetch("slug")
-        if group == "research"
-          # The CV is a single page. Only link to sections that actually render.
-          route["stops"] = route.fetch("stops").select do |stop|
-            !Array(site.data.fetch("cv")[stop.fetch("slug")]).empty?
-          end
-          next
-        end
+        next if group == "research" # All CV sections live on the Research page.
 
         # Reuse the original Knowledge data and its hand-written Korean pages.
         if group == "study"

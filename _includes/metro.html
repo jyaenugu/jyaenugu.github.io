@@ -1,45 +1,26 @@
 {% assign map_en = false %}
 {% if page.lang == 'en' %}{% assign map_en = true %}{% endif %}
 <nav class="route-map" aria-labelledby="route-heading">
-  <div id="route-heading" class="route-heading">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-      <rect x="4" y="2" width="16" height="17" rx="4"/>
-      <path d="M4 11h16M12 2v9M8 19l-3 3m11-3 3 3M8 15h1m6 0h1"/>
-    </svg>
-    {% if map_en %}Route map{% else %}노선도{% endif %}
+  <div class="route-heading">
+    <span id="route-heading">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <rect x="4" y="2" width="16" height="17" rx="4"/>
+        <path d="M4 11h16M12 2v9M8 19l-3 3m11-3 3 3M8 15h1m6 0h1"/>
+      </svg>
+      {% if map_en %}Route map{% else %}노선도{% endif %}
+    </span>
+    <label class="train-control">
+      <input type="checkbox">
+      <span>{% if map_en %}Pause train{% else %}기차 멈추기{% endif %}</span>
+    </label>
   </div>
-  <div class="route-lines">
+  <div class="route-key">
     {% for route in site.data.routes %}
-      {% assign base = route.slug | prepend: '/' | append: '/' %}
-      <div class="route-line route-{{ route.slug }}" style="--route-color:{{ route.color }}; --route-dark:{{ route.dark }}">
-        <a class="route-name" href="{{ base | relative_url }}">
-          <span class="route-number">{{ forloop.index }}</span>{{ route.title }}
-        </a>
-        {% if route.stops.size > 0 %}
-          <ol class="route-stops" aria-label="{{ route.title }}">
-            {% for stop in route.stops %}
-              {% if route.slug == 'research' %}
-                {% assign url = base | append: '#' | append: stop.slug %}
-              {% else %}
-                {% assign url = base | append: stop.slug | append: '/' %}
-              {% endif %}
-              {% assign transfer = nil %}
-              {% if route.slug == 'research' and stop.slug == 'projects' %}
-                {% assign transfer = '3' %}
-              {% elsif stop.slug == 'research-code' and site.data.cv.projects.size > 0 %}
-                {% assign transfer = '2' %}
-              {% endif %}
-              <li>
-                <a class="route-stop{% if transfer %} route-transfer{% endif %}" href="{{ url | relative_url }}">
-                  <span>{% if map_en %}{{ stop.title_en | default: stop.title | escape }}{% else %}{{ stop.title | escape }}{% endif %}{% if transfer %} <small>{% if map_en %}Line {{ transfer }}{% else %}{{ transfer }}호선 환승{% endif %}</small>{% endif %}</span>
-                </a>
-              </li>
-            {% endfor %}
-          </ol>
-        {% else %}
-          <a class="route-empty" href="{{ base | relative_url }}">CV</a>
-        {% endif %}
-      </div>
+      <a href="{{ route.slug | prepend: '/' | append: '/' | relative_url }}" style="--light-rail:{{ route.color }};--dark-rail:{{ route.dark }}">
+        <span>{{ forloop.index }}</span>{{ route.title }}
+      </a>
     {% endfor %}
   </div>
+  {% include metro-plan.html plan=site.data.metro.wide size="wide" %}
+  {% include metro-plan.html plan=site.data.metro.tall size="tall" %}
 </nav>

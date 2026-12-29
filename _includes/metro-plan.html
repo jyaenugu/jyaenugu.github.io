@@ -1,0 +1,83 @@
+{% comment %}
+  Both projections use the same stops and links. Coordinates in _data/metro.json
+  are [x, y, label offset x, label offset y, anchor, ko wrap, en wrap].
+  A wrap value of N starts the second line after word N. Zero keeps one line.
+{% endcomment %}
+{% assign plan = include.plan %}
+<svg class="metro-plan metro-{{ include.size }}" viewBox="{{ plan.box }}" role="group" aria-labelledby="route-heading">
+  <g fill="none" stroke-linecap="round" aria-hidden="true">
+    {% for route in site.data.routes %}
+      {% assign track = plan.paths[route.slug] %}
+      <path class="metro-track" style="--light-rail:{{ route.color }};--dark-rail:{{ route.dark }}" d="{{ track.d }}"/>
+    {% endfor %}
+    {% for pair in site.data.metro.transfers %}
+      {% assign start_key = pair | first %}
+      {% assign end_key = pair | last %}
+      {% assign start = plan.stops[start_key] %}
+      {% assign finish = plan.stops[end_key] %}
+      {% capture bridge %}M{{ start[0] }} {{ start[1] }} L{{ finish[0] }} {{ finish[1] }}{% endcapture %}
+      <path class="metro-bridge" d="{{ bridge }}"/>
+      <path class="metro-corridor" d="{{ bridge }}"/>
+    {% endfor %}
+  </g>
+  {% for route in site.data.routes %}
+    {% assign track = plan.paths[route.slug] %}
+    {% assign base = route.slug | prepend: '/' | append: '/' %}
+    <g class="metro-line" style="--light-rail:{{ route.color }};--dark-rail:{{ route.dark }}">
+      <a href="{{ base | relative_url }}" aria-label="{{ route.title }}" transform="translate({{ track.badge[0] }} {{ track.badge[1] }})">
+        <circle class="metro-terminal" r="19"/>
+        <text class="metro-number" text-anchor="middle" y="7">{{ forloop.index }}</text>
+      </a>
+      {% for stop in route.stops %}
+        {% assign key = route.slug | append: '/' | append: stop.slug %}
+        {% assign point = plan.stops[key] %}
+        {% if route.slug == 'research' %}
+          {% assign url = base | append: '#' | append: stop.slug %}
+        {% else %}
+          {% assign url = base | append: stop.slug | append: '/' %}
+        {% endif %}
+        {% assign label = stop.title %}
+        {% assign wrap = point[5] %}
+        {% if map_en %}
+          {% assign label = stop.title_en | default: stop.title %}
+          {% assign wrap = point[6] %}
+        {% endif %}
+        <a class="metro-station" href="{{ url | relative_url }}" aria-label="{{ route.title }} · {{ label | escape }}" transform="translate({{ point[0] }} {{ point[1] }})">
+          <circle r="17" fill="transparent"/>
+          <circle class="metro-dot" r="9"/>
+          <text x="{{ point[2] }}" y="{{ point[3] }}" text-anchor="{{ point[4] }}">
+            {%- if wrap > 0 -%}
+              {%- assign words = label | split: ' ' -%}
+              {{- words | slice: 0, wrap | join: ' ' | escape -}}
+              <tspan x="{{ point[2] }}" dy="23">{{ words | slice: wrap, words.size | join: ' ' | escape }}</tspan>
+            {%- else -%}
+              {{- label | escape -}}
+            {%- endif -%}
+          </text>
+        </a>
+      {% endfor %}
+    </g>
+  {% endfor %}
+  <g aria-hidden="true" pointer-events="none" transform="translate({{ plan.train[0] }} {{ plan.train[1] }})">
+    <g class="train-run">
+      <g class="metro-train">
+        <g transform="translate(-33 0)">
+          <g class="train-speed">
+            <line x1="68" y1="9" x2="82" y2="9" />
+            <line x1="70" y1="15" x2="80" y2="15" />
+            <line x1="68" y1="21" x2="82" y2="21" />
+          </g>
+          <path class="train-body" d="M16 3 H60 Q64 3 64 7 V24 H3 V20 Q3 5 16 3 Z" />
+          <path class="train-glass" d="M6 15 Q7 8 15 7 V15 Z" />
+          <rect class="train-glass" x="20" y="7.5" width="10" height="7" rx="1.2" />
+          <rect class="train-glass" x="34" y="7.5" width="10" height="7" rx="1.2" />
+          <rect class="train-glass" x="48" y="7.5" width="10" height="7" rx="1.2" />
+          <rect class="train-stripe" x="3.5" y="18" width="60" height="2" />
+          <circle class="train-light" cx="6" cy="21" r="1.6" />
+          <circle class="train-wheel" cx="17" cy="26" r="3" />
+          <circle class="train-wheel" cx="51" cy="26" r="3" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -19,14 +19,12 @@
           {% if entry.date %}<span>{{ entry.date | escape }}</span>{% endif %}
           {% if detail %}<p>{{ detail | escape }}</p>{% endif %}
         </div>
+      {% else %}
+        <p class="cv-empty">{% if page.lang == 'en' %}Coming soon.{% else %}준비 중입니다.{% endif %}</p>
       {% endfor %}
       {% if section.slug == 'projects' %}
         <a href="{{ '/code/research-code/' | relative_url }}">③ Code · Research Code</a>
       {% endif %}
     </section>
-  {% else %}
-    {% unless pdf %}
-      <p class="study-empty">{% if page.lang == 'en' %}My CV is coming soon.{% else %}CV를 준비 중입니다.{% endif %}</p>
-    {% endunless %}
   {% endfor %}
 </div>

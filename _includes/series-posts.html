@@ -10,7 +10,7 @@
     <p class="study-topics">{% if page.lang == 'en' %}{{ s.topics_en | default: s.topics }}{% else %}{{ s.topics }}{% endif %}</p>
   {% endif %}
 </div>
-{% if page.series == 'research-code' and site.data.cv.projects.size > 0 %}
+{% if page.series == 'research-code' %}
 <p><a href="{{ '/research/' | relative_url }}#projects">② Research · Projects</a></p>
 {% endif %}
 {% if posts.size > 0 %}
