@@ -16,11 +16,11 @@ timezone:
 # jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
 # ↓ --------------------------
 
-title: Loss in Translation by Han
-title_en: Loss in Translation by Han # on English pages
+title: Loss in Translation
+title_en: Loss in Translation # on English pages
 
-tagline: 한서희
-tagline_en: Han Seohee
+tagline: 쟤누구
+tagline_en: Jyaenugu
 
 description: >- # used by seo meta and the atom feed
   인공지능 연구자 쟤누구의 글과 음악, 영상을 모은 공간입니다.
