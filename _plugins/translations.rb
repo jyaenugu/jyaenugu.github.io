@@ -33,7 +33,14 @@ module Translations
       # Keep former station URLs in the same language as the visitor's bookmark.
       redirects = {
         "code/web" => "code", "code/apps" => "code", "code/games" => "code",
-        "films/short-films" => "films", "films/soundtracks" => "films", "music/soundtracks" => "music"
+        "code/tools" => "code", "code/playground" => "code",
+        "writing/reviews" => "writing/musings", "writing/taste" => "writing/musings",
+        "writing/essays" => "writing/musings",
+        "writing/behind-the-music" => "writing", "writing/behind-the-scenes" => "writing",
+        "music/behind-the-music" => "music", "music/soundtracks" => "music",
+        "films/short-films" => "films", "films/soundtracks" => "films",
+        "films/animations" => "films", "films/visual-experiments" => "films",
+        "films/behind-the-scenes" => "films"
       }
       { "ko" => "", "en" => "en/" }.each do |lang, prefix|
         label = lang == "en" ? "Continue" : "이동하기"

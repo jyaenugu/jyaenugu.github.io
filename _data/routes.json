@@ -8,20 +8,13 @@
   },
   {"slug": "code", "title": "Code", "color": "#3485DB", "dark": "#73B6FF",
     "stops": [
-      {"slug": "research-code", "title": "연구 코드", "title_en": "Research Code", "desc": "연구에 사용한 코드와 논문 구현", "desc_en": "Code from research projects and paper implementations"},
-      {"slug": "tools", "title": "작은 도구", "title_en": "Tools", "desc": "반복하는 일을 줄이려고 만든 작은 도구들", "desc_en": "Little tools I made to save time on repetitive tasks"},
-      {"slug": "playground", "title": "코드 실험", "title_en": "Playground", "desc": "문득 떠오른 생각을 코드로 시험해 본 기록", "desc_en": "Small experiments in code"}
+      {"slug": "research-code", "title": "연구 코드", "title_en": "Research Code", "desc": "연구에 사용한 코드와 논문 구현", "desc_en": "Code from research projects and paper implementations"}
     ]
   },
   {"slug": "writing", "title": "Writing", "color": "#E88832", "dark": "#FFAA60",
     "stops": [
-      {"slug": "reviews", "title": "온갖 리뷰", "title_en": "Reviews of All Kinds", "desc": "읽고 보고 듣고 써 본 것들에 대한 이야기", "desc_en": "Thoughts on things I’ve read, watched, heard or tried"},
-      {"slug": "taste", "title": "요즘 취향", "title_en": "Current Favorites", "desc": "요즘 빠져 있는 것들", "desc_en": "Things I’m into lately"},
-      {"slug": "musings", "title": "굳이 잡생각", "title_en": "Random Thoughts", "desc": "문득 떠오른 생각과 짧은 단상", "desc_en": "Passing thoughts and short reflections"},
-      {"slug": "essays", "title": "조금 긴 생각", "title_en": "Longer Reflections", "desc": "한 가지 주제를 오래 들여다본 글", "desc_en": "Essays on ideas I’ve spent time with"},
-      {"slug": "lyrics", "shared_from": "music"},
-      {"slug": "behind-the-music", "shared_from": "music"},
-      {"slug": "behind-the-scenes", "shared_from": "films"}
+      {"slug": "musings", "title": "생각", "title_en": "Thoughts", "desc": "문득 떠오른 단상부터 오래 생각해 온 이야기까지", "desc_en": "Short notes and longer reflections"},
+      {"slug": "lyrics", "shared_from": "music"}
     ]
   },
   {"slug": "music", "title": "Music", "color": "#EAB308", "dark": "#F5CA43",
@@ -30,17 +23,13 @@
       {"slug": "singles", "title": "싱글", "title_en": "Singles", "desc": "한 곡씩 발표한 음악", "desc_en": "Individual releases"},
       {"slug": "sketches", "title": "음악 스케치", "title_en": "Sketches", "desc": "가볍게 만든 음악과 짧은 습작", "desc_en": "Musical sketches and short experiments"},
       {"slug": "lyrics", "title": "가사", "title_en": "Lyrics", "desc": "직접 쓴 가사 모음", "desc_en": "Collected lyrics"},
-      {"slug": "music-videos", "title": "뮤직비디오", "title_en": "Music Videos", "desc": "뮤직비디오 모음", "desc_en": "A collection of music videos"},
-      {"slug": "behind-the-music", "title": "음악 뒷이야기", "title_en": "Behind the Music", "desc": "앨범 기획부터 곡을 만들기까지", "desc_en": "Stories behind the songs and albums"}
+      {"slug": "music-videos", "title": "뮤직비디오", "title_en": "Music Videos", "desc": "뮤직비디오 모음", "desc_en": "A collection of music videos"}
     ]
   },
   {"slug": "films", "title": "Films", "color": "#D94F59", "dark": "#FF8089",
     "stops": [
       {"slug": "explainers", "shared_from": "study"},
-      {"slug": "music-videos", "shared_from": "music"},
-      {"slug": "animations", "title": "애니메이션", "title_en": "Animations", "desc": "직접 만든 애니메이션", "desc_en": "Animated works"},
-      {"slug": "visual-experiments", "title": "영상 실험", "title_en": "Visual Experiments", "desc": "화면과 움직임을 탐구하는 영상 실험", "desc_en": "Experiments with images and motion"},
-      {"slug": "behind-the-scenes", "title": "영화 뒷이야기", "title_en": "Behind the Scenes", "desc": "기획과 촬영, 편집 과정의 이야기", "desc_en": "Stories from planning, filming and editing"}
+      {"slug": "music-videos", "shared_from": "music"}
     ]
   }
 ]
