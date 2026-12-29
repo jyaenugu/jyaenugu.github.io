@@ -1,7 +1,7 @@
 ---
-title: Study Series
+title: Knowledge
 permalink: /en/study/
-description: "Six series: deep learning, papers, CS, fake hobbies, industry stories, and English."
+description: "Five series: deep learning, papers, CS, fake hobbies, and industry stories."
 ---
 
 {% include series-list.html group="study" split="down" %}

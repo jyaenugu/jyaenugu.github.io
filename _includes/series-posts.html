@@ -1,5 +1,5 @@
 <!-- One series page: intro from _data/<group>.yml, then its posts, newest first.
-     Use: include series-posts.html group="study" name="Study Series" -->
+     Use: include series-posts.html group="study" name="Knowledge" -->
 {%- assign s = site.data[include.group] | where: 'slug', page.series | first -%}
 {%- assign all_posts = site.posts -%}
 {%- if page.lang == 'en' -%}{%- assign all_posts = site.en_posts | sort: 'date' | reverse -%}{%- endif -%}

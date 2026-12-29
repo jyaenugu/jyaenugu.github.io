@@ -152,8 +152,6 @@ pwa:
     deny_paths:
       # - "/example"  # URLs match `<SITE_URL>/example/*` will not be cached by the PWA
 
-paginate: 10
-
 # The base URL of your site
 baseurl: ""
 
@@ -198,7 +196,7 @@ defaults:
       # DO NOT modify the following parameter unless you are confident enough
       # to update the code of all other post links in this project.
       permalink: /posts/:title/
-  # Study and Thought series: a post joins a series by living in that series' folder.
+  # Knowledge: a post joins a series by living in that series' folder.
   - scope:
       path: "_posts/뭐랄까"
       type: posts
@@ -224,26 +222,6 @@ defaults:
       type: posts
     values:
       series: industry
-  - scope:
-      path: "_posts/진짜 영어 좀 해야되는데"
-      type: posts
-    values:
-      series: english
-  - scope:
-      path: "_posts/온갖 리뷰"
-      type: posts
-    values:
-      series: reviews
-  - scope:
-      path: "_posts/요즘 취향"
-      type: posts
-    values:
-      series: taste
-  - scope:
-      path: "_posts/굳이 잡생각"
-      type: posts
-    values:
-      series: musings
   - scope:
       path: ""
       type: en_posts

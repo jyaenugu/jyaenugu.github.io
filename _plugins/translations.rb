@@ -6,10 +6,10 @@
 # A page under /en/ is the English version of the page at the same address
 # without /en (/en/posts/x/ and /posts/x/). For posts, the same file name in
 # _en_posts/ is all it takes. English series pages are made here, from the
-# *_en texts in _data/study.yml and _data/thought.yml.
+# *_en texts in _data/study.yml.
 
 module Translations
-  GROUPS = { "study" => "Study Series", "thought" => "Thought Series" }.freeze
+  GROUPS = { "study" => "Knowledge" }.freeze
 
   class << self
     attr_accessor :by_url
@@ -101,9 +101,6 @@ module Translations
     body = body.gsub(/<li class="nav-item">(\s*<a href="#{Regexp.escape("#{config["baseurl"]}#{page.url}")}")/) do
       %(<li class="nav-item active">#{$1})
     end
-
-    # The theme's home layout lists Korean posts only; en/index.html has the cards.
-    body = body.sub(/<div id="post-list"[^>]*>/) { |list| list + page.content } if page.url == "/en/"
 
     page.output = "#{head}<body#{body}"
   end

@@ -5,4 +5,4 @@ permalink: /study/well/
 series: well
 ---
 
-{% include series-posts.html group="study" name="Study Series" %}
+{% include series-posts.html group="study" name="Knowledge" %}
