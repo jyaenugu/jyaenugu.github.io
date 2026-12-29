@@ -246,7 +246,7 @@ kbd {
   }
 
   .split-down {
-    grid-template-rows: repeat(3, auto);
+    grid-template-rows: repeat(var(--series-rows, 3), auto);
     grid-auto-flow: column;
   }
 }
