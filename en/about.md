@@ -1,12 +1,12 @@
 ---
 title: About
 permalink: /en/about/
-description: Jyaenugu, an AI researcher who writes, makes music, and creates videos.
+description: About Han Seohee and the stories behind the writing, music, and videos.
 ---
 
 <div class="about-intro" markdown="1">
 
-Hello. I'm Jyaenugu, an AI researcher.
+Hello. I'm Han Seohee.
 
 I didn't want to add to the internet's digital trash,<br class="pc-br"> so I took my time getting ready,<br class="pc-br"> and before I knew it, quite a lot of time had gone by.
 
