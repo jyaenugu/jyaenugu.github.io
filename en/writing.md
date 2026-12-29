@@ -4,4 +4,4 @@ title: Writing
 permalink: /en/writing/
 ---
 
-<p class="study-empty">Coming soon.</p>
+{% include series-list.html group="writing" split="across" %}

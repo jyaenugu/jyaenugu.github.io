@@ -1,0 +1,52 @@
+[
+  {"slug": "study", "title": "Knowledge", "color": "#34495E", "dark": "#9BB9D6"},
+  {"slug": "research", "title": "Research", "color": "#27966F", "dark": "#54C89F",
+    "stops": [
+      {"slug": "interests", "title": "Research Interests"},
+      {"slug": "education", "title": "Education"},
+      {"slug": "experience", "title": "Experience"},
+      {"slug": "publications", "title": "Publications"},
+      {"slug": "presentations", "title": "Presentations"},
+      {"slug": "projects", "title": "Projects"},
+      {"slug": "awards", "title": "Awards & Honors"},
+      {"slug": "patents", "title": "Patents"}
+    ]
+  },
+  {"slug": "code", "title": "Code", "color": "#3485DB", "dark": "#73B6FF",
+    "stops": [
+      {"slug": "research-code", "title": "Research Code", "desc": "연구에 사용한 코드와 논문 구현", "desc_en": "Code from research projects and paper implementations"},
+      {"slug": "web", "title": "Web", "desc": "직접 만든 웹사이트와 웹 서비스", "desc_en": "Websites and web services"},
+      {"slug": "apps", "title": "Apps", "desc": "모바일과 데스크톱 앱", "desc_en": "Mobile and desktop applications"},
+      {"slug": "games", "title": "Games", "desc": "직접 만든 게임", "desc_en": "Games I’ve made"},
+      {"slug": "tools", "title": "Tools", "desc": "작업을 돕는 도구와 자동화 프로그램", "desc_en": "Utilities and automation scripts"},
+      {"slug": "playground", "title": "Playground", "desc": "작은 아이디어에서 출발한 코딩 실험", "desc_en": "Small experiments in code"}
+    ]
+  },
+  {"slug": "writing", "title": "Writing", "color": "#E88832", "dark": "#FFAA60",
+    "stops": [
+      {"slug": "reviews", "title": "온갖 리뷰", "title_en": "Reviews of All Kinds", "desc": "읽고 보고 듣고 써 본 것들에 대한 이야기", "desc_en": "Thoughts on things I’ve read, watched, heard or tried"},
+      {"slug": "taste", "title": "요즘 취향", "title_en": "Current Favorites", "desc": "요즘 빠져 있는 것들", "desc_en": "Things I’m into lately"},
+      {"slug": "musings", "title": "굳이 잡생각", "title_en": "Random Thoughts", "desc": "문득 떠오른 생각과 짧은 단상", "desc_en": "Passing thoughts and short reflections"},
+      {"slug": "essays", "title": "조금 긴 생각", "title_en": "Longer Reflections", "desc": "한 가지 주제를 오래 들여다본 글", "desc_en": "Essays on ideas I’ve spent time with"}
+    ]
+  },
+  {"slug": "music", "title": "Music", "color": "#EAB308", "dark": "#F5CA43",
+    "stops": [
+      {"slug": "albums", "title": "Albums", "desc": "정규 앨범과 EP", "desc_en": "Albums and EPs"},
+      {"slug": "singles", "title": "Singles", "desc": "한 곡씩 발표한 음악", "desc_en": "Individual releases"},
+      {"slug": "sketches", "title": "Sketches", "desc": "가볍게 만든 음악과 짧은 습작", "desc_en": "Musical sketches and short experiments"},
+      {"slug": "lyrics", "title": "Lyrics", "desc": "직접 쓴 가사 모음", "desc_en": "Collected lyrics"},
+      {"slug": "music-videos", "title": "Music Videos", "desc": "뮤직비디오 모음", "desc_en": "A collection of music videos"},
+      {"slug": "behind-the-music", "title": "Behind the Music", "desc": "앨범 기획부터 곡을 만들기까지", "desc_en": "Stories behind the songs and albums"}
+    ]
+  },
+  {"slug": "films", "title": "Films", "color": "#D94F59", "dark": "#FF8089",
+    "stops": [
+      {"slug": "short-films", "title": "Short Films", "desc": "짧은 호흡으로 담은 영화", "desc_en": "Short films"},
+      {"slug": "music-videos", "title": "Music Videos", "desc": "뮤직비디오 모음", "desc_en": "A collection of music videos"},
+      {"slug": "animations", "title": "Animations", "desc": "직접 만든 애니메이션", "desc_en": "Animated works"},
+      {"slug": "visual-experiments", "title": "Visual Experiments", "desc": "화면과 움직임을 탐구하는 영상 실험", "desc_en": "Experiments with images and motion"},
+      {"slug": "behind-the-scenes", "title": "Behind the Scenes", "desc": "기획과 촬영, 편집 과정의 이야기", "desc_en": "Stories from planning, filming and editing"}
+    ]
+  }
+]

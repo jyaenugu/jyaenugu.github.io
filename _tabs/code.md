@@ -7,4 +7,4 @@ title: Code
 permalink: /code/
 ---
 
-<p class="study-empty">준비 중입니다.</p>
+{% include series-list.html group="code" split="across" %}

@@ -4,4 +4,4 @@ title: Code
 permalink: /en/code/
 ---
 
-<p class="study-empty">Coming soon.</p>
+{% include series-list.html group="code" split="across" %}

@@ -19,5 +19,3 @@ Now, I think, it's time to bring those dreams out.
 So I created this space.
 
 </div>
-
-{% include metro.html %}

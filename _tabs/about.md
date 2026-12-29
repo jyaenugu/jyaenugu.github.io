@@ -19,5 +19,3 @@ order: 1
 그래서 이 공간을 만들었습니다.
 
 </div>
-
-{% include metro.html %}

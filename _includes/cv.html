@@ -1,0 +1,32 @@
+{% assign research = site.data.routes | where: 'slug', 'research' | first %}
+{% assign pdf = site.static_files | where: 'path', '/assets/pdf/cv.pdf' | first %}
+<div class="research-cv" markdown="0">
+  {% if pdf %}
+    <a class="cv-download" href="{{ pdf.path | relative_url }}" download>{% if page.lang == 'en' %}Download CV (PDF){% else %}CV 다운로드 (PDF){% endif %}</a>
+  {% endif %}
+  {% for section in research.stops %}
+    <section>
+      <h2 id="{{ section.slug }}">{{ section.title | escape }}</h2>
+      {% for entry in site.data.cv[section.slug] %}
+        {% assign label = entry.title %}
+        {% assign detail = entry.detail %}
+        {% if page.lang == 'en' %}
+          {% assign label = entry.title_en | default: label %}
+          {% assign detail = entry.detail_en | default: detail %}
+        {% endif %}
+        <div class="cv-entry">
+          {% if entry.url %}<a href="{{ entry.url | relative_url }}">{{ label | escape }}</a>{% else %}<strong>{{ label | escape }}</strong>{% endif %}
+          {% if entry.date %}<span>{{ entry.date | escape }}</span>{% endif %}
+          {% if detail %}<p>{{ detail | escape }}</p>{% endif %}
+        </div>
+      {% endfor %}
+      {% if section.slug == 'projects' %}
+        <a href="{{ '/code/research-code/' | relative_url }}">③ Code · Research Code</a>
+      {% endif %}
+    </section>
+  {% else %}
+    {% unless pdf %}
+      <p class="study-empty">{% if page.lang == 'en' %}My CV is coming soon.{% else %}CV를 준비 중입니다.{% endif %}</p>
+    {% endunless %}
+  {% endfor %}
+</div>

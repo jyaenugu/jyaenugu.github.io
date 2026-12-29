@@ -5,27 +5,35 @@
 #
 # A page under /en/ is the English version of the page at the same address
 # without /en (/en/posts/x/ and /posts/x/). For posts, the same file name in
-# _en_posts/ is all it takes. English series pages are made here, from the
-# *_en texts in _data/study.yml.
+# _en_posts/ is all it takes. The map and both language versions of each
+# archive share the stations in _data/routes.json and _data/study.yml.
 
 module Translations
-  GROUPS = { "study" => "Knowledge" }.freeze
-
   class << self
     attr_accessor :by_url
   end
 
   class Generator < Jekyll::Generator
     def generate(site)
-      GROUPS.each do |group, name|
-        site.data[group].each do |s|
-          page = Jekyll::PageWithoutAFile.new(site, site.source, "en/#{group}/#{s["slug"]}", "index.html")
-          page.content = %({% include series-posts.html group="#{group}" name="#{name}" %})
-          page.data.merge!(
-            "layout" => "page", "lang" => "en", "locale" => "en_US", "series" => s["slug"],
-            "title" => s["title_en"] || s["title"], "description" => s["desc_en"] || s["desc"]
-          )
-          site.pages << page
+      site.data.fetch("routes").each do |route|
+        group = route.fetch("slug")
+        if group == "research"
+          # The CV is a single page. Only link to sections that actually render.
+          route["stops"] = route.fetch("stops").select do |stop|
+            !Array(site.data.fetch("cv")[stop.fetch("slug")]).empty?
+          end
+          next
+        end
+
+        # Reuse the original Knowledge data and its hand-written Korean pages.
+        if group == "study"
+          route["stops"] = site.data.fetch("study")
+        else
+          site.data[group] = route.fetch("stops")
+        end
+        route["stops"].each do |stop|
+          add_archive(site, route, stop, "ko") unless group == "study"
+          add_archive(site, route, stop, "en")
         end
       end
 
@@ -39,6 +47,24 @@ module Translations
           Jekyll.logger.warn "Translations:", "no Korean post named #{post.basename}"
         end
       end
+    end
+
+    private
+
+    def add_archive(site, route, stop, lang)
+      group = route.fetch("slug")
+      slug = stop.fetch("slug")
+      english = lang == "en"
+      path = [english ? "en" : nil, group, slug].compact.join("/")
+      page = Jekyll::PageWithoutAFile.new(site, site.source, path, "index.html")
+      page.content = %({% include series-posts.html group="#{group}" name="#{route["title"]}" %})
+      page.data.merge!(
+        "layout" => "page", "series" => slug,
+        "title" => (english && stop["title_en"]) || stop["title"],
+        "description" => (english && stop["desc_en"]) || stop["desc"]
+      )
+      page.data.merge!("lang" => "en", "locale" => "en_US") if english
+      site.pages << page
     end
   end
 

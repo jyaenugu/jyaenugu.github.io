@@ -18,6 +18,9 @@
     document.addEventListener('click', (e) => {
       const button = e.target.closest('.lang-toggle');
       if (!button) return;
+      if (location.hash && document.querySelector('.research-cv')) {
+        button.hash = location.hash;
+      }
       try {
         if (button.lang === 'en') localStorage.setItem('lang', 'en');
         else localStorage.removeItem('lang');

@@ -4,4 +4,4 @@ title: Music
 permalink: /en/music/
 ---
 
-<p class="study-empty">Coming soon.</p>
+{% include series-list.html group="music" split="across" %}

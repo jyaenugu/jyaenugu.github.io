@@ -4,4 +4,4 @@ title: Films
 permalink: /en/films/
 ---
 
-<p class="study-empty">Coming soon.</p>
+{% include series-list.html group="films" split="across" %}
