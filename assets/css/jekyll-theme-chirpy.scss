@@ -139,35 +139,15 @@ kbd {
   --ink: var(--heading-color, #30343a);
 }
 
-.route-heading,
-#route-heading,
-.train-control {
+.route-heading {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-}
-
-.route-heading {
-  justify-content: space-between;
   padding-bottom: 0.8rem;
   border-bottom: 1px solid var(--main-border-color, #8885);
   color: var(--ink);
   font-size: 1.35rem;
   font-weight: 600;
-}
-
-.train-control {
-  gap: 0.4rem;
-  margin: 0;
-  font-size: 0.85rem;
-  font-weight: 400;
-  color: var(--text-muted-color);
-  cursor: pointer;
-}
-
-.train-control input {
-  accent-color: #eab308;
-  cursor: pointer;
 }
 
 .route-key {
@@ -279,57 +259,6 @@ html[data-bs-theme="dark"] .route-map {
   text-underline-offset: 4px;
 }
 
-/* The original About train shuttles over the straight part of the Music line. */
-.metro-wide { --west: -106px; --east: 110px; }
-.metro-tall { --west: -23px; --east: 44px; }
-.train-run { animation: train-shuttle 18s ease-in-out infinite; }
-.metro-train { animation: train-bob 1.2s ease-in-out infinite; }
-
-@keyframes train-shuttle {
-  0% { transform: translateX(var(--east)) scaleX(1); }
-  37%, 43.99% { transform: translateX(var(--west)) scaleX(1); }
-  44%, 50% { transform: translateX(var(--west)) scaleX(-1); }
-  87%, 95.99% { transform: translateX(var(--east)) scaleX(-1); }
-  96%, 100% { transform: translateX(var(--east)) scaleX(1); }
-}
-
-.train-body {
-  fill: #eab308;
-  stroke: #222;
-  stroke-width: 2;
-  stroke-linejoin: round;
-}
-
-.train-glass { fill: #2f3b48; }
-.train-stripe { fill: #fff; }
-.train-light { fill: #fffbe6; stroke: #222; stroke-width: 0.6; }
-.train-wheel { fill: #222; }
-
-.train-speed line {
-  stroke: var(--text-muted-color);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 6 4;
-  animation: train-speed 0.6s linear infinite;
-}
-
-@keyframes train-bob {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -1px; }
-}
-
-@keyframes train-speed {
-  to { stroke-dashoffset: -10; }
-}
-
-.route-map:has(.train-control input:checked) :is(.train-run, .metro-train, .train-speed line) {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .train-control { display: none; }
-  .train-run, .metro-train, .train-speed line { animation: none; }
-}
 /* End archive map */
 
 .research-cv h2 { scroll-margin-top: 5rem; }
