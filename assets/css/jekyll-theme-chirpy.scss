@@ -374,6 +374,12 @@ html[data-bs-theme="dark"] .study-title:focus-visible span::before {
   background: #f2c238;
 }
 
+/* Match Chirpy's menu label selector without resizing the icons. */
+#sidebar ul li.nav-item a.nav-link span,
+#sidebar .lang-toggle {
+  font-size: 0.95rem;
+}
+
 /* ---- 한국어 | English bar in the sidebar (_plugins/translations.rb) ----
    One link; the filled half is the language being read. */
 #sidebar .lang-toggle {
@@ -383,7 +389,6 @@ html[data-bs-theme="dark"] .study-title:focus-visible span::before {
   align-self: stretch;
   display: flex;
   margin: 1rem 1.5rem 1.1rem;
-  font-size: 0.95rem;
   font-weight: 600;
   line-height: 1;
   color: var(--bar);

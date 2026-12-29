@@ -52,6 +52,15 @@ if ENV["GITHUB_ACTIONS"]
         hint = doc.at_css("#search-input")&.[]("placeholder").to_s
         raise "Check search at #{url}" unless hint.start_with?(locale["search"]["hint"].capitalize)
 
+        unless site.config["show_home_shelf"]
+          home = doc.at_css("main .studio-home")
+          unless home && home.element_children.empty? && home.text.strip.empty?
+            raise "Expected an empty home at #{url}"
+          end
+          Jekyll.logger.info "Translations:", "#{url} empty home, sidebar: #{labels.join(', ')}"
+          next
+        end
+
         expected = %w[study works].flat_map do |group|
           [group] + site.data.fetch(group).map { |s| "#{group}/#{s["slug"]}" }
         end

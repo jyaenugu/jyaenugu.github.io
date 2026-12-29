@@ -95,6 +95,9 @@ pageviews:
 #
 theme_mode: # [light | dark]
 
+# Show the series bookshelf and Works links on both homepages.
+show_home_shelf: false
+
 # The CDN endpoint for media resources.
 # Notice that once it is assigned, the CDN url
 # will be added to all media resources (site avatar, posts' images, audio and video files) paths starting with '/'

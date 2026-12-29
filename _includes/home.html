@@ -1,6 +1,7 @@
 {% include lang.html %}
 {% assign tabs = site.data.locales[lang].tabs %}
 <div class="studio-home">
+{% if site.show_home_shelf %}
   <section>
     <div class="shelf-heading">
       <h2>{% if page.lang == 'en' %}Three ways to read AI{% else %}인공지능을 읽는 세 가지 방법{% endif %}</h2>
@@ -43,4 +44,5 @@
       {% endfor %}
     </div>
   </section>
+{% endif %}
 </div>
