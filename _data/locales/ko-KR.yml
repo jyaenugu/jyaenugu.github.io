@@ -1,0 +1,46 @@
+# The sidebar and breadcrumb use the URL slug, while Chirpy's page title
+# uses the tab title. Knowledge keeps its original /study/ URL.
+tabs:
+  home: 홈
+  about: 소개
+  knowledge: 지식
+  study: 지식
+  research: 연구
+  code: 코드
+  writing: 글
+  music: 음악
+  films: 영화
+  notice: 공지사항
+
+copyright:
+  license:
+    template: false
+  brief: 모든 권리 보유.
+  verbose: 이 사이트의 글을 허락 없이 다른 곳에 게시할 수 없습니다.
+
+meta: ":PLATFORM과 :THEME 테마로 만들었습니다."
+
+post:
+  written_by: 글쓴이
+
+not_found:
+  statement: 요청하신 페이지를 찾을 수 없습니다.
+
+# Labels that Chirpy supplies as English literals in its templates.
+aria:
+  Sidebar: 사이드바
+  Switch Mode: 화면 모드 선택
+  instagram: 인스타그램
+  youtube: 유튜브
+  Top Bar: 상단 메뉴
+  Breadcrumb: 현재 위치
+  Search: 검색
+  search: 검색
+  Main Content: 본문
+  Panel: 보조 메뉴
+  Site Info: 사이트 정보
+  Scroll to Top: 맨 위로 이동
+  Post Navigation: 글 탐색
+  Copy link: 링크 복사
+  copy: 복사
+  Close: 닫기

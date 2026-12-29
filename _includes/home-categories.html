@@ -1,10 +1,13 @@
+{% include lang.html %}
+{% assign tab_labels = site.data.locales[lang].tabs %}
 {% assign categories = site.tabs | where: 'home_category', true | sort: 'order' %}
 <ul class="home-categories">
   {% for tab in categories %}
+    {% assign tab_key = tab.title | downcase %}
     <li>
       <a class="home-category" href="{{ tab.url | relative_url }}">
         {% include home-icon.html category=tab.title %}
-        <span>{{ tab.title | escape }}</span>
+        <span>{{ tab_labels[tab_key] | default: tab.title | escape }}</span>
       </a>
     </li>
   {% endfor %}

@@ -2,25 +2,22 @@
   {"slug": "study", "title": "Knowledge", "color": "#34495E", "dark": "#9BB9D6"},
   {"slug": "research", "title": "Research", "color": "#27966F", "dark": "#54C89F",
     "stops": [
-      {"slug": "interests", "title": "Research Interests"},
-      {"slug": "education", "title": "Education"},
-      {"slug": "experience", "title": "Experience"},
-      {"slug": "publications", "title": "Publications"},
-      {"slug": "presentations", "title": "Presentations"},
-      {"slug": "projects", "title": "Projects"},
+      {"slug": "interests", "title": "연구 분야", "title_en": "Research Interests"},
+      {"slug": "education", "title": "학력", "title_en": "Education"},
+      {"slug": "experience", "title": "경력", "title_en": "Experience"},
+      {"slug": "publications", "title": "논문", "title_en": "Publications"},
+      {"slug": "presentations", "title": "학술 발표", "title_en": "Presentations"},
+      {"slug": "projects", "title": "연구 프로젝트", "title_en": "Projects"},
       {"slug": "research-code", "shared_from": "code"},
-      {"slug": "awards", "title": "Awards & Honors"},
-      {"slug": "patents", "title": "Patents"}
+      {"slug": "awards", "title": "수상 경력", "title_en": "Awards & Honors"},
+      {"slug": "patents", "title": "특허", "title_en": "Patents"}
     ]
   },
   {"slug": "code", "title": "Code", "color": "#3485DB", "dark": "#73B6FF",
     "stops": [
-      {"slug": "research-code", "title": "Research Code", "desc": "연구에 사용한 코드와 논문 구현", "desc_en": "Code from research projects and paper implementations"},
-      {"slug": "web", "title": "Web", "desc": "직접 만든 웹사이트와 웹 서비스", "desc_en": "Websites and web services"},
-      {"slug": "apps", "title": "Apps", "desc": "모바일과 데스크톱 앱", "desc_en": "Mobile and desktop applications"},
-      {"slug": "games", "title": "Games", "desc": "직접 만든 게임", "desc_en": "Games I’ve made"},
-      {"slug": "tools", "title": "Tools", "desc": "작업을 돕는 도구와 자동화 프로그램", "desc_en": "Utilities and automation scripts"},
-      {"slug": "playground", "title": "Playground", "desc": "작은 아이디어에서 출발한 코딩 실험", "desc_en": "Small experiments in code"}
+      {"slug": "research-code", "title": "연구 코드", "title_en": "Research Code", "desc": "연구에 사용한 코드와 논문 구현", "desc_en": "Code from research projects and paper implementations"},
+      {"slug": "tools", "title": "작은 도구", "title_en": "Tools", "desc": "반복하는 일을 줄이려고 만든 작은 도구들", "desc_en": "Little tools I made to save time on repetitive tasks"},
+      {"slug": "playground", "title": "코드 실험", "title_en": "Playground", "desc": "문득 떠오른 생각을 코드로 시험해 본 기록", "desc_en": "Small experiments in code"}
     ]
   },
   {"slug": "writing", "title": "Writing", "color": "#E88832", "dark": "#FFAA60",
@@ -36,23 +33,23 @@
   },
   {"slug": "music", "title": "Music", "color": "#EAB308", "dark": "#F5CA43",
     "stops": [
-      {"slug": "albums", "title": "Albums", "desc": "정규 앨범과 EP", "desc_en": "Albums and EPs"},
-      {"slug": "singles", "title": "Singles", "desc": "한 곡씩 발표한 음악", "desc_en": "Individual releases"},
-      {"slug": "sketches", "title": "Sketches", "desc": "가볍게 만든 음악과 짧은 습작", "desc_en": "Musical sketches and short experiments"},
-      {"slug": "lyrics", "title": "Lyrics", "desc": "직접 쓴 가사 모음", "desc_en": "Collected lyrics"},
-      {"slug": "music-videos", "title": "Music Videos", "desc": "뮤직비디오 모음", "desc_en": "A collection of music videos"},
-      {"slug": "soundtracks", "title": "Soundtracks", "desc": "영화와 영상을 위해 만든 음악", "desc_en": "Original music for films and videos"},
-      {"slug": "behind-the-music", "title": "Behind the Music", "desc": "앨범 기획부터 곡을 만들기까지", "desc_en": "Stories behind the songs and albums"}
+      {"slug": "albums", "title": "앨범", "title_en": "Albums", "desc": "정규 앨범과 미니 앨범", "desc_en": "Albums and EPs"},
+      {"slug": "singles", "title": "싱글", "title_en": "Singles", "desc": "한 곡씩 발표한 음악", "desc_en": "Individual releases"},
+      {"slug": "sketches", "title": "음악 스케치", "title_en": "Sketches", "desc": "가볍게 만든 음악과 짧은 습작", "desc_en": "Musical sketches and short experiments"},
+      {"slug": "lyrics", "title": "가사", "title_en": "Lyrics", "desc": "직접 쓴 가사 모음", "desc_en": "Collected lyrics"},
+      {"slug": "music-videos", "title": "뮤직비디오", "title_en": "Music Videos", "desc": "뮤직비디오 모음", "desc_en": "A collection of music videos"},
+      {"slug": "soundtracks", "title": "영화 음악", "title_en": "Soundtracks", "desc": "영화와 영상을 위해 만든 음악", "desc_en": "Original music for films and videos"},
+      {"slug": "behind-the-music", "title": "음악 뒷이야기", "title_en": "Behind the Music", "desc": "앨범 기획부터 곡을 만들기까지", "desc_en": "Stories behind the songs and albums"}
     ]
   },
   {"slug": "films", "title": "Films", "color": "#D94F59", "dark": "#FF8089",
     "stops": [
-      {"slug": "short-films", "title": "Short Films", "desc": "짧은 호흡으로 담은 영화", "desc_en": "Short films"},
+      {"slug": "short-films", "title": "단편 영화", "title_en": "Short Films", "desc": "짧은 호흡으로 담은 영화", "desc_en": "Short films"},
       {"slug": "music-videos", "shared_from": "music"},
       {"slug": "soundtracks", "shared_from": "music"},
-      {"slug": "animations", "title": "Animations", "desc": "직접 만든 애니메이션", "desc_en": "Animated works"},
-      {"slug": "visual-experiments", "title": "Visual Experiments", "desc": "화면과 움직임을 탐구하는 영상 실험", "desc_en": "Experiments with images and motion"},
-      {"slug": "behind-the-scenes", "title": "Behind the Scenes", "desc": "기획과 촬영, 편집 과정의 이야기", "desc_en": "Stories from planning, filming and editing"}
+      {"slug": "animations", "title": "애니메이션", "title_en": "Animations", "desc": "직접 만든 애니메이션", "desc_en": "Animated works"},
+      {"slug": "visual-experiments", "title": "영상 실험", "title_en": "Visual Experiments", "desc": "화면과 움직임을 탐구하는 영상 실험", "desc_en": "Experiments with images and motion"},
+      {"slug": "behind-the-scenes", "title": "영화 뒷이야기", "title_en": "Behind the Scenes", "desc": "기획과 촬영, 편집 과정의 이야기", "desc_en": "Stories from planning, filming and editing"}
     ]
   }
 ]

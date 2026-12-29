@@ -2,11 +2,11 @@
 {% assign pdf = site.static_files | where: 'path', '/assets/pdf/cv.pdf' | first %}
 <div class="research-cv" markdown="0">
   {% if pdf %}
-    <a class="cv-download" href="{{ pdf.path | relative_url }}" download>{% if page.lang == 'en' %}Download CV (PDF){% else %}CV 다운로드 (PDF){% endif %}</a>
+    <a class="cv-download" href="{{ pdf.path | relative_url }}" download>{% if page.lang == 'en' %}Download CV (PDF){% else %}이력서 내려받기{% endif %}</a>
   {% endif %}
   {% for section in research.stops %}
     <section>
-      <h2 id="{{ section.slug }}">{{ section.title | escape }}</h2>
+      <h2 id="{{ section.slug }}">{% if page.lang == 'en' %}{{ section.title_en | default: section.title | escape }}{% else %}{{ section.title | escape }}{% endif %}</h2>
       {% if section.shared_from %}
         {% assign archive = section.shared_from | prepend: '/' | append: '/' | append: section.slug | append: '/' %}
         <a href="{{ archive | relative_url }}">{% if page.lang == 'en' %}View research code{% else %}연구 코드 모아보기{% endif %} →</a>

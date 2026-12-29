@@ -35,6 +35,10 @@
   word-break: keep-all;
 }
 
+html:lang(ko) #sidebar .site-subtitle::after {
+  content: "꿈을 현실로 풀어내다";
+}
+
 /* Keep the menu icons white */
 #sidebar .nav-link i {
   color: #fff !important;

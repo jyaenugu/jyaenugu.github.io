@@ -2,6 +2,7 @@
 # from this list, so custom tabs need an entry here (key = title, lowercase).
 tabs:
   knowledge: Knowledge
+  study: Knowledge
   research: Research
   code: Code
   writing: Writing

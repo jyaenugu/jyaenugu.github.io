@@ -22,7 +22,7 @@
         button.hash = location.hash;
       }
       try {
-        if (button.lang === 'en') localStorage.setItem('lang', 'en');
+        if (button.hreflang === 'en') localStorage.setItem('lang', 'en');
         else localStorage.removeItem('lang');
       } catch (err) {}
     });

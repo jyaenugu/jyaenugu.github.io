@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Korean and English versions of the site, switched with the 한국어 | English
+# Korean and English versions of the site, switched with the language
 # bar at the bottom of the sidebar.
 #
 # A page under /en/ is the English version of the page at the same address
@@ -30,6 +30,23 @@ module Translations
         route["stops"].each do |stop|
           add_archive(site, route, stop, "ko") unless group == "study"
           add_archive(site, route, stop, "en")
+        end
+      end
+
+      # Keep bookmarks to the retired Code sections working in both languages.
+      { "ko" => "code", "en" => "en/code" }.each do |lang, path|
+        target = "#{site.config["baseurl"]}/#{path}/"
+        label = lang == "en" ? "Code" : "코드"
+        %w[web apps games].each do |slug|
+          page = Jekyll::PageWithoutAFile.new(site, site.source, "#{path}/#{slug}", "index.html")
+          page.data.merge!("layout" => "none", "sitemap" => false)
+          page.content = <<~HTML
+            <!doctype html><html lang="#{lang}"><head><meta charset="utf-8">
+            <title>#{label}</title><meta http-equiv="refresh" content="0; url=#{target}">
+            <link rel="canonical" href="#{site.config["url"]}#{target}"></head>
+            <body><a href="#{target}">#{label}</a></body></html>
+          HTML
+          site.pages << page
         end
       end
 
@@ -98,7 +115,7 @@ module Translations
   def self.finish(page)
     return unless page.output&.include?('id="sidebar"')
 
-    to_english(page) if page.data["lang"] == "en"
+    page.data["lang"] == "en" ? to_english(page) : to_korean(page)
     bar = toggle(page)
     return if page.output.sub!('<div class="sidebar-bottom') { |bottom| bar + bottom }
 
@@ -114,12 +131,29 @@ module Translations
     else
       is_post = page.respond_to?(:collection) && page.collection.label == "posts"
       url = pair ? pair["en"] : "/en/#{"#korean-only" if is_post}"
-      %(<a class="lang-toggle" lang="en" hreflang="en" href="#{base}#{url}" aria-label="Read in English" title="Read in English"><span class="on">한국어</span><span>English</span></a>)
+      %(<a class="lang-toggle" lang="ko" hreflang="en" href="#{base}#{url}" aria-label="영어로 보기" title="영어로 보기"><span class="on">한국어</span><span>영어</span></a>)
     end
   end
 
-  # The theme only knows one language per site: swap in the English names,
-  # links, post lists and search on the finished page.
+  # Chirpy hard-codes some accessibility labels and credits in the theme.
+  # Keep the link targets, IDs and article text unchanged.
+  def self.to_korean(page)
+    config = page.site.config
+    labels = page.site.data["locales"].fetch(config["lang"]).fetch("aria")
+    page.output.gsub!(/aria-label="([^"]+)"/) do |attr|
+      label = labels[$1]
+      label ? %(aria-label="#{CGI.escapeHTML(label)}") : attr
+    end
+
+    profile = config["social"]["links"].first
+    page.output.gsub!(%(<a href="#{profile}">#{config["social"]["name"]}</a>),
+                      %(<a href="#{profile}">#{config["tagline"]}</a>))
+    page.output.sub!(%r{<footer\b.*?</footer>}m) do |footer|
+      footer.gsub(">Jekyll</a>", ">지킬</a>").gsub(">Chirpy</a>", ">처피</a>")
+    end
+  end
+
+  # Swap the site-wide names, links, post lists and search on English pages.
   def self.to_english(page)
     config = page.site.config
     head, body = page.output.split("<body", 2)

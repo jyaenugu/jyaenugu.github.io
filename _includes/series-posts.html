@@ -1,3 +1,5 @@
+{% include lang.html %}
+{% assign tab_labels = site.data.locales[lang].tabs %}
 <!-- One series page: intro from site.data[group], then its posts, newest first.
      Use: include series-posts.html group="study" name="Knowledge" -->
 {%- assign s = site.data[include.group] | where: 'slug', page.series | first -%}
@@ -31,8 +33,8 @@
 </p>
 {% endif %}
 <p class="study-back">
-  <a href="{{ include.group | prepend: '/' | append: '/' | relative_url }}">← {{ include.name }}</a>
+  <a href="{{ include.group | prepend: '/' | append: '/' | relative_url }}">← {{ tab_labels[include.group] | default: include.name }}</a>
   {% if s.other_line %}
-    · <a href="{{ s.other_line.slug | prepend: '/' | append: '/' | relative_url }}{% if s.other_line.slug == 'research' %}#{{ s.slug }}{% endif %}">{{ s.other_line.title }} →</a>
+    · <a href="{{ s.other_line.slug | prepend: '/' | append: '/' | relative_url }}{% if s.other_line.slug == 'research' %}#{{ s.slug }}{% endif %}">{{ tab_labels[s.other_line.slug] | default: s.other_line.title }} →</a>
   {% endif %}
 </p>

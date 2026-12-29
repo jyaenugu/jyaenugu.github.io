@@ -1,3 +1,5 @@
+{% include lang.html %}
+{% assign tab_labels = site.data.locales[lang].tabs %}
 {% assign map_en = false %}
 {% if page.lang == 'en' %}{% assign map_en = true %}{% endif %}
 <nav class="route-map" aria-labelledby="route-heading">
@@ -11,7 +13,7 @@
   <div class="route-key">
     {% for route in site.data.routes %}
       <a href="{{ route.slug | prepend: '/' | append: '/' | relative_url }}" style="--light-rail:{{ route.color }};--dark-rail:{{ route.dark }}">
-        <span>{{ forloop.index }}</span>{{ route.title }}
+        <span>{{ forloop.index }}</span>{{ tab_labels[route.slug] | default: route.title }}
       </a>
     {% endfor %}
   </div>
