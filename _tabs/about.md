@@ -4,12 +4,12 @@ icon: fas fa-info-circle
 order: 3
 title: About
 permalink: /about/
-description: 한서희의 글과 음악, 영상에 담긴 이야기입니다.
+description: 쟤누구의 글과 음악, 영상에 담긴 이야기입니다.
 ---
 
 <div class="about-intro" markdown="1">
 
-안녕하세요. 한서희입니다.
+안녕하세요. 쟤누구입니다.
 
 인터넷에 디지털 쓰레기를 보태고 싶지 않다는 생각으로.
 
