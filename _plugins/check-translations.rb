@@ -53,7 +53,11 @@ if ENV["GITHUB_ACTIONS"]
         raise "Check search at #{url}" unless hint.start_with?(locale["search"]["hint"].capitalize)
 
         expected = %w[study works].flat_map do |group|
-          [group] + (group == "study" ? site.data.fetch(group).first(3) : site.data.fetch(group)).map { |s| "#{group}/#{s["slug"]}" }
+          [group] + site.data.fetch(group).map { |s| "#{group}/#{s["slug"]}" }
+        end
+        covers = doc.css(".home-shelf a.home-book")
+        unless covers.size == 3 && covers.all? { |a| a.at_css(".book-title") && a.at_css("svg path, svg ellipse") }
+          raise "Check book covers at #{url}"
         end
         links = doc.css(".studio-home a").map { |a| a["href"] }
         raise "Check home links at #{url}" unless links == expected.map { |path| "#{base}#{root}#{path}/" }

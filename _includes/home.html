@@ -1,51 +1,41 @@
 {% include lang.html %}
 {% assign tabs = site.data.locales[lang].tabs %}
 <div class="studio-home">
-  <p class="studio-intro">
-    {% if page.lang == 'en' %}
-      I study artificial intelligence<br>and express what I learn in my own way.
-    {% else %}
-      인공지능을 연구하고,<br>이해한 세계를 저만의 방식으로 표현합니다.
-    {% endif %}
-  </p>
-
-  <svg class="latent-field" viewBox="0 0 840 150" fill="none" aria-hidden="true" focusable="false">
-    <g stroke="currentColor" stroke-opacity=".32" stroke-width=".9">
-      {% for i in (0..20) %}
-        {% assign x = i | times: 7 %}
-        {% assign y = i | times: 4 %}
-        <path d="M0 {{ 74 | plus: i }} C130 75 150 {{ 38 | plus: y }} {{ 220 | plus: x }} {{ 44 | plus: y }} S{{ 365 | plus: x }} {{ 160 | minus: y }} {{ 450 | plus: x }} {{ 104 | minus: y }} S{{ 568 | plus: x }} {{ 18 | plus: y }} 840 {{ 80 | minus: i }}"/>
-      {% endfor %}
-    </g>
-    <path stroke="#dca704" stroke-width="2" d="M0 90 C140 90 180 57 266 57 S410 147 505 76 S640 74 840 72"/>
-  </svg>
-
   <section>
-    <h2>
+    <div class="shelf-heading">
+      <h2>{% if page.lang == 'en' %}Three ways to read AI{% else %}인공지능을 읽는 세 가지 방법{% endif %}</h2>
       <a href="{{ '/study/' | relative_url }}">
-        {{ tabs.study }}
-        <span>{% if page.lang == 'en' %}All series{% else %}전체 시리즈{% endif %} →</span>
+        {% if page.lang == 'en' %}All series{% else %}지식 전체{% endif %} <span aria-hidden="true">→</span>
       </a>
-    </h2>
-    {% for series in site.data.study limit: 3 %}
-      <a class="studio-series" href="{{ series.slug | prepend: '/study/' | append: '/' | relative_url }}">
-        {% if page.lang == 'en' %}
-          <span>{{ series.title_en }}</span><small>{{ series.topics_en }}</small>
-        {% else %}
-          <span>{{ series.title }}</span><small>{{ series.topics }}</small>
-        {% endif %}
-      </a>
-    {% endfor %}
+    </div>
+
+    <div class="home-shelf">
+      {% for series in site.data.study limit: 3 %}
+        <a class="home-book book-{{ series.slug }}" href="{{ series.slug | prepend: '/study/' | append: '/' | relative_url }}">
+          <span class="book-topic">
+            {% if page.lang == 'en' %}{{ series.topics_en }}{% else %}{{ series.topics }}{% endif %}
+            <span class="series-number" aria-hidden="true">0{{ forloop.index }}</span>
+          </span>
+          <span class="book-title">{% if page.lang == 'en' %}{{ series.title_en }}{% else %}{{ series.title }}{% endif %}</span>
+          {% include book-illustration.html slug=series.slug %}
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="other-series">
+      {% for series in site.data.study offset: 3 %}
+        <a href="{{ series.slug | prepend: '/study/' | append: '/' | relative_url }}">
+          <span class="series-number" aria-hidden="true">{{ forloop.index | plus: 3 | prepend: '0' | slice: -2, 2 }}</span>
+          {% if page.lang == 'en' %}{{ series.title_en }}{% else %}{{ series.title }}{% endif %}
+          <span aria-hidden="true">↗</span>
+        </a>
+      {% endfor %}
+    </div>
   </section>
 
-  <section>
-    <h2>
-      <a href="{{ '/works/' | relative_url }}">
-        {{ tabs.works }}
-        <span>{% if page.lang == 'en' %}All works{% else %}작품 전체{% endif %} →</span>
-      </a>
-    </h2>
-    <div class="studio-works">
+  <section class="studio-works">
+    <h2><a href="{{ '/works/' | relative_url }}">{{ tabs.works }} <span aria-hidden="true">→</span></a></h2>
+    <div>
       {% for work in site.data.works %}
         <a href="{{ work.slug | prepend: '/works/' | append: '/' | relative_url }}">
           {% if page.lang == 'en' %}{{ work.title_en }}{% else %}{{ work.title }}{% endif %}
