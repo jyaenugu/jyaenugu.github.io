@@ -19,7 +19,7 @@ if ENV["GITHUB_ACTIONS"]
         Jekyll.logger.warn "Translations:", "Check language switch at #{url}"
       end
       unless english
-        ui = doc.css("#sidebar, #topbar, footer, .route-map, .study-back, .study-title, .research-cv h2")
+        ui = doc.css("title, #sidebar, #topbar, footer, .dynamic-title, .route-map, .study-back, .study-title, .research-cv h2")
         remaining = ui.text.scan(/[A-Za-z]+/).uniq
         Jekyll.logger.warn "Translations:", "English in #{url}: #{remaining.join(', ')}" unless remaining.empty?
       end
@@ -27,6 +27,10 @@ if ENV["GITHUB_ACTIONS"]
       next unless url == "/" || url == "/en/"
 
       locale = site.data["locales"][english ? "en" : site.config["lang"]]
+      hint = doc.at_css("#search-input")&.[]("placeholder").to_s
+      unless hint.start_with?(locale["search"]["hint"].capitalize)
+        Jekyll.logger.warn "Translations:", "Check search at #{url}"
+      end
       names = site.data["routes"].map { |route| locale["tabs"].fetch(route["slug"]) }
       menu = doc.css("#sidebar .nav-link span").map { |node| node.text.strip.downcase }
       cards = doc.css(".home-category span").map { |node| node.text.strip }
