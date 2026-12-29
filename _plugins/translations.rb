@@ -16,29 +16,30 @@ module Translations
   class Generator < Jekyll::Generator
     def generate(site)
       routes = site.data.fetch("routes")
+      # Knowledge has hand-written Korean pages and can also host shared stops.
+      routes.find { |r| r["slug"] == "study" }["stops"] = site.data.fetch("study")
       link_shared_stops(routes)
       routes.each do |route|
         group = route.fetch("slug")
         next if group == "research" # All CV sections live on the Research page.
 
-        # Reuse the original Knowledge data and its hand-written Korean pages.
-        if group == "study"
-          route["stops"] = site.data.fetch("study")
-        else
-          site.data[group] = route.fetch("stops")
-        end
+        site.data[group] = route.fetch("stops") unless group == "study"
         route["stops"].each do |stop|
           add_archive(site, route, stop, "ko") unless group == "study"
           add_archive(site, route, stop, "en")
         end
       end
 
-      # Keep bookmarks to the retired Code sections working in both languages.
-      { "ko" => "code", "en" => "en/code" }.each do |lang, path|
-        target = "#{site.config["baseurl"]}/#{path}/"
-        label = lang == "en" ? "Code" : "코드"
-        %w[web apps games].each do |slug|
-          page = Jekyll::PageWithoutAFile.new(site, site.source, "#{path}/#{slug}", "index.html")
+      # Keep former station URLs in the same language as the visitor's bookmark.
+      redirects = {
+        "code/web" => "code", "code/apps" => "code", "code/games" => "code",
+        "films/short-films" => "films", "films/soundtracks" => "films", "music/soundtracks" => "music"
+      }
+      { "ko" => "", "en" => "en/" }.each do |lang, prefix|
+        label = lang == "en" ? "Continue" : "이동하기"
+        redirects.each do |source, destination|
+          target = "#{site.config["baseurl"]}/#{prefix}#{destination}/"
+          page = Jekyll::PageWithoutAFile.new(site, site.source, "#{prefix}#{source}", "index.html")
           page.data.merge!("layout" => "none", "sitemap" => false)
           page.content = <<~HTML
             <!doctype html><html lang="#{lang}"><head><meta charset="utf-8">

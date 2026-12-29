@@ -1,7 +1,7 @@
 ---
 title: Knowledge
 permalink: /en/study/
-description: "Five series: deep learning, papers, CS, fake hobbies, and industry stories."
+description: "Articles and YouTube explainers on deep learning, papers, CS, hobbies, and industry trends."
 ---
 
 {% include series-list.html group="study" split="down" %}

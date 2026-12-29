@@ -223,7 +223,8 @@ html[data-bs-theme="dark"] .route-map {
   .route-key { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.metro-track { stroke: var(--rail); stroke-width: 9; }
+.metro-track { stroke: var(--rail); stroke-width: 7; }
+.metro-track.metro-main { stroke-width: 12; }
 .metro-bridge { stroke: var(--ink); stroke-width: 34; }
 .metro-corridor { stroke: var(--paper); stroke-width: 27; }
 

@@ -41,3 +41,9 @@
   title_en: "Industry Talk No One Asked For"
   topics_en: Companies, Industry Trends, Emerging Technologies
   desc_en: "Nobody asked, but I find it interesting enough to write about."
+
+- slug: explainers
+  title: 유튜브 설명 영상
+  desc: 지식 시리즈에서 다룬 내용을 영상으로 풀어봅니다.
+  title_en: YouTube Explainers
+  desc_en: Video explanations of topics from the Knowledge series.

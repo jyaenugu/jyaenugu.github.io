@@ -8,7 +8,7 @@
   <g fill="none" stroke-linecap="round" aria-hidden="true">
     {% for route in site.data.routes %}
       {% assign track = plan.paths[route.slug] %}
-      <path class="metro-track" style="--light-rail:{{ route.color }};--dark-rail:{{ route.dark }}" d="{{ track.d }}"/>
+      <path class="metro-track{% if route.slug == 'study' or route.slug == 'music' %} metro-main{% endif %}" style="--light-rail:{{ route.color }};--dark-rail:{{ route.dark }}" d="{{ track.d }}"/>
     {% endfor %}
     {% for pair in site.data.metro.transfers %}
       {% assign start_key = pair | first %}
