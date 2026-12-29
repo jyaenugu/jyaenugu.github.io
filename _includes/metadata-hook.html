@@ -48,23 +48,3 @@
     data-api="https://ask-worker.jyaenugu.workers.dev"
   ></script>
 {% endif %}
-
-<style>
-  #sidebar .site-title .title-byline {
-    display: block;
-    margin-top: 0.3em;
-    font-size: 0.8em;
-    line-height: 1.25;
-    letter-spacing: normal;
-  }
-</style>
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const title = document.querySelector('#sidebar .site-title');
-    if (!title || title.textContent.trim() !== 'Loss in Translation by Han') return;
-    const byline = document.createElement('span');
-    byline.className = 'title-byline';
-    byline.textContent = 'by Han';
-    title.replaceChildren('Loss in Translation ', byline);
-  });
-</script>
