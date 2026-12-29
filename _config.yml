@@ -16,8 +16,8 @@ timezone:
 # jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
 # ↓ --------------------------
 
-title: 잠재공간의 꿈
-title_en: Latent Space Dreams # on English pages
+title: Loss in Translation by Han
+title_en: Loss in Translation by Han # on English pages
 
 tagline: 쟤누구
 tagline_en: Jyaenugu
