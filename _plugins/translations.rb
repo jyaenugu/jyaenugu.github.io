@@ -21,7 +21,7 @@ module Translations
       "/study/" => %w[
         study/explainers films/explainers writing writing/musings writing/reviews writing/taste writing/essays
       ],
-      "/works/projects/" => %w[code code/projects code/web code/apps code/games code/tools code/playground],
+      "/works/" => %w[works/projects code code/projects code/web code/apps code/games code/tools code/playground],
       "/works/music/" => %w[
         music music/albums music/singles music/lyrics music/music-videos music/sketches
         music/behind-the-music music/soundtracks writing/lyrics writing/behind-the-music
