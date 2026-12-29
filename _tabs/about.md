@@ -4,6 +4,8 @@ icon: fas fa-info-circle
 order: 1
 ---
 
+<div class="about-intro" markdown="1">
+
 안녕하세요. 쟤누구입니다.
 
 인터넷에 디지털 쓰레기를 보태고 싶지 않다는 생각으로 오래 준비하다 보니 어느덧 시간이 꽤 흘렀네요.
@@ -14,6 +16,8 @@ order: 1
 
 이제는 그 꿈들을 꺼내볼 때가 된 것 같습니다.
 
-그래서 블로그를 시작합니다.
+그래서 이 공간을 만들었습니다.
+
+</div>
 
 {% include metro.html %}

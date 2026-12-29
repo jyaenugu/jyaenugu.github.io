@@ -534,6 +534,22 @@ kbd {
   #back-to-top { right: 2rem; }
 }
 
+.about-intro {
+  text-align: left;
+  word-break: keep-all;
+}
+
+.content .about-intro > p:not(:last-child) {
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .content .about-intro > p {
+    text-align: center;
+    text-wrap: balance;
+  }
+}
+
 /* A sentence split over two lines (About): a paragraph-sized gap on wide
    screens, plain running text on phones. */
 .pc-gap {

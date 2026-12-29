@@ -4,6 +4,8 @@ permalink: /en/about/
 description: Hello. I'm Jyaenugu. Bringing out the dreams that have been quietly residing in my latent space.
 ---
 
+<div class="about-intro" markdown="1">
+
 Hello. I'm Jyaenugu.
 
 I didn't want to add to the internet's digital trash,<br class="pc-br"> so I took my time getting ready,<br class="pc-br"> and before I knew it, quite a lot of time had gone by.
@@ -14,6 +16,8 @@ As I asked myself which dreams I truly wanted to bring to life,<br class="pc-br"
 
 Now, I think, it's time to bring those dreams out.
 
-And so I'm starting this blog.
+So I created this space.
+
+</div>
 
 {% include metro.html %}
