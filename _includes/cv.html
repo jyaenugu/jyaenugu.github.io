@@ -7,23 +7,25 @@
   {% for section in research.stops %}
     <section>
       <h2 id="{{ section.slug }}">{{ section.title | escape }}</h2>
-      {% for entry in site.data.cv[section.slug] %}
-        {% assign label = entry.title %}
-        {% assign detail = entry.detail %}
-        {% if page.lang == 'en' %}
-          {% assign label = entry.title_en | default: label %}
-          {% assign detail = entry.detail_en | default: detail %}
-        {% endif %}
-        <div class="cv-entry">
-          {% if entry.url %}<a href="{{ entry.url | relative_url }}">{{ label | escape }}</a>{% else %}<strong>{{ label | escape }}</strong>{% endif %}
-          {% if entry.date %}<span>{{ entry.date | escape }}</span>{% endif %}
-          {% if detail %}<p>{{ detail | escape }}</p>{% endif %}
-        </div>
+      {% if section.shared_from %}
+        {% assign archive = section.shared_from | prepend: '/' | append: '/' | append: section.slug | append: '/' %}
+        <a href="{{ archive | relative_url }}">{% if page.lang == 'en' %}View research code{% else %}연구 코드 모아보기{% endif %} →</a>
       {% else %}
-        <p class="cv-empty">{% if page.lang == 'en' %}Coming soon.{% else %}준비 중입니다.{% endif %}</p>
-      {% endfor %}
-      {% if section.slug == 'projects' %}
-        <a href="{{ '/code/research-code/' | relative_url }}">③ Code · Research Code</a>
+        {% for entry in site.data.cv[section.slug] %}
+          {% assign label = entry.title %}
+          {% assign detail = entry.detail %}
+          {% if page.lang == 'en' %}
+            {% assign label = entry.title_en | default: label %}
+            {% assign detail = entry.detail_en | default: detail %}
+          {% endif %}
+          <div class="cv-entry">
+            {% if entry.url %}<a href="{{ entry.url | relative_url }}">{{ label | escape }}</a>{% else %}<strong>{{ label | escape }}</strong>{% endif %}
+            {% if entry.date %}<span>{{ entry.date | escape }}</span>{% endif %}
+            {% if detail %}<p>{{ detail | escape }}</p>{% endif %}
+          </div>
+        {% else %}
+          <p class="cv-empty">{% if page.lang == 'en' %}Coming soon.{% else %}준비 중입니다.{% endif %}</p>
+        {% endfor %}
       {% endif %}
     </section>
   {% endfor %}

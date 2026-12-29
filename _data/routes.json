@@ -8,6 +8,7 @@
       {"slug": "publications", "title": "Publications"},
       {"slug": "presentations", "title": "Presentations"},
       {"slug": "projects", "title": "Projects"},
+      {"slug": "research-code", "shared_from": "code"},
       {"slug": "awards", "title": "Awards & Honors"},
       {"slug": "patents", "title": "Patents"}
     ]
@@ -28,7 +29,9 @@
       {"slug": "taste", "title": "요즘 취향", "title_en": "Current Favorites", "desc": "요즘 빠져 있는 것들", "desc_en": "Things I’m into lately"},
       {"slug": "musings", "title": "굳이 잡생각", "title_en": "Random Thoughts", "desc": "문득 떠오른 생각과 짧은 단상", "desc_en": "Passing thoughts and short reflections"},
       {"slug": "essays", "title": "조금 긴 생각", "title_en": "Longer Reflections", "desc": "한 가지 주제를 오래 들여다본 글", "desc_en": "Essays on ideas I’ve spent time with"},
-      {"slug": "lyrics", "shared_from": "music"}
+      {"slug": "lyrics", "shared_from": "music"},
+      {"slug": "behind-the-music", "shared_from": "music"},
+      {"slug": "behind-the-scenes", "shared_from": "films"}
     ]
   },
   {"slug": "music", "title": "Music", "color": "#EAB308", "dark": "#F5CA43",
@@ -38,6 +41,7 @@
       {"slug": "sketches", "title": "Sketches", "desc": "가볍게 만든 음악과 짧은 습작", "desc_en": "Musical sketches and short experiments"},
       {"slug": "lyrics", "title": "Lyrics", "desc": "직접 쓴 가사 모음", "desc_en": "Collected lyrics"},
       {"slug": "music-videos", "title": "Music Videos", "desc": "뮤직비디오 모음", "desc_en": "A collection of music videos"},
+      {"slug": "soundtracks", "title": "Soundtracks", "desc": "영화와 영상을 위해 만든 음악", "desc_en": "Original music for films and videos"},
       {"slug": "behind-the-music", "title": "Behind the Music", "desc": "앨범 기획부터 곡을 만들기까지", "desc_en": "Stories behind the songs and albums"}
     ]
   },
@@ -45,6 +49,7 @@
     "stops": [
       {"slug": "short-films", "title": "Short Films", "desc": "짧은 호흡으로 담은 영화", "desc_en": "Short films"},
       {"slug": "music-videos", "shared_from": "music"},
+      {"slug": "soundtracks", "shared_from": "music"},
       {"slug": "animations", "title": "Animations", "desc": "직접 만든 애니메이션", "desc_en": "Animated works"},
       {"slug": "visual-experiments", "title": "Visual Experiments", "desc": "화면과 움직임을 탐구하는 영상 실험", "desc_en": "Experiments with images and motion"},
       {"slug": "behind-the-scenes", "title": "Behind the Scenes", "desc": "기획과 촬영, 편집 과정의 이야기", "desc_en": "Stories from planning, filming and editing"}

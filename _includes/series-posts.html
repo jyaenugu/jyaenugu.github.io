@@ -10,9 +10,6 @@
     <p class="study-topics">{% if page.lang == 'en' %}{{ s.topics_en | default: s.topics }}{% else %}{{ s.topics }}{% endif %}</p>
   {% endif %}
 </div>
-{% if page.series == 'research-code' %}
-<p><a href="{{ '/research/' | relative_url }}#projects">② Research · Projects</a></p>
-{% endif %}
 {% if posts.size > 0 %}
 <ul class="study-posts">
   {%- for post in posts -%}
@@ -36,6 +33,6 @@
 <p class="study-back">
   <a href="{{ include.group | prepend: '/' | append: '/' | relative_url }}">← {{ include.name }}</a>
   {% if s.other_line %}
-    · <a href="{{ s.other_line.slug | prepend: '/' | append: '/' | relative_url }}">{{ s.other_line.title }} →</a>
+    · <a href="{{ s.other_line.slug | prepend: '/' | append: '/' | relative_url }}{% if s.other_line.slug == 'research' %}#{{ s.slug }}{% endif %}">{{ s.other_line.title }} →</a>
   {% endif %}
 </p>
