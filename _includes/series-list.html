@@ -2,7 +2,8 @@
 {%- assign all_posts = site.posts -%}
 {%- if page.lang == 'en' -%}{%- assign all_posts = site.en_posts -%}{%- endif -%}
 {%- assign base = include.group | prepend: '/' | append: '/' -%}
-<ul class="study-list{% if include.split %} study-split split-{{ include.split }}{% endif %}">
+{%- assign row_count = site.data[include.group].size | plus: 1 | divided_by: 2 -%}
+<ul class="study-list study-split split-down" style="--series-rows: {{ row_count }}">
   {%- for s in site.data[include.group] -%}
     {%- assign posts = all_posts | where: 'series', s.slug -%}
     <li class="study-card">
