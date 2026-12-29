@@ -24,21 +24,6 @@
   font-style: normal !important;
 }
 
-/* Motto under the tagline. Lives here, not in `tagline`, so it stays out of the
-   SEO title that jekyll-seo-tag builds from that field. */
-#sidebar .site-subtitle::after {
-  content: "Decoding dreams into reality";
-  display: block;
-  margin-top: 0.5rem;
-  font-size: 0.85em;
-  line-height: 1.5;
-  word-break: keep-all;
-}
-
-html:lang(ko) #sidebar .site-subtitle::after {
-  content: "꿈을 현실로 풀어내다";
-}
-
 /* Keep the menu icons white */
 #sidebar .nav-link i {
   color: #fff !important;
