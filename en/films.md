@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Films
+title: Videos
 permalink: /en/films/
 ---
 

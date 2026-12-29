@@ -37,7 +37,7 @@ module Translations
         "writing/reviews" => "writing/musings", "writing/taste" => "writing/musings",
         "writing/essays" => "writing/musings",
         "writing/behind-the-music" => "writing", "writing/behind-the-scenes" => "writing",
-        "music/behind-the-music" => "music", "music/soundtracks" => "music",
+        "music/sketches" => "music", "music/behind-the-music" => "music", "music/soundtracks" => "music",
         "films/short-films" => "films", "films/soundtracks" => "films",
         "films/animations" => "films", "films/visual-experiments" => "films",
         "films/behind-the-scenes" => "films"
