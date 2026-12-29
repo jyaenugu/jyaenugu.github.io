@@ -1,32 +1,25 @@
-{% assign research = site.data.routes | where: 'slug', 'research' | first %}
+{% assign papers = site.data.cv.publications %}
 {% assign pdf = site.static_files | where: 'path', '/assets/pdf/cv.pdf' | first %}
+{% if papers.size > 0 or pdf %}
 <div class="research-cv" markdown="0">
+  {% if papers.size > 0 %}
+    <h2 id="publications">{% if page.lang == 'en' %}Publications{% else %}발표 논문{% endif %}</h2>
+    {% for paper in papers %}
+      {% assign label = paper.title %}
+      {% assign detail = paper.detail %}
+      {% if page.lang == 'en' %}
+        {% assign label = paper.title_en | default: label %}
+        {% assign detail = paper.detail_en | default: detail %}
+      {% endif %}
+      <div class="cv-entry">
+        {% if paper.url %}<a href="{{ paper.url | relative_url | escape }}">{{ label | escape }}</a>{% else %}<strong>{{ label | escape }}</strong>{% endif %}
+        {% if paper.date %}<span>{{ paper.date | escape }}</span>{% endif %}
+        {% if detail %}<p>{{ detail | escape }}</p>{% endif %}
+      </div>
+    {% endfor %}
+  {% endif %}
   {% if pdf %}
     <a class="cv-download" href="{{ pdf.path | relative_url }}" download>{% if page.lang == 'en' %}Download CV (PDF){% else %}이력서 내려받기{% endif %}</a>
   {% endif %}
-  {% for section in research.stops %}
-    <section>
-      <h2 id="{{ section.slug }}">{% if page.lang == 'en' %}{{ section.title_en | default: section.title | escape }}{% else %}{{ section.title | escape }}{% endif %}</h2>
-      {% if section.shared_from %}
-        {% assign archive = section.shared_from | prepend: '/' | append: '/' | append: section.slug | append: '/' %}
-        <a href="{{ archive | relative_url }}">{% if page.lang == 'en' %}View research code{% else %}연구 코드 모아보기{% endif %} →</a>
-      {% else %}
-        {% for entry in site.data.cv[section.slug] %}
-          {% assign label = entry.title %}
-          {% assign detail = entry.detail %}
-          {% if page.lang == 'en' %}
-            {% assign label = entry.title_en | default: label %}
-            {% assign detail = entry.detail_en | default: detail %}
-          {% endif %}
-          <div class="cv-entry">
-            {% if entry.url %}<a href="{{ entry.url | relative_url }}">{{ label | escape }}</a>{% else %}<strong>{{ label | escape }}</strong>{% endif %}
-            {% if entry.date %}<span>{{ entry.date | escape }}</span>{% endif %}
-            {% if detail %}<p>{{ detail | escape }}</p>{% endif %}
-          </div>
-        {% else %}
-          <p class="cv-empty">{% if page.lang == 'en' %}Coming soon.{% else %}준비 중입니다.{% endif %}</p>
-        {% endfor %}
-      {% endif %}
-    </section>
-  {% endfor %}
 </div>
+{% endif %}

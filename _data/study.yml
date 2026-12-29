@@ -1,6 +1,7 @@
 # Knowledge series shown on /study/. Order here is the order on the page.
 # Each slug has a page at study/<slug>.md.
 # To put a post in a series, save it in that series' folder under _posts/.
+# Embed explainers directly in the related post with Chirpy's embed/youtube.html.
 
 - slug: well
   title: 뭐랄까
@@ -41,9 +42,3 @@
   title_en: "Industry Talk No One Asked For"
   topics_en: Companies, Industry Trends, Emerging Technologies
   desc_en: "Nobody asked, but I find it interesting enough to write about."
-
-- slug: explainers
-  title: 유튜브 설명 영상
-  desc: 지식 시리즈에서 다룬 내용을 영상으로 풀어봅니다.
-  title_en: YouTube Explainers
-  desc_en: Video explanations of topics from the Knowledge series.

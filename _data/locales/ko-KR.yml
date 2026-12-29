@@ -5,12 +5,7 @@ tabs:
   about: 소개
   knowledge: 지식
   study: 지식
-  research: 연구
-  code: 코드
-  writing: 글
-  music: 음악
-  films: 영상
-  notice: 공지사항
+  works: 작품
 
 copyright:
   license:

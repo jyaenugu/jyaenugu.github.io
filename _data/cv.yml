@@ -1,4 +1,4 @@
-# Papers shown in the Publications section of the Research page.
+# Only list papers cleared for public display on About. This repository is public.
 # Each entry needs a title. Optional fields: title_en, date, detail, detail_en, url.
-# For the PDF download, add assets/pdf/cv.pdf.
+# For a public CV download, add assets/pdf/cv.pdf.
 publications: []

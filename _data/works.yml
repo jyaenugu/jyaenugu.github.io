@@ -1,0 +1,18 @@
+# Each work has a single post. Include lyrics, videos or code links in that post.
+- slug: music
+  title: 음악
+  title_en: Music
+  desc: 직접 만든 곡과 가사, 뮤직비디오
+  desc_en: My songs, lyrics, and music videos.
+
+- slug: videos
+  title: 영상
+  title_en: Videos
+  desc: 일상과 작업 과정을 담은 브이로그
+  desc_en: Video journals of everyday life and the things I make.
+
+- slug: projects
+  title: 프로젝트
+  title_en: Projects
+  desc: 필요해서 만든 도구와 호기심에서 시작한 개인 작업
+  desc_en: Tools I built for myself and experiments sparked by curiosity.

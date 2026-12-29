@@ -23,7 +23,7 @@ tagline: 쟤누구
 tagline_en: Jyaenugu
 
 description: >- # used by seo meta and the atom feed
-  잠재공간 속에 들어 있던 꿈들을 꺼내는 블로그
+  인공지능 연구자 쟤누구의 글과 음악, 영상, 개인 프로젝트를 모은 공간입니다.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
@@ -222,6 +222,22 @@ defaults:
       type: posts
     values:
       series: industry
+  # Public works use the same post and translation workflow as Knowledge.
+  - scope:
+      path: "_posts/음악"
+      type: posts
+    values:
+      series: music
+  - scope:
+      path: "_posts/영상"
+      type: posts
+    values:
+      series: videos
+  - scope:
+      path: "_posts/프로젝트"
+      type: posts
+    values:
+      series: projects
   - scope:
       path: ""
       type: en_posts

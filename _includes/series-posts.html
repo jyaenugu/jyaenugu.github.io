@@ -34,7 +34,4 @@
 {% endif %}
 <p class="study-back">
   <a href="{{ include.group | prepend: '/' | append: '/' | relative_url }}">← {{ tab_labels[include.group] | default: include.name }}</a>
-  {% if s.other_line %}
-    · <a href="{{ s.other_line.slug | prepend: '/' | append: '/' | relative_url }}{% if s.other_line.slug == 'research' %}#{{ s.slug }}{% endif %}">{{ tab_labels[s.other_line.slug] | default: s.other_line.title }} →</a>
-  {% endif %}
 </p>

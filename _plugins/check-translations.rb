@@ -1,45 +1,72 @@
 # frozen_string_literal: true
 
-# Check rendered navigation, including Chirpy's own templates. Nokogiri
-# is installed with HTMLProofer in the Pages build.
+# Check Chirpy's rendered navigation in both languages in the Pages build.
 if ENV["GITHUB_ACTIONS"]
   Jekyll::Hooks.register(:site, :post_render) do |site|
     require "nokogiri"
 
-    checked = 0
-    Translations.by_url.each do |url, page|
+    checked = redirects = 0
+    base = site.config["baseurl"]
+    pages = Translations.by_url
+    pages.each do |url, page|
       pair = page.data["translation"]
-      next unless pair && page.data["layout"] != "none"
+      next unless pair
 
-      english = page.data["lang"] == "en"
-      target = english ? "ko" : "en"
+      english = url.start_with?("/en/")
+      root = english ? "/en/" : "/"
       doc = Nokogiri::HTML5.parse(page.output)
+      if page.data["layout"] == "none"
+        href = doc.at_css("a[href]")&.[]("href").to_s
+        dest = href.delete_prefix(base)
+        refresh = doc.at_css('meta[http-equiv="refresh"]')&.[]("content")
+        unless pages[dest] && pages[dest].data["layout"] != "none" &&
+               dest.start_with?("/en/") == english && refresh == "0; url=#{href}"
+          raise "Invalid redirect at #{url} to #{href}"
+        end
+        redirects += 1
+        next
+      end
+
+      target = english ? "ko" : "en"
       switch = doc.at_css("a.lang-toggle")
-      unless switch && switch["hreflang"] == target && switch["href"] == site.config["baseurl"] + pair[target]
-        Jekyll.logger.warn "Translations:", "Check language switch at #{url}"
+      unless switch && switch["hreflang"] == target && switch["href"] == base + pair[target]
+        raise "Invalid language switch at #{url}"
+      end
+      checked += 1
+
+      locale = site.data["locales"][english ? "en" : site.config["lang"]]
+      menu = doc.css("#sidebar nav a.nav-link")
+      names = %w[home study works about].map { |key| locale["tabs"].fetch(key).downcase }
+      labels = menu.map { |a| a.at_css("span").text.strip.downcase }
+      paths = ["", "study/", "works/", "about/"].map { |suffix| base + root + suffix }
+      unless labels == names && menu.map { |a| a["href"] } == paths
+        raise "Check sidebar at #{url} (#{labels.join(', ')})"
       end
       unless english
-        ui = doc.css("title, #sidebar, #topbar, footer, .dynamic-title, .route-map, .study-back, .study-title, .research-cv h2")
+        ui = doc.css("#sidebar, #topbar, footer, .studio-home, .study-back, .study-title, .research-cv h2")
         remaining = ui.text.scan(/[A-Za-z]+/).uniq
         Jekyll.logger.warn "Translations:", "English in #{url}: #{remaining.join(', ')}" unless remaining.empty?
       end
-      checked += 1
-      next unless url == "/" || url == "/en/"
 
-      locale = site.data["locales"][english ? "en" : site.config["lang"]]
-      hint = doc.at_css("#search-input")&.[]("placeholder").to_s
-      unless hint.start_with?(locale["search"]["hint"].capitalize)
-        Jekyll.logger.warn "Translations:", "Check search at #{url}"
+      if url == root
+        hint = doc.at_css("#search-input")&.[]("placeholder").to_s
+        raise "Check search at #{url}" unless hint.start_with?(locale["search"]["hint"].capitalize)
+
+        expected = %w[study works].flat_map do |group|
+          [group] + (group == "study" ? site.data.fetch(group).first(3) : site.data.fetch(group)).map { |s| "#{group}/#{s["slug"]}" }
+        end
+        links = doc.css(".studio-home a").map { |a| a["href"] }
+        raise "Check home links at #{url}" unless links == expected.map { |path| "#{base}#{root}#{path}/" }
+
+        Jekyll.logger.info "Translations:", "#{url} sidebar: #{labels.join(', ')}, #{links.size} home links"
+      elsif [root + "study/", root + "works/"].include?(url)
+        series = site.data.fetch(url.split("/").last)
+        links = doc.css(".study-list a.study-title").map { |a| a["href"] }
+        raise "Check series at #{url}" unless links == series.map { |s| "#{base}#{url}#{s["slug"]}/" }
+
+        Jekyll.logger.info "Translations:", "#{url} #{links.size} series"
       end
-      names = site.data["routes"].map { |route| locale["tabs"].fetch(route["slug"]) }
-      menu = doc.css("#sidebar .nav-link span").map { |node| node.text.strip.downcase }
-      cards = doc.css(".home-category span").map { |node| node.text.strip }
-      key = doc.css(".route-key a").map { |node| node.text.sub(/\A\s*\d+\s*/, "").strip }
-      unless cards == names && key == names && names.all? { |name| menu.include?(name.downcase) }
-        Jekyll.logger.warn "Translations:", "Check navigation at #{url} (#{menu.join(', ')})"
-      end
-      Jekyll.logger.info "Translations:", "#{url} home labels: #{cards.join(', ')}"
     end
-    Jekyll.logger.info "Translations:", "Checked #{checked} language switches"
+    Jekyll.logger.info "Translations:", "Checked #{checked} language switches and #{redirects} redirects"
   end
 end

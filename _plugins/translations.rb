@@ -5,8 +5,8 @@
 #
 # A page under /en/ is the English version of the page at the same address
 # without /en (/en/posts/x/ and /posts/x/). For posts, the same file name in
-# _en_posts/ is all it takes. The map and both language versions of each
-# archive share the stations in _data/routes.json and _data/study.yml.
+# _en_posts/ is all it takes.
+# The Korean Knowledge archives have their own files under study/.
 
 module Translations
   class << self
@@ -14,48 +14,30 @@ module Translations
   end
 
   class Generator < Jekyll::Generator
+    # Group old bookmarks by their final destination, with no redirect chains.
+    LEGACY_PATHS = {
+      "/" => %w[notice],
+      "/about/" => %w[research code/research-code],
+      "/study/" => %w[
+        study/explainers films/explainers writing writing/musings writing/reviews writing/taste writing/essays
+      ],
+      "/works/projects/" => %w[code code/projects code/web code/apps code/games code/tools code/playground],
+      "/works/music/" => %w[
+        music music/albums music/singles music/lyrics music/music-videos music/sketches
+        music/behind-the-music music/soundtracks writing/lyrics writing/behind-the-music
+        films/music-videos films/soundtracks
+      ],
+      "/works/videos/" => %w[
+        films films/vlogs films/short-films films/animations films/visual-experiments
+        films/behind-the-scenes writing/behind-the-scenes
+      ]
+    }.freeze
+
     def generate(site)
-      routes = site.data.fetch("routes")
-      # Knowledge has hand-written Korean pages and can also host shared stops.
-      routes.find { |r| r["slug"] == "study" }["stops"] = site.data.fetch("study")
-      link_shared_stops(routes)
-      routes.each do |route|
-        group = route.fetch("slug")
-        next if group == "research" # All CV sections live on the Research page.
-
-        site.data[group] = route.fetch("stops") unless group == "study"
-        route["stops"].each do |stop|
-          add_archive(site, route, stop, "ko") unless group == "study"
-          add_archive(site, route, stop, "en")
-        end
-      end
-
-      # Keep former station URLs in the same language as the visitor's bookmark.
-      redirects = {
-        "code/web" => "code", "code/apps" => "code", "code/games" => "code",
-        "code/tools" => "code", "code/playground" => "code",
-        "writing/reviews" => "writing/musings", "writing/taste" => "writing/musings",
-        "writing/essays" => "writing/musings",
-        "writing/behind-the-music" => "writing", "writing/behind-the-scenes" => "writing",
-        "music/sketches" => "music", "music/behind-the-music" => "music", "music/soundtracks" => "music",
-        "films/short-films" => "films", "films/soundtracks" => "films",
-        "films/animations" => "films", "films/visual-experiments" => "films",
-        "films/behind-the-scenes" => "films"
-      }
-      { "ko" => "", "en" => "en/" }.each do |lang, prefix|
-        label = lang == "en" ? "Continue" : "이동하기"
-        redirects.each do |source, destination|
-          target = "#{site.config["baseurl"]}/#{prefix}#{destination}/"
-          page = Jekyll::PageWithoutAFile.new(site, site.source, "#{prefix}#{source}", "index.html")
-          page.data.merge!("layout" => "none", "sitemap" => false)
-          page.content = <<~HTML
-            <!doctype html><html lang="#{lang}"><head><meta charset="utf-8">
-            <title>#{label}</title><meta http-equiv="refresh" content="0; url=#{target}">
-            <link rel="canonical" href="#{site.config["url"]}#{target}"></head>
-            <body><a href="#{target}">#{label}</a></body></html>
-          HTML
-          site.pages << page
-        end
+      site.data.fetch("study").each { |series| add_archive(site, "study", series, "en") }
+      %w[ko en].each do |lang|
+        site.data.fetch("works").each { |series| add_archive(site, "works", series, lang) }
+        add_redirects(site, lang)
       end
 
       # English posts belong to the same series as the Korean ones.
@@ -72,36 +54,35 @@ module Translations
 
     private
 
-    # Both category indexes use the original archive. Keep the other URL
-    # available for direct links and pair it with its own translation.
-    def link_shared_stops(routes)
-      lines = routes.to_h { |route| [route.fetch("slug"), route] }
-      routes.each do |line|
-        Array(line["stops"]).each do |stop|
-          next unless stop["shared_from"]
-
-          source = lines.fetch(stop["shared_from"])
-          original = source.fetch("stops").find { |s| s["slug"] == stop["slug"] }
-          raise "Unknown shared station: #{stop["slug"]}" unless original
-
-          stop.merge!(original)
-          stop["other_line"] = source.slice("slug", "title")
-          original["other_line"] = line.slice("slug", "title", "color", "dark")
+    def add_redirects(site, lang)
+      prefix = lang == "en" ? "en/" : ""
+      label = lang == "en" ? "Continue" : "이동하기"
+      LEGACY_PATHS.each do |destination, sources|
+        target = "#{site.config["baseurl"]}/#{prefix}#{destination.delete_prefix("/")}"
+        sources.each do |source|
+          page = Jekyll::PageWithoutAFile.new(site, site.source, "#{prefix}#{source}", "index.html")
+          page.data.merge!("layout" => "none", "sitemap" => false)
+          page.content = <<~HTML
+            <!doctype html><html lang="#{lang}"><head><meta charset="utf-8">
+            <title>#{label}</title><meta http-equiv="refresh" content="0; url=#{target}">
+            <link rel="canonical" href="#{site.config["url"]}#{target}"></head>
+            <body><a href="#{target}">#{label}</a></body></html>
+          HTML
+          site.pages << page
         end
       end
     end
 
-    def add_archive(site, route, stop, lang)
-      group = route.fetch("slug")
-      slug = stop.fetch("slug")
+    def add_archive(site, group, series, lang)
+      slug = series.fetch("slug")
       english = lang == "en"
       path = [english ? "en" : nil, group, slug].compact.join("/")
       page = Jekyll::PageWithoutAFile.new(site, site.source, path, "index.html")
-      page.content = %({% include series-posts.html group="#{group}" name="#{route["title"]}" %})
+      page.content = %({% include series-posts.html group="#{group}" %})
       page.data.merge!(
         "layout" => "page", "series" => slug,
-        "title" => (english && stop["title_en"]) || stop["title"],
-        "description" => (english && stop["desc_en"]) || stop["desc"]
+        "title" => (english && series["title_en"]) || series["title"],
+        "description" => (english && series["desc_en"]) || series["desc"]
       )
       page.data.merge!("lang" => "en", "locale" => "en_US") if english
       site.pages << page
@@ -153,6 +134,7 @@ module Translations
       label ? %(aria-label="#{CGI.escapeHTML(label)}") : attr
     end
 
+    page.output.sub!('<li class="nav-item">', '<li class="nav-item active">') if page.url == "/"
     profile = config["social"]["links"].first
     page.output.gsub!(%(<a href="#{profile}">#{config["social"]["name"]}</a>),
                       %(<a href="#{profile}">#{config["tagline"]}</a>))

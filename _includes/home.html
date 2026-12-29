@@ -1,0 +1,56 @@
+{% include lang.html %}
+{% assign tabs = site.data.locales[lang].tabs %}
+<div class="studio-home">
+  <p class="studio-intro">
+    {% if page.lang == 'en' %}
+      I study artificial intelligence<br>and express what I learn in my own way.
+    {% else %}
+      인공지능을 연구하고,<br>이해한 세계를 저만의 방식으로 표현합니다.
+    {% endif %}
+  </p>
+
+  <svg class="latent-field" viewBox="0 0 840 150" fill="none" aria-hidden="true" focusable="false">
+    <g stroke="currentColor" stroke-opacity=".32" stroke-width=".9">
+      {% for i in (0..20) %}
+        {% assign x = i | times: 7 %}
+        {% assign y = i | times: 4 %}
+        <path d="M0 {{ 74 | plus: i }} C130 75 150 {{ 38 | plus: y }} {{ 220 | plus: x }} {{ 44 | plus: y }} S{{ 365 | plus: x }} {{ 160 | minus: y }} {{ 450 | plus: x }} {{ 104 | minus: y }} S{{ 568 | plus: x }} {{ 18 | plus: y }} 840 {{ 80 | minus: i }}"/>
+      {% endfor %}
+    </g>
+    <path stroke="#dca704" stroke-width="2" d="M0 90 C140 90 180 57 266 57 S410 147 505 76 S640 74 840 72"/>
+  </svg>
+
+  <section>
+    <h2>
+      <a href="{{ '/study/' | relative_url }}">
+        {{ tabs.study }}
+        <span>{% if page.lang == 'en' %}All series{% else %}전체 시리즈{% endif %} →</span>
+      </a>
+    </h2>
+    {% for series in site.data.study limit: 3 %}
+      <a class="studio-series" href="{{ series.slug | prepend: '/study/' | append: '/' | relative_url }}">
+        {% if page.lang == 'en' %}
+          <span>{{ series.title_en }}</span><small>{{ series.topics_en }}</small>
+        {% else %}
+          <span>{{ series.title }}</span><small>{{ series.topics }}</small>
+        {% endif %}
+      </a>
+    {% endfor %}
+  </section>
+
+  <section>
+    <h2>
+      <a href="{{ '/works/' | relative_url }}">
+        {{ tabs.works }}
+        <span>{% if page.lang == 'en' %}All works{% else %}작품 전체{% endif %} →</span>
+      </a>
+    </h2>
+    <div class="studio-works">
+      {% for work in site.data.works %}
+        <a href="{{ work.slug | prepend: '/works/' | append: '/' | relative_url }}">
+          {% if page.lang == 'en' %}{{ work.title_en }}{% else %}{{ work.title }}{% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+</div>

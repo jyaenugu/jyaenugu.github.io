@@ -1,12 +1,12 @@
 ---
 title: About
 permalink: /en/about/
-description: Hello. I'm Jyaenugu. Bringing out the dreams that have been quietly residing in my latent space.
+description: Jyaenugu, an AI researcher who writes, makes music, and creates videos.
 ---
 
 <div class="about-intro" markdown="1">
 
-Hello. I'm Jyaenugu.
+Hello. I'm Jyaenugu, an AI researcher.
 
 I didn't want to add to the internet's digital trash,<br class="pc-br"> so I took my time getting ready,<br class="pc-br"> and before I knew it, quite a lot of time had gone by.
 
@@ -19,3 +19,5 @@ Now, I think, it's time to bring those dreams out.
 So I created this space.
 
 </div>
+
+{% include cv.html %}
