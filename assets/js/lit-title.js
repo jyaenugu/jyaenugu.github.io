@@ -26,15 +26,30 @@
   // Glyph paths from the original Inter wordmark, in tenths of a design unit.
   const glyphs = {"a":"M296 17Q211 17 144 -12Q77 -42 39 -101Q0 -160 0 -249Q0 -323 27 -373Q55 -423 102 -453Q149 -483 209 -499Q269 -515 335 -521Q412 -529 460 -536Q507 -543 529 -557Q551 -572 551 -601L551 -605Q551 -643 535 -669Q519 -695 487 -709Q456 -723 411 -723Q365 -723 331 -709Q297 -695 276 -672Q254 -649 244 -620L25 -656Q48 -734 102 -788Q155 -842 234 -871Q313 -899 412 -899Q484 -899 551 -882Q619 -865 672 -829Q726 -794 757 -736Q789 -678 789 -598L789 0L563 0L563 -123L555 -123Q534 -82 498 -50Q462 -19 412 -1Q361 17 296 17ZM363 -150Q419 -150 462 -172Q504 -195 528 -233Q552 -271 552 -318L552 -414Q542 -406 520 -400Q499 -393 473 -388Q446 -384 421 -380Q396 -376 376 -373Q332 -367 299 -353Q265 -338 247 -315Q229 -292 229 -255Q229 -221 246 -197Q264 -174 294 -162Q324 -150 363 -150Z","l":"M238 -1184L238 0L0 0L0 -1184L238 -1184Z","n":"M238 -514L238 0L0 0L0 -888L225 -888L229 -666L214 -666Q249 -778 321 -838Q392 -899 504 -899Q597 -899 665 -859Q734 -819 772 -744Q809 -669 809 -565L809 0L571 0L571 -524Q571 -606 529 -653Q486 -700 411 -700Q361 -700 321 -678Q282 -656 260 -615Q238 -574 238 -514Z","o":"M435 17Q301 17 203 -40Q106 -98 53 -201Q0 -303 0 -440Q0 -578 53 -681Q106 -784 203 -842Q301 -899 435 -899Q569 -899 666 -842Q763 -784 816 -681Q869 -578 869 -440Q869 -303 816 -201Q763 -98 666 -40Q569 17 435 17ZM435 -170Q498 -170 541 -205Q584 -241 605 -302Q627 -364 627 -441Q627 -520 605 -581Q584 -642 541 -677Q498 -712 435 -712Q371 -712 328 -677Q286 -642 265 -581Q243 -520 243 -441Q243 -364 265 -302Q286 -241 328 -205Q371 -170 435 -170Z","r":"M0 0L0 -888L230 -888L230 -733L240 -733Q265 -816 322 -858Q380 -900 454 -900Q473 -900 494 -898Q516 -896 531 -892L531 -679Q516 -685 485 -688Q455 -691 428 -691Q374 -691 330 -668Q287 -644 263 -603Q238 -561 238 -505L238 0L0 0Z","s":"M392 17Q285 17 203 -13Q120 -44 68 -102Q15 -160 0 -243L222 -281Q239 -219 283 -188Q326 -157 400 -157Q468 -157 507 -183Q547 -209 547 -249Q547 -284 518 -306Q490 -328 432 -340L279 -372Q150 -398 87 -461Q23 -524 23 -624Q23 -709 70 -771Q117 -833 200 -866Q284 -899 396 -899Q501 -899 578 -870Q655 -841 703 -788Q751 -735 767 -663L555 -625Q542 -670 503 -699Q465 -728 400 -728Q341 -728 301 -704Q261 -679 261 -638Q261 -605 287 -581Q313 -558 376 -546L535 -514Q664 -488 727 -429Q790 -369 790 -274Q790 -187 739 -121Q688 -56 599 -19Q509 17 392 17Z","t":"M527 -888L527 -706L0 -706L0 -888L527 -888ZM122 -1099L361 -1099L361 -260Q361 -218 379 -197Q398 -177 442 -177Q455 -177 480 -181Q504 -184 517 -187L551 -9Q512 3 472 8Q433 13 397 13Q264 13 193 -52Q122 -118 122 -239L122 -1099Z"};
   const positions = [["L",-695.00,-619.69],["o",-611.69,-524.79],["s",-516.55,-437.58],["s",-429.82,-350.86],[" ",-349.30,-349.30],["i",-306.18,-279.97],["n",-265.30,-184.35],[" ",-178.57,-178.57],["T",-138.48,-41.80],["r",-39.28,13.86],["a",15.59,94.47],["n",110.41,191.36],["s",203.33,282.30],["l",294.03,317.86],["a",328.96,407.84],["t",415.21,470.34],["i",477.78,504.00],["o",514.93,601.84],["n",614.05,695.00]];
-  const byPaths = {"H":"M0 0L0 -669L85 -669L85 -380L437 -380L437 -669L522 -669L522 0L437 0L437 -305L85 -305L85 0L0 0Z","a":"M171 12Q124 12 85 -6Q46 -24 23 -59Q0 -93 0 -143Q0 -186 17 -213Q34 -240 63 -255Q91 -271 126 -279Q160 -286 195 -291Q240 -296 269 -300Q297 -303 311 -310Q324 -318 324 -336L324 -339Q324 -371 313 -392Q301 -414 278 -426Q254 -438 219 -438Q183 -438 158 -426Q132 -415 116 -398Q100 -381 92 -364L14 -389Q34 -435 66 -461Q99 -487 139 -498Q178 -509 217 -509Q242 -509 274 -502Q306 -496 336 -478Q366 -460 386 -425Q405 -390 405 -331L405 0L326 0L326 -68L320 -68Q312 -51 293 -32Q274 -13 244 -1Q214 12 171 12ZM185 -60Q230 -60 261 -77Q292 -95 308 -123Q324 -151 324 -181L324 -251Q319 -245 303 -241Q286 -236 265 -232Q243 -229 223 -226Q203 -224 192 -222Q163 -219 137 -210Q112 -201 97 -184Q81 -168 81 -139Q81 -113 95 -95Q108 -78 132 -69Q155 -60 185 -60Z","b":"M233 11Q186 11 156 -6Q127 -22 111 -43Q96 -64 87 -78L78 -78L78 0L0 0L0 -669L81 -669L81 -422L87 -422Q96 -435 111 -456Q126 -476 155 -492Q184 -509 233 -509Q296 -509 343 -477Q391 -446 418 -387Q446 -329 446 -250Q446 -170 419 -111Q392 -53 344 -21Q296 11 233 11ZM221 -62Q268 -62 300 -87Q332 -112 347 -155Q363 -198 363 -251Q363 -303 348 -345Q332 -387 300 -411Q269 -436 221 -436Q175 -436 143 -413Q112 -389 96 -348Q80 -306 80 -251Q80 -195 96 -152Q112 -110 144 -86Q176 -62 221 -62Z","n":"M81 -301L81 0L0 0L0 -502L78 -502L78 -380L67 -380Q90 -450 132 -479Q175 -509 232 -509Q283 -509 321 -488Q359 -467 380 -425Q402 -383 402 -319L402 0L321 0L321 -312Q321 -370 290 -403Q260 -436 208 -436Q172 -436 143 -420Q114 -404 97 -374Q81 -344 81 -301Z","y":"M39 182L59 112L68 114Q93 120 113 117Q133 115 149 97Q165 80 177 44L192 3L0 -502L88 -502L195 -204Q212 -158 224 -112Q236 -66 249 -23L219 -23Q232 -66 244 -112Q256 -158 273 -204L380 -502L469 -502L248 75Q233 115 211 141Q190 167 162 179Q133 191 98 191Q76 191 61 188Q45 185 39 182Z"};
-  const byPositions = [["b",-148.91,-104.35],["y",-97.95,-51.09],[" ",-47.56,-47.56],["H",-12.50,39.70],["a",52.93,93.45],["n",108.75,148.91]];
   const text = node('g', art, {stroke:'currentColor','stroke-width':12,'stroke-linejoin':'round'});
-  const signature = node('g', art, {stroke:'currentColor','stroke-width':19,'stroke-linejoin':'round'});
   const pieces = positions.map(([c], n) => {
     if (n === 16) return node('path', text, {d:'M0 -888.6H250.3V0H0Z M0 -1274H250.3V-1023.7H0Z',stroke:'none'});
     if (glyphs[c]) return node('path', text, {d:glyphs[c]});
   });
-  const by = byPositions.map(([c]) => byPaths[c] && node('path', signature, {d:byPaths[c]}));
+  // Register the pen drawing to the same coordinates as the Signature banner.
+  const banner = node('g', logo, {transform:'scale(1.05) translate(-1280 -717)'});
+  const equals = node('path', banner, {d:'M615 691H736.5V718H615ZM615 733.75H702.75V760.75H615Z'});
+  const pen = node('g', banner, {fill:'none',stroke:'currentColor','stroke-width':6,'stroke-linecap':'round','stroke-linejoin':'round'});
+  // Slightly heavier lettering keeps the signature legible at sidebar size.
+  const hand = node('g', pen, {transform:'translate(1687 795) scale(.7)','stroke-width':9.8});
+  function stroke(parent,d,length,from,to) {
+    const line=node('path',parent,{d,'stroke-dasharray':length});
+    return {line,length,from,to};
+  }
+  const strokes = [
+    stroke(pen,'M716 751 C760 737.5 752 632 900 606 C1019 585 990 542 942 564 C886 589 886 642 941 632 C1015 619 1090 588 1123.5 655.5',708,3.83,4.52),
+    stroke(hand,'M33 4 C27 19 16 39 7 64 C3 75 3 81 12 77 C25 72 42 45 33 43 C24 41 10 57 6 71',173,4.46,4.60),
+    stroke(hand,'M49 45 C44 76 51 82 73 49 L37 113',133,4.60,4.71),
+    stroke(hand,'M139 2 Q122 36 105 85',90,4.75,4.82),
+    stroke(hand,'M178 1 Q161 39 148 81',86,4.82,4.89),
+    stroke(hand,'M102 58 Q129 47 170 42',71,4.89,4.95),
+    stroke(hand,'M202 36 C191 22 165 66 178 67 Q191 65 205 37 C201 48 190 76 216 53 L232 34 L220 63 Q266 9 251 48 C246 67 270 55 295 46 Q337 31 362 28',382,4.95,5.28)
+  ];
   const norm = (t,a,b) => Math.min(1,Math.max(0,(t-a)/(b-a)));
   const ease = (t,a,b) => {const v=norm(t,a,b);return v*v*v*(10+v*(-15+6*v));};
   const soft = (t,a,b) => {const v=norm(t,a,b);return v*v*(3-2*v);};
@@ -118,13 +133,18 @@
       unfold(8,18,right,3.515,4.313,.315);
     }
     const intro=t<2.93;
-    art.setAttribute('transform','scale('+(1+.135*(1-e(2.93,3.69)))+')');
+    // Unfold LiT directly into the banner's wordmark without a crossfade.
+    const fit=e(2.93,3.79);
+    art.setAttribute('transform','translate('+(94.5*fit)+' '+(49.35*fit)+') scale('+mix(1.135,1.05*.827,fit)+')');
     text.setAttribute('visibility',intro?'hidden':'visible');
-    signature.setAttribute('opacity',s(4.11,4.496));
-    const back=1-s(4.097,4.602);
-    by.forEach((el,j)=>{
-      if(el) el.setAttribute('transform','translate('+(byPositions[j][1]+(j-2.5)*4*back)+' '+(130+34*back*back)+') scale(.1)');
-    });
+    const reveal=s(3.53,3.88);
+    equals.setAttribute('opacity',reveal);
+    equals.setAttribute('transform','translate('+(32*(1-reveal))+' 0)');
+    for(const {line,length,from,to} of strokes) {
+      const progress=s(from,to);
+      line.setAttribute('visibility',progress>0?'visible':'hidden');
+      line.setAttribute('stroke-dashoffset',length*(1-progress));
+    }
     const low=bottom-foot;
     const shelf=topT+capHeight;
     const path=[
@@ -143,7 +163,7 @@
 
   // A new tab gets a single play when the title actually comes into view.
   // Keep the native home anchor and leave the site name usable without scripts.
-  const finalTime=4.63;
+  const finalTime=5.3;
   let seen=false;
   try { seen=sessionStorage.getItem(storageKey)==='1'; } catch {}
   const animate=!seen && !motion.matches && 'IntersectionObserver' in window;
