@@ -634,7 +634,14 @@ body:has(.lit-header) {
     vertical-align:middle;
     &:hover {background:var(--lit-wash)}
   }
+  #mode-toggle:not(:focus-visible) {box-shadow:none}
   #mode-toggle::after {display:none}
+  .sidebar-bottom #mode-toggle + .dropdown-menu.show {
+    inset:calc(100% + .3rem) 0 auto auto !important;
+    transform:none !important;
+    padding-inline:.35rem;
+    .dropdown-item {display:flex;align-items:center;color:var(--lit-ink)}
+  }
   .dropdown-menu {margin-bottom:0;--bs-dropdown-font-size:.93rem;--bs-dropdown-bg:var(--lit-paper)}
   .dropdown-item {font-family:var(--lit-ui);padding:.55rem 1rem;color:var(--lit-ink)}
   .dropdown-item.active {color:#141414;background:var(--lit-yellow)}
@@ -644,6 +651,8 @@ body:has(.lit-header) {
     gap:.75rem;
     width:100%;
     min-width:0;
+    max-width:none;
+    margin:0;
     border:0;
     border-radius:0;
     background:transparent;
@@ -673,7 +682,26 @@ body:has(.lit-header) {
 html:not([data-bs-theme="dark"]) #mode-toggle .lit-sun,
 html[data-bs-theme="dark"] #mode-toggle .lit-moon { display:none }
 body:has(#search.d-flex) .lit-up {display:none}
-.lit-results {width:min(100%,55rem);padding-inline:1.5rem}
+#main-wrapper #search-result-wrapper {
+  width:100%;
+  max-width:none;
+  margin-inline:auto;
+  .lit-results {
+    width:min(100% - 2 * var(--lit-pad),55rem);
+    margin:1rem auto 0;
+    padding:0;
+  }
+  #search-results {
+    padding-inline:0;
+    article {
+      width:100%;
+      flex:0 0 100%;
+      margin:0 0 1.5rem;
+      padding-inline:0!important;
+      h2 a {color:var(--lit-ink)}
+    }
+  }
+}
 #lit-matches a:not([hidden]) {
   display:flex;
   gap:1rem;
@@ -779,6 +807,15 @@ body:has(#search.d-flex) .lit-up {display:none}
   color:var(--lit-muted);
   font:600 .94rem var(--lit-ui);
   a {color:inherit;font:inherit;text-decoration:none;border:0;}
+  .visually-hidden {
+    position:absolute;
+    width:1px;
+    height:1px;
+    margin:-1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+    white-space:nowrap;
+  }
 }
 .lit-social {
   display:flex;
