@@ -1,0 +1,5 @@
+<footer class="lit-footer" aria-label="Site Info">
+  <a href="{{ '/about/' | relative_url }}" class="lit-author">{% if include.lang == 'en' %}{{ site.tagline_en }}{% else %}{{ site.tagline }}{% endif %}</a>
+  <span class="visually-hidden">© {{ 'now' | date: '%Y' }} {{ site.data.locales[include.lang].copyright.brief }}</span>
+  {% include lit-social.html %}
+</footer>

@@ -1,0 +1,17 @@
+<div id="search-result-wrapper" class="d-flex justify-content-center d-none">
+  <div class="lit-results content">
+    <div id="lit-matches">
+      {% assign groups = 'study works' | split: ' ' %}
+      {% for group in groups %}
+        {% for s in site.data[group] %}
+          <a href="{{ s.slug | prepend: '/' | prepend: group | prepend: '/' | append: '/' | relative_url }}" data-keywords="{{ s.title | escape }} {{ s.title_en | escape }} {{ s.topics | escape }} {{ s.topics_en | escape }}">
+            {% if include.lang == 'en' %}{{ s.title_en }}{% else %}{{ s.title }}{% endif %}
+            <span>{{ site.data.locales[include.lang].tabs[group] }}</span>
+          </a>
+        {% endfor %}
+      {% endfor %}
+    </div>
+    <div id="search-hints">{% include_cached trending-tags.html lang=include.lang %}</div>
+    <div id="search-results" class="d-flex flex-wrap justify-content-center text-muted mt-3"></div>
+  </div>
+</div>

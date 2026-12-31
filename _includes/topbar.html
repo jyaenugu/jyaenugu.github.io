@@ -1,0 +1,14 @@
+{% comment %}Keep a path back to the parent series on article pages. The main controls live in the header.{% endcomment %}
+{% if page.layout == 'post' and page.series %}
+  {% assign series = site.data.study | where: 'slug', page.series | first %}
+  {% assign group = 'study' %}
+  {% unless series %}
+    {% assign series = site.data.works | where: 'slug', page.series | first %}
+    {% assign group = 'works' %}
+  {% endunless %}
+  {% if series %}
+    <nav class="lit-up" aria-label="Breadcrumb">
+      <a href="{{ series.slug | prepend: '/' | prepend: group | prepend: '/' | append: '/' | relative_url }}">{% if page.lang == 'en' %}{{ series.title_en }}{% else %}{{ series.title }}{% endif %}</a>
+    </nav>
+  {% endif %}
+{% endif %}

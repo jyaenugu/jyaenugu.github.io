@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Korean and English versions of the site, switched with the language
-# bar at the bottom of the sidebar.
+# bar in the top navigation.
 #
 # A page under /en/ is the English version of the page at the same address
 # without /en (/en/posts/x/ and /posts/x/). For posts, the same file name in
@@ -116,11 +116,11 @@ module Translations
     pair = page.data["translation"]
     if page.data["lang"] == "en"
       url = pair ? pair["ko"] : "/"
-      %(<a class="lang-toggle" lang="ko" hreflang="ko" href="#{base}#{url}" aria-label="한국어로 보기" title="한국어로 보기"><span>한국어</span><span class="on">English</span></a>)
+      %(<a class="lang-toggle" lang="ko" hreflang="ko" href="#{base}#{url}" aria-label="한국어로 보기" title="한국어로 보기">한</a>)
     else
       is_post = page.respond_to?(:collection) && page.collection.label == "posts"
       url = pair ? pair["en"] : "/en/#{"#korean-only" if is_post}"
-      %(<a class="lang-toggle" lang="ko" hreflang="en" href="#{base}#{url}" aria-label="영어로 보기" title="영어로 보기"><span class="on">한국어</span><span>영어</span></a>)
+      %(<a class="lang-toggle" lang="en" hreflang="en" href="#{base}#{url}" aria-label="영어로 보기" title="영어로 보기">EN</a>)
     end
   end
 

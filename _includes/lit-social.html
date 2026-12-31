@@ -1,0 +1,8 @@
+<div class="lit-social">
+  {% assign contacts = site.data.contact | reverse %}
+  {% for contact in contacts %}
+    {% if contact.url %}
+      <a href="{{ contact.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ contact.type }}">{% include lit-icons.html name=contact.type %}</a>
+    {% endif %}
+  {% endfor %}
+</div>

@@ -1,0 +1,46 @@
+{% comment %}Chirpy includes this before main. Retain the IDs used by its search and mode controls.{% endcomment %}
+{% assign ui = site.data.locales[include.lang] %}
+{% assign local_path = page.translation.ko | default: page.url %}
+{% assign section = local_path | split: '/' | slice: 1 | first %}
+{% if page.url == '/' or page.url == '/en/' %}
+  {% assign section = 'home' %}
+{% elsif page.layout == 'post' %}
+  {% assign creative = site.data.works | where: 'slug', page.series | first %}
+  {% if creative or page.collection == 'albums' %}{% assign section = 'works' %}{% else %}{% assign section = 'study' %}{% endif %}
+{% endif %}
+<header id="sidebar" class="lit-header" aria-label="Top Bar">
+  <a class="lit-brand" id="topbar-title" href="{{ '/' | relative_url }}" aria-label="Loss in Translation by Han">{{ site.title }}</a>
+
+  <nav aria-label="{% if page.lang == 'en' %}Main menu{% else %}주 메뉴{% endif %}">
+    {% assign items = 'home study works about' | split: ' ' %}
+    {% for key in items %}
+      {% assign route = '/' %}
+      {% unless key == 'home' %}{% assign route = '/' | append: key | append: '/' %}{% endunless %}
+      <a class="nav-link" href="{{ route | relative_url }}"{% if key == section %} aria-current="{% if local_path == route %}page{% else %}location{% endif %}"{% endif %}><span>{{ ui.tabs[key] }}</span></a>
+    {% endfor %}
+  </nav>
+  <div class="lit-tools">
+    <button type="button" id="search-trigger" aria-label="Search" aria-controls="search-input" aria-expanded="false">{% include lit-icons.html name="search" %}</button>
+    {% comment %}Translations.finish inserts the paired language link just before sidebar-bottom.{% endcomment %}
+    <div class="sidebar-bottom dropdown">
+      {% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}
+        <button type="button" aria-label="Switch Mode" id="mode-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          {% include lit-icons.html name="moon" %}{% include lit-icons.html name="sun" %}
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          {% assign modes = 'light dark system' | split: ' ' %}
+          {% for option in modes %}
+            <li><button class="dropdown-item" type="button" data-theme-mode="{{ option }}">{{ ui.theme[option] }}</button></li>
+          {% endfor %}
+        </ul>
+      {% endunless %}
+    </div>
+  </div>
+  <search id="search">
+    {% include lit-icons.html name="search" %}
+    <input id="search-input" type="search" aria-label="Search" autocomplete="off" placeholder="{{ ui.search.hint | capitalize }}…">
+  </search>
+  <button type="button" id="search-cancel">{{ ui.search.cancel }}</button>
+  {% comment %}Required by initSidebar and MobileSearchBar. The navigation is always visible.{% endcomment %}
+  <button type="button" id="sidebar-trigger" hidden aria-label="Sidebar"></button>
+</header>

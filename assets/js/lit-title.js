@@ -1,8 +1,8 @@
-/* Loss in Translation by Han | in-place enhancement for the Chirpy sidebar.
+/* Loss in Translation by Han | animated home link in the navigation bar.
    The theme anchor keeps its localized href. No audio, video player, CDN or web font. */
 (() => {
   'use strict';
-  const link = document.querySelector('#sidebar .profile-wrapper a.site-title');
+  const link = document.querySelector('#sidebar .lit-brand');
   if (!link || link.querySelector('.lit-logo')) return;
   const storageKey = 'lit:sidebar:intro:1';
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,7 +20,7 @@
   const art = node('g', logo);
   const ink = node('path', art);
   const tile = node('rect', art, {
-    fill: '#ffcb05', 'vector-effect': 'non-scaling-stroke',
+    fill: '#ffca08', 'vector-effect': 'non-scaling-stroke',
     stroke: 'var(--lit-ring, transparent)', 'stroke-width': '1.1', 'paint-order': 'stroke fill'
   });
   // Glyph paths from the original Inter wordmark, in tenths of a design unit.
@@ -57,6 +57,7 @@
   const curve = (v,a,b,c,d) => {
     const u=1-v;return a*u*u*u+3*b*v*u*u+3*c*u*v*v+d*v*v*v;
   };
+  let launchScale=1.135;
   function draw(t) {
     const e=(a,b)=>ease(t,a,b);
     const s=(a,b)=>soft(t,a,b);
@@ -135,7 +136,7 @@
     const intro=t<2.93;
     // Unfold LiT directly into the banner's wordmark without a crossfade.
     const fit=e(2.93,3.79);
-    art.setAttribute('transform','translate('+(94.5*fit)+' '+(49.35*fit)+') scale('+mix(1.135,1.05*.827,fit)+')');
+    art.setAttribute('transform','translate('+(94.5*fit)+' '+(49.35*fit)+') scale('+mix(launchScale,1.05*.827,fit)+')');
     text.setAttribute('visibility',intro?'hidden':'visible');
     const reveal=s(3.53,3.88);
     equals.setAttribute('opacity',reveal);
@@ -185,6 +186,8 @@
       observer=null;
       try {sessionStorage.setItem(storageKey,'1');} catch {}
     }
+    // Fit the highest point of the tile's arc inside the navigation row.
+    launchScale=Math.min(1.135,1.71*link.clientHeight/Math.max(1,logo.getBoundingClientRect().width));
     draw(0);
     let start;
     function tick(now) {
