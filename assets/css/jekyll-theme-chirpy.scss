@@ -566,8 +566,71 @@ html[data-bs-theme="dark"] #sidebar .lang-toggle:hover span:not(.on) {
 }
 
 /* Home */
-main:has(.studio-home) + #panel-wrapper .access { display: none; }
-main:has(.studio-home) + #panel-wrapper { border-left: 0; }
+/* Center the home mark in the space between the top bar and footer. */
+#main-wrapper > .container:has(.studio-home) {
+  margin-inline: auto;
+
+  main,
+  #tail-wrapper {
+    flex: 0 0 100%;
+    max-width: 100%;
+    padding-inline: clamp(0.75rem, 2vw, 1.5rem) !important;
+  }
+
+  #panel-wrapper { display: none; }
+
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+  }
+
+  /* Keep the page heading available to assistive technology. */
+  .dynamic-title {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    margin: 0;
+    padding: 0;
+  }
+
+  .content { margin-top: 0; }
+}
+
+.lit-exhibit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.65rem, 4cqi, 2.75rem);
+  margin: 0;
+  padding-block: clamp(2rem, 7svh, 5rem);
+  text-align: center;
+  color: #111;
+
+  svg {
+    display: block;
+    width: clamp(9rem, 36cqi, 16rem);
+    max-width: 75%;
+    height: auto;
+  }
+
+  figcaption {
+    color: #454543;
+    font-family: "Lora", Georgia, serif;
+    font-size: clamp(0.875rem, 5cqi, 1.375rem);
+    font-style: italic;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+}
+
+html[data-bs-theme="dark"] .lit-exhibit {
+  color: #fff;
+  figcaption { color: #dededb; }
+}
 
 #main-wrapper .content .studio-home {
   container-type: inline-size;
