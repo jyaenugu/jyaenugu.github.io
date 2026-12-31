@@ -15,7 +15,7 @@
   }
   const logo = node('svg', null, {
     viewBox: '-720 -290 1440 580', class: 'lit-logo', fill: 'currentColor',
-    'aria-hidden': 'true', focusable: 'false', style: 'overflow:visible'
+    'aria-hidden': 'true', focusable: 'false', style: 'overflow:visible;pointer-events:none'
   });
   const art = node('g', logo);
   const ink = node('path', art);
@@ -150,19 +150,22 @@
   draw(animate?0:finalTime);
   link.setAttribute('aria-label','Loss in Translation by Han');
   link.replaceChildren(logo);
-  if(!animate)return;
-  let frame, started=false;
+  let frame=null, observer=null;
   function finish() {
-    observer.disconnect();
-    cancelAnimationFrame(frame);
+    observer?.disconnect();
+    observer=null;
+    if(frame!==null)cancelAnimationFrame(frame);
+    frame=null;
     draw(finalTime);
-    motion.removeEventListener?.('change',finish);
   }
-  const observer=new IntersectionObserver(([entry])=>{
-    if(started||entry.intersectionRatio<.8)return;
-    started=true;
-    observer.disconnect();
-    try {sessionStorage.setItem(storageKey,'1');} catch {}
+  function play() {
+    if(frame!==null || motion.matches)return;
+    if(observer){
+      observer.disconnect();
+      observer=null;
+      try {sessionStorage.setItem(storageKey,'1');} catch {}
+    }
+    draw(0);
     let start;
     function tick(now) {
       if(start===undefined)start=now;
@@ -172,7 +175,18 @@
       frame=requestAnimationFrame(tick);
     }
     frame=requestAnimationFrame(tick);
-  },{threshold:[.8]});
-  observer.observe(link);
-  motion.addEventListener?.('change',finish);
+  }
+  if(animate){
+    observer=new IntersectionObserver(([entry])=>{
+      if(observer && entry.intersectionRatio>=.8)play();
+    },{threshold:[.8]});
+    observer.observe(link);
+  }
+  // Listen on the fixed home link so the moving shapes cannot trigger a replay.
+  link.addEventListener('pointerenter',event=>{
+    if(event.pointerType==='mouse')play();
+  });
+  motion.addEventListener?.('change',()=>{
+    if(motion.matches)finish();
+  });
 })();
