@@ -696,6 +696,9 @@ body:has(#search.d-flex) .lit-up {display:none}
     article {
       width:100%;
       flex:0 0 100%;
+      /* Chirpy offsets the final odd entry for its two-column search layout. */
+      position:static;
+      inset:auto!important;
       margin:0 0 1.5rem;
       padding-inline:0!important;
       h2 a {color:var(--lit-ink)}
