@@ -875,7 +875,8 @@ body:has(#search.d-flex) .lit-up {display:none}
     word-break:keep-all;
     text-wrap:balance;
   }
-  p span {
+  .lit-clause {display:inline-block;max-width:100%}
+  .lit-clause span {
     text-decoration:underline var(--lit-yellow) 2px;
     text-underline-offset:.2em;
   }
