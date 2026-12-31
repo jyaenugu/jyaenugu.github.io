@@ -7,6 +7,7 @@ if ENV["GITHUB_ACTIONS"]
 
     checked = redirects = 0
     base = site.config["baseurl"]
+    home_caption = "Knowledge as a Creative Medium"
     pages = Translations.by_url
     pages.each do |url, page|
       pair = page.data["translation"]
@@ -44,7 +45,8 @@ if ENV["GITHUB_ACTIONS"]
       end
       unless english
         ui = doc.css("#sidebar, #topbar, footer, .studio-home, .study-back, .study-title, .research-cv h2")
-        remaining = ui.text.scan(/[A-Za-z]+/).uniq
+        words = url == root ? ui.text.sub(home_caption, "") : ui.text
+        remaining = words.scan(/[A-Za-z]+/).uniq
         Jekyll.logger.warn "Translations:", "English in #{url}: #{remaining.join(', ')}" unless remaining.empty?
       end
 
@@ -52,12 +54,18 @@ if ENV["GITHUB_ACTIONS"]
         hint = doc.at_css("#search-input")&.[]("placeholder").to_s
         raise "Check search at #{url}" unless hint.start_with?(locale["search"]["hint"].capitalize)
 
+        home = doc.at_css("main .studio-home")
+        exhibit = home&.at_css("figure.lit-exhibit")
+        unless exhibit && exhibit.at_css('svg[role="img"] path') && exhibit.at_css("svg rect") &&
+               exhibit.at_css("figcaption")&.text&.strip == home_caption
+          raise "Check the LiT mark and caption at #{url}"
+        end
+
         unless site.config["show_home_shelf"]
-          home = doc.at_css("main .studio-home")
-          unless home && home.element_children.empty? && home.text.strip.empty?
-            raise "Expected an empty home at #{url}"
+          unless home.element_children.size == 1 && home.text.strip == home_caption
+            raise "Expected only the LiT exhibit at #{url}"
           end
-          Jekyll.logger.info "Translations:", "#{url} empty home, sidebar: #{labels.join(', ')}"
+          Jekyll.logger.info "Translations:", "#{url} LiT exhibit, sidebar: #{labels.join(', ')}"
           next
         end
 
