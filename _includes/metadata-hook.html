@@ -48,3 +48,26 @@
     data-api="https://ask-worker.jyaenugu.workers.dev"
   ></script>
 {% endif %}
+
+<!-- LiT – reserve the original title slot while the animation initializes. -->
+<style>
+  #sidebar .profile-wrapper a.site-title {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 1440 / 580;
+    align-content: center;
+  }
+  #sidebar .site-title .lit-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    color: #141414;
+    --lit-ring: #241b06;
+  }
+  html[data-bs-theme="dark"] #sidebar .site-title .lit-logo {
+    color: #fff;
+    --lit-ring: transparent;
+  }
+</style>
+<script defer src="{{ '/assets/js/lit-title.js' | relative_url }}"></script>
