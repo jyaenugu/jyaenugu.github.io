@@ -83,7 +83,7 @@ function tween(t,points){
 }
 const unit=1.49, markScale=.391, xFinal=960-(842*unit+43+537*markScale)/2;
 const wordFinal=xFinal+537*markScale+43, dotFinal=wordFinal+831*unit;
-function slate(seconds) {
+function slate(seconds, shake = true) {
  const elapsed = Math.max(0, seconds - .08);
  const clock = 1.6 + (elapsed < .24 ? elapsed * elapsed / .48 : elapsed - .12);
  const t=clock-lead;
@@ -92,7 +92,7 @@ function slate(seconds) {
  const lit=1.135*1920/1440, k=lit*432/520, tilt=17.7;
  const pivotX=960-216*lit, pivotY=540+28*lit;
  const kick=13*p(.8,.835,.92)-3*p(.886,.966,1.065);
- const x=tween(t,[[.8,pivotX,0],[1.015,625,-245],[1.49,589,-122],[1.875,514,-227],[2.37,361,-315],[2.84,220,-182],[3.01,xFinal+25*markScale-3,0],[3.185,xFinal+25*markScale,0]]);
+ const x=tween(t,[[.8,pivotX,0],[1.015,625,-245],[1.49,589,-122],[1.875,514,-227],[2.37,361,-315],[2.84,220,-182],[3.067,xFinal+25*markScale,0]]);
  const scale=tween(t,[[.80,k,0],[.933,1.04,-1.51],[1.182,.618,-1.31],[1.44,markScale,0]]);
  const pivotEnd=540+54*markScale;
  const y=pivotY-21*e(.617,.8)+kick-(pivotY-21-pivotEnd)*e(.823,1.423);
@@ -119,16 +119,36 @@ function slate(seconds) {
  const clapper=lower+upper;
  const wordX=x+520*scale+43*s(.783,1.23);
  const type=at(wordX,540-50*unit,unit,word(clock));
- // Impact frees the yellow tile, which follows the writing and lands as punctuation.
- const z=e(.8,1.255);
- const size=mix(96*lit,22*unit,z);
- const cx=tween(t,[[.8,pivotX+384*lit,1500],[.889,1328,650],[1.04,1370,133],[1.78,1466,220],[2.196,1554,205],[2.858,1683,132],[3.053,dotFinal,0]]);
- const cy0=pivotY-21*e(.617,.8)+48*lit+5*p(.8,.835,.872);
- const cy1=540+39*unit;
- const cy=mix(cy0,cy1,ramp(t,.842,1.364))-118*arc(t,.89,1.364)-13*arc(t,1.364,1.654)-16*arc(t,1.969,2.298)-3*arc(t,2.298,2.481);
- const rot=180*(1-(1-ramp(t,.887,1.37))**1.5)+11*p(1.31,1.38,1.633)+90*s(1.957,2.301)+5*p(2.246,2.319,2.474);
- const tile=at(cx,cy,1,group('rotate('+num(rot)+')',rect(-size/2,-size/2,size,size,gold)));
- return clapper + type + tile;
+ // From the clap onward the source clock runs 0.2s ahead of playback.
+ // Short ballistic flight, then a single low rebound on the baseline.
+ const hit=1.233333, settle=hit+.1;
+ const size=mix(96*lit,22*unit,e(.8,hit));
+ const base=540+39*unit;
+ const launch=pivotY-21*e(.617,.8)+48*lit+5*p(.8,.835,.872);
+ const flight=ramp(t,.85,hit);
+ const bounce=arc(t,hit,settle);
+ let cy=mix(launch,base,flight)-80*arc(t,.85,hit)-5.5*bounce;
+ let rot=180*ramp(t,.849,hit)+3*bounce;
+ const turn=2.8, stop=3.066667;
+ const half=size/2;
+ let cx=tween(t,[[.8,pivotX+384*lit,1500],[.889,1328,650],[1.04,1370,133],
+   [1.78,1466,220],[2.196,1554,205],[turn,dotFinal-22*unit,128]]);
+
+ // Tip around the leading bottom corner. Accelerate into the flat side
+ // and lock the punctuation in place as the last stroke finishes.
+ if(t>=turn){
+   const u=ramp(t,turn,stop);
+   const a=Math.PI/2*(.14*u+.86*u*u);
+   cx=dotFinal-half+half*(Math.sin(a)-Math.cos(a));
+   cy=base+half-half*(Math.cos(a)+Math.sin(a));
+   rot=180+90*(.14*u+.86*u*u);
+ }
+ const tile=at(cx,cy,1,group('rotate('+num(rot)+')',rect(-half,-half,size,size,gold)));
+ // Only the ink reacts to a hit. Never move the link, page or resting tile.
+ const impact=atTime=>p(atTime,atTime+.018,atTime+.061)-.32*p(atTime+.061,atTime+.079,atTime+.121);
+ const dy=shake ? 4.4*impact(hit)+3.4*impact(stop) : 0;
+ const ink=clapper+type;
+ return (dy ? group('translate(0 '+num(dy)+')',ink) : ink)+tile;
 }
 
 // The two links stay usable even if scripts, audio or motion are disabled.
@@ -171,7 +191,7 @@ export function initHome(drawLit, fx) {
     fx.start(isSlate ? 'jyaenugu-weight' : 'lit-pen');
     function render(now) {
       const seconds = fx.seconds(now);
-      if (isSlate) screen.innerHTML = slate(seconds);
+      if (isSlate) screen.innerHTML = slate(seconds, !reduced.matches);
       else drawLit(.575 + seconds * 1.42);
       panel.classList.toggle('is-expanded', seconds >= (isSlate ? .68 : 1.625));
       if (seconds < duration) frame = requestAnimationFrame(render);
