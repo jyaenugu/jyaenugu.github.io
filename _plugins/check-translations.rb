@@ -36,12 +36,27 @@ if ENV["GITHUB_ACTIONS"]
       checked += 1
 
       locale = site.data["locales"][english ? "en" : site.config["lang"]]
-      menu = doc.css("#sidebar nav a.nav-link")
-      names = %w[home study works about].map { |key| locale["tabs"].fetch(key).downcase }
-      labels = menu.map { |a| a.at_css("span").text.strip.downcase }
       paths = ["", "study/", "works/", "about/"].map { |suffix| base + root + suffix }
-      unless labels == names && menu.map { |a| a["href"] } == paths
-        raise "Check sidebar at #{url} (#{labels.join(', ')})"
+      if url == root
+        # The two large home links take the place of the middle menu items.
+        panels = doc.css("main .lit-split .split-panel")
+        links = panels.css("a.split-link")
+        menu = [doc.at_css("#sidebar #topbar-title"), *links.to_a, doc.at_css("#sidebar .split-about")]
+        unless menu.map { |a| a&.[]("href") } == paths &&
+               menu.first.text.strip == site.config["tagline_en"] &&
+               menu.last.text.strip == locale["tabs"]["about"] &&
+               panels.map { |p| p["data-panel"] } == %w[study works] &&
+               panels.map { |p| p.at_css(".split-name")&.text&.strip } == ["Loss in Translation", "쟤누구씨 이야기"] &&
+               links.zip(%w[study works]).all? { |a, key| a["aria-label"].to_s.end_with?(locale["tabs"].fetch(key)) }
+          raise "Check home navigation at #{url}"
+        end
+      else
+        menu = doc.css("#sidebar nav a.nav-link")
+        names = %w[home study works about].map { |key| locale["tabs"].fetch(key).downcase }
+        labels = menu.map { |a| a.at_css("span").text.strip.downcase }
+        unless labels == names && menu.map { |a| a["href"] } == paths
+          raise "Check sidebar at #{url} (#{labels.join(', ')})"
+        end
       end
       unless english
         ui = doc.css("#sidebar, #topbar, footer, .studio-home, .study-back, .study-title, .research-cv h2")
@@ -55,17 +70,19 @@ if ENV["GITHUB_ACTIONS"]
         raise "Check search at #{url}" unless hint.start_with?(locale["search"]["hint"].capitalize)
 
         home = doc.at_css("main .studio-home")
-        exhibit = home&.at_css("figure.lit-exhibit")
-        unless exhibit && exhibit.at_css('svg[role="img"] path') && exhibit.at_css("svg rect") &&
-               exhibit.at_css("figcaption")&.text&.strip == home_caption
-          raise "Check the LiT mark and caption at #{url}"
+        split = home&.at_css(".lit-split")
+        unless split && split.at_css(".split-motto")&.text&.strip == home_caption &&
+               panels.all? { |p| p.at_css(".split-art svg rect") && p.at_css("button.split-replay") } &&
+               panels.first.at_css(".split-art svg path") &&
+               panels.last.at_css(".split-art svg rect[transform]")&.[]("transform").to_s.include?("rotate(-17.7)") &&
+               split.at_css("button.split-sound")&.[]("aria-pressed") == "false"
+          raise "Check both home logos, replay buttons, sound and caption at #{url}"
         end
 
         unless site.config["show_home_shelf"]
-          unless home.element_children.size == 1 && home.text.strip == home_caption
-            raise "Expected only the LiT exhibit at #{url}"
-          end
-          Jekyll.logger.info "Translations:", "#{url} LiT exhibit, sidebar: #{labels.join(', ')}"
+          raise "Expected only the split exhibit at #{url}" unless home.element_children.size == 1
+
+          Jekyll.logger.info "Translations:", "#{url} LiT and 쟤누구씨 이야기, links: #{paths.join(', ')}"
           next
         end
 
@@ -76,10 +93,10 @@ if ENV["GITHUB_ACTIONS"]
         unless covers.size == 3 && covers.all? { |a| a.at_css(".book-title") && a.at_css("svg path, svg ellipse") }
           raise "Check book covers at #{url}"
         end
-        links = doc.css(".studio-home a").map { |a| a["href"] }
+        links = doc.css(".studio-home > section a").map { |a| a["href"] }
         raise "Check home links at #{url}" unless links == expected.map { |path| "#{base}#{root}#{path}/" }
 
-        Jekyll.logger.info "Translations:", "#{url} sidebar: #{labels.join(', ')}, #{links.size} home links"
+        Jekyll.logger.info "Translations:", "#{url} #{links.size} shelf links"
       elsif [root + "study/", root + "works/"].include?(url)
         series = site.data.fetch(url.split("/").last)
         links = doc.css(".study-list a.study-title").map { |a| a["href"] }
