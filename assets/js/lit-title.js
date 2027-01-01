@@ -28,7 +28,7 @@
       clock = 0;
       started = performance.now();
       if (!enabled) return;
-      const clip = track = new Audio(new URL(name + '.mp3', audioBase).href);
+      const clip = track = new Audio(new URL(name + '.mp3?v=ink-steel-1', audioBase).href);
       clip.play().catch(() => { if (track === clip) this.stop(); });
     },
     seconds(now) {
