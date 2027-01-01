@@ -109,7 +109,8 @@ function slate(seconds) {
  const left=x;
  const top=y;
  const w=520*scale, thick=w*96/432;
- const lower=rect(left,top,w*(312+120*e(.84,1.12))/432,thick);
+ // The tile leaves a gap. Both bars keep the original LiT proportions.
+ const lower=rect(left,top,w*312/432,thick);
  const pivotLeft=left+thick*.12*hinge;
  const pivotDown=top-thick*.055*hinge;
 

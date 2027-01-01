@@ -2,7 +2,7 @@
    The theme anchor keeps its localized href. No audio, video player, CDN or web font. */
 (() => {
   'use strict';
-  const loadMotion = () => import('./lit-home.js?v=162a8318c0');
+  const loadMotion = () => import('./lit-home.js?v=965ef6341f');
   const works = document.querySelector('#sidebar .works-brand');
   if (works) {
     loadMotion().then(({ initWorksBanner }) => initWorksBanner(works));
