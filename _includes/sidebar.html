@@ -8,17 +8,21 @@
   {% assign creative = site.data.works | where: 'slug', page.series | first %}
   {% if creative or page.collection == 'albums' %}{% assign section = 'works' %}{% else %}{% assign section = 'study' %}{% endif %}
 {% endif %}
-<header id="sidebar" class="lit-header" aria-label="Top Bar">
-  <a class="lit-brand" id="topbar-title" href="{{ '/' | relative_url }}" aria-label="Loss in Translation by Han">{{ site.title }}</a>
+<header id="sidebar" class="lit-header{% if section == 'home' %} lit-landing{% endif %}" aria-label="Top Bar">
+  {% if section == 'home' %}
+    <a id="topbar-title" href="{{ '/' | relative_url }}" aria-current="page" lang="en">{{ site.tagline_en }}</a>
+  {% else %}
+    <a class="lit-brand" id="topbar-title" href="{{ '/' | relative_url }}" aria-label="Loss in Translation by Han">{{ site.title }}</a>
 
-  <nav aria-label="{% if page.lang == 'en' %}Main menu{% else %}주 메뉴{% endif %}">
-    {% assign items = 'home study works about' | split: ' ' %}
-    {% for key in items %}
-      {% assign route = '/' %}
-      {% unless key == 'home' %}{% assign route = '/' | append: key | append: '/' %}{% endunless %}
-      <a class="nav-link" href="{{ route | relative_url }}"{% if key == section %} aria-current="{% if local_path == route %}page{% else %}location{% endif %}"{% endif %}><span>{{ ui.tabs[key] }}</span></a>
-    {% endfor %}
-  </nav>
+    <nav aria-label="{% if page.lang == 'en' %}Main menu{% else %}주 메뉴{% endif %}">
+      {% assign items = 'home study works about' | split: ' ' %}
+      {% for key in items %}
+        {% assign route = '/' %}
+        {% unless key == 'home' %}{% assign route = '/' | append: key | append: '/' %}{% endunless %}
+        <a class="nav-link" href="{{ route | relative_url }}"{% if key == section %} aria-current="{% if local_path == route %}page{% else %}location{% endif %}"{% endif %}><span>{{ ui.tabs[key] }}</span></a>
+      {% endfor %}
+    </nav>
+  {% endif %}
   <div class="lit-tools">
     <button type="button" id="search-trigger" aria-label="Search" aria-controls="search-input" aria-expanded="false">{% include lit-icons.html name="search" %}</button>
     {% comment %}Translations.finish inserts the paired language link just before sidebar-bottom.{% endcomment %}
@@ -35,6 +39,11 @@
         </ul>
       {% endunless %}
     </div>
+    {% if section == 'home' %}
+      <a class="split-about" href="{{ '/about/' | relative_url }}">{{ ui.tabs.about }}
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+    {% endif %}
   </div>
   <search id="search">
     {% include lit-icons.html name="search" %}

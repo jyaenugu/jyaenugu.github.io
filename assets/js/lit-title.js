@@ -2,7 +2,8 @@
    The theme anchor keeps its localized href. No audio, video player, CDN or web font. */
 (() => {
   'use strict';
-  const link = document.querySelector('#sidebar .lit-brand');
+  const exhibit = document.querySelector('.lit-split [data-panel="study"] .split-art');
+  const link = exhibit || document.querySelector('#sidebar .lit-brand');
   if (!link || link.querySelector('.lit-logo')) return;
   const storageKey = 'lit:sidebar:intro:1';
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -160,6 +161,14 @@
     tile.setAttribute('x',width*(.5-lit));tile.setAttribute('y',-height/2);
     tile.setAttribute('width',width*lit);tile.setAttribute('height',height);
     tile.setAttribute('transform','translate('+x+' '+y+') rotate('+angle+')');
+  }
+
+  // The home exhibit uses the same SVG and pen strokes as the navigation.
+  if (exhibit) {
+    draw(.575);
+    exhibit.replaceChildren(logo);
+    import('./lit-home.js?v=55f17eb607').then(({ initHome }) => initHome(draw));
+    return;
   }
 
   // A new tab gets a single play when the title actually comes into view.
