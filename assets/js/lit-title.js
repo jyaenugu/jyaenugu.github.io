@@ -2,7 +2,7 @@
    The theme anchor keeps its localized href. Sound is opt-in for the current tab. */
 (() => {
   'use strict';
-  const loadMotion = () => import('./lit-home.js?v=f2e0671529');
+  const loadMotion = () => import('./lit-home.js?v=115903d3bc');
   // Keep direct visits and subpages still. A separate URL for the menu
   // also avoids reusing an older cached copy of the Works index.
   const menu = document.querySelector('#sidebar nav a[href$="/works/"]');
@@ -28,7 +28,7 @@
       clock = 0;
       started = performance.now();
       if (!enabled) return;
-      const clip = track = new Audio(new URL(name + '.mp3?v=ink-bounce-1', audioBase).href);
+      const clip = track = new Audio(new URL(name + '.mp3?v=ink-ball-2', audioBase).href);
       clip.play().catch(() => { if (track === clip) this.stop(); });
     },
     seconds(now) {

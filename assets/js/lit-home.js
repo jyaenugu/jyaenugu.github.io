@@ -93,7 +93,7 @@ function slate(seconds, shake = true) {
  const pivotX=960-216*lit, pivotY=540+28*lit;
  const kick=13*p(.8,.835,.92)-3*p(.886,.966,1.065);
  const x=tween(t,[[.8,pivotX,0],[1.015,625,-245],[1.49,589,-122],[1.875,514,-227],[2.37,361,-315],[2.84,220,-182],[3.067,xFinal+25*markScale,0]]);
- const scale=tween(t,[[.80,k,0],[.933,1.04,-1.51],[1.182,.618,-1.31],[1.44,markScale,0]]);
+ const scale=tween(t,[[.80,k,0],[.933,1.04,-1.51],[1.182,.675,-1.46],[1.44,markScale,0]]);
  const pivotEnd=540+54*markScale;
  const y=pivotY-21*e(.617,.8)+kick-(pivotY-21-pivotEnd)*e(.823,1.423);
 
@@ -118,45 +118,47 @@ function slate(seconds, shake = true) {
  const upper=group('translate('+num(pivotLeft)+' '+num(pivotDown)+') rotate('+num(-angle)+')',rect(0,-thick,w,thick+seam));
  const clapper=lower+upper;
  const wordX=x+520*scale+43*s(.783,1.23);
- const type=at(wordX,540-50*unit,unit,word(clock));
- // The rubber tile follows the five audio contacts, in playback frames at 60 fps.
- // The time between bounces shrinks by about 20% each time.
- const hits=[75,108,134,155,172];
+ // Let the top bar clear the ball before starting the first stroke.
+ const type=at(wordX,540-50*unit,unit,word(clock-.10*(1-soft(seconds,.8,1.19))));
+ // During the clap the square compresses in place, then becomes a ball.
+ // Start at the tip of the slate and travel with the lettering.
  const frame=seconds*60;
- const size=mix(96*lit,22*unit,e(.8,1.275));
- const base=540+39*unit;
- const launch=pivotY-21*e(.617,.8)+48*lit+5*p(.8,.835,.872);
- const cx=tween(t,[[.8,pivotX+384*lit,1500],[.889,1328,650],[1.04,1370,133],
-   [1.78,1466,220],[2.196,1554,205],[2.76,1657,151],[3.066667,dotFinal,0]]);
- const flight=ramp(frame,38,hits[0]);
- let cy=mix(launch,base,flight)-190*arc(frame,38,hits[0]);
- let rot=90*flight;
- let squeeze=0;
- for(let i=0;i<hits.length;i++){
+ const hits=[76,106,132,154,172];
+ const cx=tween(seconds,[[.6,pivotX+384*lit,0],[.8,1218,52],
+   [1.07,1242,125],[1.31,1308,291],[1.92,1529,250],
+   [2.22,1611,205],[2.6,1665,149],[172/60,dotFinal,0]]);
+ const roundness=soft(frame,36,44)*(1-soft(frame,173,181));
+ const size=mix(96*lit,60,soft(frame,36,62))-14*soft(frame,80,150)
+   -(46-22*unit)*soft(frame,151,172);
+ const floor=mix(top+thick,540+50*unit,soft(frame,41,61));
+ let lift=0, squash=.146*curve(frame,36,39,44), stretch=0;
+ let takeoff=44;
+ for(let i=0;i<hits.length;i++) {
    const touch=hits[i];
-   if(frame<touch) break;
-   const elapsed=frame-touch;
-   // Compress against the baseline and recover before the next flight.
-   squeeze=(.21-.035*i)*curve(elapsed,0,1,2);
-   const next=hits[i+1];
-   if(!next) break;
-   const lift=touch+2;
-   const u=ramp(frame,lift,next);
-   const airborne=arc(frame,lift,next);
-   // Constant gravity gives each shorter flight a proportionally lower apex.
-   cy=base-490*((next-lift)/60)**2*airborne;
-   rot=90+90*Math.min(2,i+u)+(i===2?14:i===3?-8:0)*airborne;
-   if(frame<next) break;
+   if(frame<touch){
+     const u=ramp(frame,takeoff,touch);
+     const dt=(touch-takeoff)/60;
+     lift=340*dt*dt*4*u*(1-u);
+     // Slight elongation at speed, circular at the apex.
+     stretch=.09*dt/.533*(2*u-1)**2*soft(u,0,.10)*(1-soft(u,.91,1));
+     break;
+   }
+   const contact=frame-touch;
+   squash=(.19-.025*i)*curve(contact,0,1.4,3);
+   takeoff=touch+3;
  }
- const sy=1-squeeze;
+ const sy=1-squash+stretch;
  const half=size/2;
- cy+=half*squeeze;
- const turn=group('rotate('+num(rot)+')',rect(-half,-half,size,size,gold));
- const tile=at(cx,cy,1,squeeze ? group('scale('+num(1/sy)+' '+num(sy)+')',turn) : turn);
- // Give only the ink a tiny response to the first landing.
- const dy=shake ? 1.7*curve(frame,hits[0],hits[0]+1,hits[0]+4) : 0;
+ const cy=floor-lift-half*sy;
+ const rx=roundness ? ' rx="'+num(half*roundness)+'"' : '';
+ const shape=rect(-half,-half,size,size,gold+rx);
+ const tile=at(cx,cy,1,sy===1 ? shape : group('scale('+num(1/sy)+' '+num(sy)+')',shape));
+ const shade=roundness*soft(frame,44,57)*(.035+.096*Math.exp(-lift/30));
+ const shadow=shade ? '<ellipse cx="'+num(cx)+'" cy="'+num(floor+1)+'" rx="'+
+   num(half*(.86+lift/240))+'" ry="'+num(half*.092)+'" opacity="'+num(shade)+'"/>' : '';
+ const dy=shake ? 1.2*curve(frame,hits[0],hits[0]+1,hits[0]+4) : 0;
  const ink=clapper+type;
- return (dy ? group('translate(0 '+num(dy)+')',ink) : ink)+tile;
+ return (dy ? group('translate(0 '+num(dy)+')',ink) : ink)+shadow+tile;
 }
 
 // The two links stay usable even if scripts, audio or motion are disabled.
