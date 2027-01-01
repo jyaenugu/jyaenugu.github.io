@@ -119,34 +119,42 @@ function slate(seconds, shake = true) {
  const clapper=lower+upper;
  const wordX=x+520*scale+43*s(.783,1.23);
  const type=at(wordX,540-50*unit,unit,word(clock));
- // From the clap onward the source clock runs 0.2s ahead of playback.
- // Short ballistic flight, then a single low rebound on the baseline.
- const hit=1.233333, settle=hit+.1;
- const size=mix(96*lit,22*unit,e(.8,hit));
+ // The rubber tile follows the five audio contacts, in playback frames at 60 fps.
+ // The time between bounces shrinks by about 20% each time.
+ const hits=[75,108,134,155,172];
+ const frame=seconds*60;
+ const size=mix(96*lit,22*unit,e(.8,1.275));
  const base=540+39*unit;
  const launch=pivotY-21*e(.617,.8)+48*lit+5*p(.8,.835,.872);
- const flight=ramp(t,.85,hit);
- const bounce=arc(t,hit,settle);
- let cy=mix(launch,base,flight)-80*arc(t,.85,hit)-5.5*bounce;
- let rot=180*ramp(t,.849,hit)+3*bounce;
- const turn=2.8, stop=3.066667;
- const half=size/2;
- let cx=tween(t,[[.8,pivotX+384*lit,1500],[.889,1328,650],[1.04,1370,133],
-   [1.78,1466,220],[2.196,1554,205],[turn,dotFinal-22*unit,128]]);
-
- // Tip around the leading bottom corner. Accelerate into the flat side
- // and lock the punctuation in place as the last stroke finishes.
- if(t>=turn){
-   const u=ramp(t,turn,stop);
-   const a=Math.PI/2*(.14*u+.86*u*u);
-   cx=dotFinal-half+half*(Math.sin(a)-Math.cos(a));
-   cy=base+half-half*(Math.cos(a)+Math.sin(a));
-   rot=180+90*(.14*u+.86*u*u);
+ const cx=tween(t,[[.8,pivotX+384*lit,1500],[.889,1328,650],[1.04,1370,133],
+   [1.78,1466,220],[2.196,1554,205],[2.76,1657,151],[3.066667,dotFinal,0]]);
+ const flight=ramp(frame,38,hits[0]);
+ let cy=mix(launch,base,flight)-190*arc(frame,38,hits[0]);
+ let rot=90*flight;
+ let squeeze=0;
+ for(let i=0;i<hits.length;i++){
+   const touch=hits[i];
+   if(frame<touch) break;
+   const elapsed=frame-touch;
+   // Compress against the baseline and recover before the next flight.
+   squeeze=(.21-.035*i)*curve(elapsed,0,1,2);
+   const next=hits[i+1];
+   if(!next) break;
+   const lift=touch+2;
+   const u=ramp(frame,lift,next);
+   const airborne=arc(frame,lift,next);
+   // Constant gravity gives each shorter flight a proportionally lower apex.
+   cy=base-490*((next-lift)/60)**2*airborne;
+   rot=90+90*Math.min(2,i+u)+(i===2?14:i===3?-8:0)*airborne;
+   if(frame<next) break;
  }
- const tile=at(cx,cy,1,group('rotate('+num(rot)+')',rect(-half,-half,size,size,gold)));
- // Only the ink reacts to a hit. Never move the link, page or resting tile.
- const impact=atTime=>p(atTime,atTime+.018,atTime+.061)-.32*p(atTime+.061,atTime+.079,atTime+.121);
- const dy=shake ? 4.4*impact(hit)+3.4*impact(stop) : 0;
+ const sy=1-squeeze;
+ const half=size/2;
+ cy+=half*squeeze;
+ const turn=group('rotate('+num(rot)+')',rect(-half,-half,size,size,gold));
+ const tile=at(cx,cy,1,squeeze ? group('scale('+num(1/sy)+' '+num(sy)+')',turn) : turn);
+ // Give only the ink a tiny response to the first landing.
+ const dy=shake ? 1.7*curve(frame,hits[0],hits[0]+1,hits[0]+4) : 0;
  const ink=clapper+type;
  return (dy ? group('translate(0 '+num(dy)+')',ink) : ink)+tile;
 }
