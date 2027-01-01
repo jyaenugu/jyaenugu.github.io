@@ -1,15 +1,55 @@
 /* Loss in Translation by Han | animated home link in the navigation bar.
-   The theme anchor keeps its localized href. No audio, video player, CDN or web font. */
+   The theme anchor keeps its localized href. Sound is opt-in for the current tab. */
 (() => {
   'use strict';
-  const loadMotion = () => import('./lit-home.js?v=18565566d0');
+  const loadMotion = () => import('./lit-home.js?v=209cf7e236');
   // Keep direct visits and subpages still. A separate URL for the menu
   // also avoids reusing an older cached copy of the Works index.
   const menu = document.querySelector('#sidebar nav a[href$="/works/"]');
   if (menu) menu.search = '?intro=slate';
+  // Follow the home sound switch on both banners, including on subpaths.
+  const audioBase = new URL('../audio/', document.currentScript.src);
+  const soundKey = 'lit:logo-sound';
+  let enabled = false, track, started, clock = 0;
+  try { enabled = sessionStorage.getItem(soundKey) === 'on'; } catch {}
+  const fx = {
+    get enabled() { return enabled; },
+    set(on) {
+      enabled = on;
+      try { sessionStorage.setItem(soundKey, on ? 'on' : 'off'); } catch {}
+      if (!on) this.stop();
+    },
+    stop() {
+      track?.pause();
+      track = null;
+    },
+    start(name) {
+      this.stop();
+      clock = 0;
+      started = performance.now();
+      if (!enabled) return;
+      const clip = track = new Audio(new URL(name + '.mp3', audioBase).href);
+      clip.play().catch(() => { if (track === clip) this.stop(); });
+    },
+    seconds(now) {
+      // Use the audio clock, but never stall or rewind a logo on a slow load.
+      if (track && !track.paused && !track.ended && track.currentTime > clock) {
+        clock = track.currentTime;
+        started = now - clock * 1000;
+      } else if (track && !track.ended && now - started - clock * 1000 < 250) {
+        return clock;
+      } else {
+        this.stop();
+        clock = Math.max(clock, (now - started) / 1000);
+      }
+      return clock;
+    }
+  };
+  window.addEventListener('pagehide', () => fx.stop());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) fx.stop(); });
   const works = document.querySelector('#sidebar .works-brand');
   if (works) {
-    loadMotion().then(({ initWorksBanner }) => initWorksBanner(works));
+    loadMotion().then(({ initWorksBanner }) => initWorksBanner(works, fx));
     return;
   }
   const exhibit = document.querySelector('.lit-split [data-panel="study"] .split-art');
@@ -177,7 +217,7 @@
   if (exhibit) {
     draw(.575);
     exhibit.replaceChildren(logo);
-    loadMotion().then(({ initHome }) => initHome(draw));
+    loadMotion().then(({ initHome }) => initHome(draw, fx));
     return;
   }
 
@@ -196,6 +236,7 @@
     observer=null;
     if(frame!==null)cancelAnimationFrame(frame);
     frame=null;
+    fx.stop();
     draw(finalTime);
   }
   function play() {
@@ -208,10 +249,9 @@
     // Fit the highest point of the tile's arc inside the navigation row.
     launchScale=Math.min(1.135,1.71*link.clientHeight/Math.max(1,logo.getBoundingClientRect().width));
     draw(0);
-    let start;
+    fx.start("lit-pen-header");
     function tick(now) {
-      if(start===undefined)start=now;
-      const t=(now-start)/1000;
+      const t=fx.seconds(now);
       if(t>=finalTime || motion.matches){finish();return;}
       draw(t);
       frame=requestAnimationFrame(tick);

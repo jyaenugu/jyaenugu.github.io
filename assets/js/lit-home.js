@@ -125,30 +125,26 @@ function slate(seconds) {
  const cx=tween(t,[[.8,pivotX+384*lit,1500],[.889,1328,650],[1.04,1370,133],[1.78,1466,220],[2.196,1554,205],[2.858,1683,132],[3.053,dotFinal,0]]);
  const cy0=pivotY-21*e(.617,.8)+48*lit+5*p(.8,.835,.872);
  const cy1=540+39*unit;
- const cy=mix(cy0,cy1,ramp(t,.842,1.364))-157*arc(t,.89,1.364)-33*arc(t,1.364,1.654)-7*arc(t,1.654,1.815)-29*arc(t,1.969,2.298)-10*arc(t,2.298,2.481)-4*arc(t,2.878,3.048);
+ const cy=mix(cy0,cy1,ramp(t,.842,1.364))-118*arc(t,.89,1.364)-13*arc(t,1.364,1.654)-16*arc(t,1.969,2.298)-3*arc(t,2.298,2.481);
  const rot=180*(1-(1-ramp(t,.887,1.37))**1.5)+11*p(1.31,1.38,1.633)+90*s(1.957,2.301)+5*p(2.246,2.319,2.474);
  const tile=at(cx,cy,1,group('rotate('+num(rot)+')',rect(-size/2,-size/2,size,size,gold)));
  return clapper + type + tile;
 }
 
 // The two links stay usable even if scripts, audio or motion are disabled.
-export function initHome(drawLit) {
+export function initHome(drawLit, fx) {
   const home = document.querySelector('.lit-split');
   const study = home.querySelector('[data-panel="study"]');
   const works = home.querySelector('[data-panel="works"]');
   const screen = works.querySelector('.split-art svg');
   const sound = home.querySelector('.split-sound');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const track = new Audio();
-  track.preload = 'none';
-  track.src = sound.dataset.audio;
-  let active, frame, pending, resetTimer, soundEnabled = false;
+  let active, frame, pending, resetTimer, last = study;
 
   function setSound(on) {
-    soundEnabled = on;
+    fx.set(on);
     sound.setAttribute('aria-pressed', String(on));
     sound.lastElementChild.textContent = on ? 'Sound on' : 'Sound off';
-    if (!on) track.pause();
   }
 
   function reset() {
@@ -156,7 +152,7 @@ export function initHome(drawLit) {
     pending = null;
     clearTimeout(resetTimer);
     cancelAnimationFrame(frame);
-    track.pause();
+    fx.stop();
     if (active) {
       active.classList.remove('is-active', 'is-expanded');
       if (active === study) drawLit(.575);
@@ -168,31 +164,20 @@ export function initHome(drawLit) {
   function play(panel, replay = false) {
     if (!replay && (reduced.matches || active === panel)) return;
     reset();
-    active = panel;
+    active = last = panel;
     panel.classList.add('is-active');
     const isSlate = panel === works;
     const duration = isSlate ? 4.4 : (5.4 - .575) / 1.42;
-    let start = performance.now();
-    if (isSlate && soundEnabled) {
-      track.currentTime = 0;
-      track.play().catch(error => {
-        if (error.name !== 'AbortError') setSound(false);
-      });
-    }
-
+    fx.start(isSlate ? 'jyaenugu-weight' : 'lit-pen');
     function render(now) {
-      // Stay in sync even if the first sound takes time to buffer.
-      if (isSlate && soundEnabled && !track.paused && !track.ended) {
-        start = now - track.currentTime * 1000;
-      }
-      const seconds = Math.max(0, (now - start) / 1000);
+      const seconds = fx.seconds(now);
       if (isSlate) screen.innerHTML = slate(seconds);
       else drawLit(.575 + seconds * 1.42);
       panel.classList.toggle('is-expanded', seconds >= (isSlate ? .68 : 1.625));
       if (seconds < duration) frame = requestAnimationFrame(render);
       else if (replay) resetTimer = setTimeout(reset, 500);
     }
-    render(start);
+    render(performance.now());
   }
 
   for (const panel of [study, works]) {
@@ -222,10 +207,11 @@ export function initHome(drawLit) {
     });
   }
 
+  setSound(fx.enabled);
   sound.hidden = false;
   sound.addEventListener('click', () => {
-    setSound(!soundEnabled);
-    if (soundEnabled) play(works, true);
+    setSound(!fx.enabled);
+    if (fx.enabled && !reduced.matches) play(last, true);
   });
   document.getElementById('search-trigger')?.addEventListener('click', reset);
   reduced.addEventListener?.('change', reset);
@@ -234,7 +220,7 @@ export function initHome(drawLit) {
 }
 
 // Both menu entry and hover use the home slate, including its last frame.
-export function initWorksBanner(link) {
+export function initWorksBanner(link, fx) {
   const svg = link.querySelector('.works-logo');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const end = 3.2;
@@ -244,21 +230,22 @@ export function initWorksBanner(link) {
   function finish() {
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
+    fx.stop();
     svg.innerHTML = banner;
   }
 
   function replay() {
     if (reduced.matches || frame !== null) return;
-    const start = performance.now();
+    fx.start('jyaenugu-weight');
     function render(now) {
-      const t = Math.max(0, (now - start) / 1000);
+      const t = fx.seconds(now);
       if (t >= end) return finish();
       // Keep the raised arm inside the header, then fill the full width.
       const scale = .68 + .32 * ease(t, .6, 2.9);
       svg.innerHTML = group('translate(960 540) scale(' + scale + ') translate(-960 -540)', slate(t));
       frame = requestAnimationFrame(render);
     }
-    render(start);
+    render(performance.now());
   }
 
   if (svg.querySelector('[data-intro]') && !reduced.matches) replay();
