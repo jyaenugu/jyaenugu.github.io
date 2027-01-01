@@ -582,6 +582,7 @@ body:has(.lit-header) {
     color:var(--lit-ink);
     line-height:1.12;
   }
+  .works-logo { display:block;width:100%;height:auto; }
   .lit-logo { display:block;width:100%;height:auto;overflow:visible;transform:translateY(3px); }
   nav {
     grid-area:menu;
@@ -888,8 +889,22 @@ body:has(#search.d-flex) .lit-up {display:none}
 #main-wrapper:has(.about-intro) .lit-footer {display:none!important}
 
 /* Series index and covers */
-#main-wrapper main > article:has(.lit-index) {position:relative}
-#main-wrapper .lit-count {position:absolute;right:0;top:.85rem;margin:0;font:.9rem var(--lit-ui);color:var(--lit-muted)}
+/* The banner and selected menu item already name the collection. */
+#main-wrapper main > article:has(.lit-index) .dynamic-title {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  margin:0;
+  padding:0;
+}
+#main-wrapper .lit-index .lit-count {
+  margin:0 0 1.25rem;
+  font:600 .925rem/1.5 var(--lit-ui);
+  letter-spacing:-.015em;
+  color:var(--lit-muted);
+}
 #main-wrapper .lit-index {
   ul.study-list {list-style:none;padding:0;margin:0;}
   .study-card {position:relative;margin:0;min-width:0;padding-inline:0;color:var(--lit-ink)}
@@ -935,9 +950,14 @@ body:has(#search.d-flex) .lit-up {display:none}
   }
 }
 @media(min-width:811px) and (max-width:1040px) {
-  #sidebar.lit-header nav {gap:1.3rem}
+  #sidebar.lit-header {
+    padding-inline:3vw;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    column-gap:1rem;
+    nav {gap:clamp(1rem,2.1vw,1.3rem)}
+    nav .nav-link {font-size:.92rem}
+  }
   #sidebar.lit-header .lit-tools {gap:4px}
-  html:lang(en) #sidebar.lit-header nav a {font-size:.92rem}
 }
 @media(max-width:810px) {
   :root {--lit-pad:clamp(1rem,5.9vw,1.5rem)}
@@ -974,9 +994,21 @@ body:has(#search.d-flex) .lit-up {display:none}
 }
 @media(max-width:380px) {
   #sidebar.lit-header .lit-tools :is(#search-trigger,#mode-toggle,.lang-toggle) {width:2.05rem}
-  #sidebar.lit-header nav .nav-link {font-size:.875rem}
   #main-wrapper .lit-exhibit figcaption {font-size:4.12vw}
-  #main-wrapper .lit-count {font-size:.78rem}
+}
+@media(max-width:480px) {
+  #sidebar.lit-header nav {
+    padding-inline:0;
+    gap:.25rem;
+    .nav-link {
+      font:650 clamp(.72rem,3.62vw,.94rem)/1.24 Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+      letter-spacing:-.035em;
+      text-align:center;
+      white-space:normal;
+      word-break:keep-all;
+      text-wrap:balance;
+    }
+  }
 }
 @media(prefers-reduced-motion:reduce) {
   #sidebar.lit-header nav span::after,#main-wrapper .lit-index .lit-item-title {transition:none}

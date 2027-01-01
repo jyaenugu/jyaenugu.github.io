@@ -105,6 +105,19 @@ module Translations
     return unless page.output&.include?('id="sidebar"')
 
     page.data["lang"] == "en" ? to_english(page) : to_korean(page)
+    # The two indexes are brands in their own right. Avoid repeating the
+    # site title and keep the creative brand on individual work tabs.
+    path = page.data.dig("translation", "ko") || page.url
+    labels = page.site.data["locales"].fetch(page.site.config["lang"]).fetch("tabs")
+    title = case path
+            when "/study/" then labels["study"]
+            when "/works/" then labels["works"]
+            else
+              if page.output.include?('class="works-brand"')
+                [page.data["title"], labels["works"]].compact.join(" | ")
+              end
+            end
+    page.output.sub!(%r{<title>.*?</title>}m) { "<title>#{CGI.escapeHTML(title)}</title>" } if title
     bar = toggle(page)
     return if page.output.sub!('<div class="sidebar-bottom') { |bottom| bar + bottom }
 

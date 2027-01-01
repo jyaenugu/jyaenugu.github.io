@@ -4,15 +4,9 @@
   <div class="lit-split">
     {% assign destinations = 'study works' | split: ' ' %}
     {% for key in destinations %}
-      {% if key == 'study' %}
-        {% assign brand = 'Loss in Translation' %}
-        {% assign label = 'Knowledge' %}
-      {% else %}
-        {% assign brand = '쟤누구씨 이야기' %}
-        {% assign label = 'Works' %}
-      {% endif %}
+      {% assign brand = tabs[key] %}
       <div class="split-panel" data-panel="{{ key }}">
-        <a class="split-link" href="{{ key | prepend: '/' | append: '/' | relative_url }}" aria-label="{{ brand }} — {{ tabs[key] }}">
+        <a class="split-link" href="{{ key | prepend: '/' | append: '/' | relative_url }}" aria-label="{{ brand }}">
           <span class="split-center">
             <span class="split-art" aria-hidden="true">
               {% if key == 'study' %}
@@ -31,12 +25,9 @@
               {% endif %}
             </span>
             <span class="split-name" lang="{% if key == 'study' %}en{% else %}ko{% endif %}">{{ brand }}</span>
-            <span class="split-entry" lang="en">{{ label }}
-              <svg viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M0 8H26M19 1l7 7-7 7"/></svg>
-            </span>
           </span>
         </a>
-        <button class="split-replay" type="button" hidden aria-label="{% if page.lang == 'en' %}Replay {{ label }} logo{% else %}{{ brand }} 로고 다시 재생{% endif %}">
+        <button class="split-replay" type="button" hidden aria-label="{% if page.lang == 'en' %}Replay {{ brand }} logo{% else %}{{ brand }} 로고 다시 재생{% endif %}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 3v7h7"/></svg>
         </button>
       </div>
@@ -54,7 +45,7 @@
     <div class="shelf-heading">
       <h2>{% if page.lang == 'en' %}Three ways to read AI{% else %}인공지능을 읽는 세 가지 방법{% endif %}</h2>
       <a href="{{ '/study/' | relative_url }}">
-        {% if page.lang == 'en' %}All series{% else %}지식 전체{% endif %} <span aria-hidden="true">→</span>
+        {{ tabs.study }} <span aria-hidden="true">→</span>
       </a>
     </div>
 

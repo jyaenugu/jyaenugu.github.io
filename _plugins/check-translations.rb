@@ -37,31 +37,37 @@ if ENV["GITHUB_ACTIONS"]
 
       locale = site.data["locales"][english ? "en" : site.config["lang"]]
       paths = ["", "study/", "works/", "about/"].map { |suffix| base + root + suffix }
+      menu = doc.css("#sidebar nav a.nav-link")
+      names = [locale["tabs"]["home"], "Loss in Translation", "쟤누구씨 이야기", locale["tabs"]["about"]]
+      labels = menu.map { |a| a.at_css("span").text.strip }
+      unless labels == names && menu.map { |a| a["href"] } == paths
+        raise "Check sidebar at #{url} (#{labels.join(', ')})"
+      end
       if url == root
-        # The two large home links take the place of the middle menu items.
         panels = doc.css("main .lit-split .split-panel")
         links = panels.css("a.split-link")
-        menu = [doc.at_css("#sidebar #topbar-title"), *links.to_a, doc.at_css("#sidebar .split-about")]
-        unless menu.map { |a| a&.[]("href") } == paths &&
-               menu.first.text.strip == site.config["tagline_en"] &&
-               menu.last.text.strip == locale["tabs"]["about"] &&
+        brand = doc.at_css("#sidebar #topbar-title")
+        unless brand && brand["href"] == paths.first && brand.text.strip == site.config["tagline_en"] &&
                panels.map { |p| p["data-panel"] } == %w[study works] &&
-               panels.map { |p| p.at_css(".split-name")&.text&.strip } == ["Loss in Translation", "쟤누구씨 이야기"] &&
-               links.zip(%w[study works]).all? { |a, key| a["aria-label"].to_s.end_with?(locale["tabs"].fetch(key)) }
+               links.map { |a| a["href"] } == paths[1, 2] &&
+               links.map { |a| a["aria-label"] } == names[1, 2] &&
+               links.map { |a| a.text.strip } == names[1, 2]
           raise "Check home navigation at #{url}"
         end
-      else
-        menu = doc.css("#sidebar nav a.nav-link")
-        names = %w[home study works about].map { |key| locale["tabs"].fetch(key).downcase }
-        labels = menu.map { |a| a.at_css("span").text.strip.downcase }
-        unless labels == names && menu.map { |a| a["href"] } == paths
-          raise "Check sidebar at #{url} (#{labels.join(', ')})"
+      elsif doc.at_css("main .lit-split")
+        raise "Unexpected split exhibit at #{url}"
+      elsif url.start_with?(root + "works/")
+        brand = doc.at_css("#sidebar a.works-brand")
+        unless brand && brand["href"] == base + root && brand["aria-label"].include?(names[2]) &&
+               brand.at_css("svg.works-logo path") && brand.at_css("svg rect[fill='#FFCA08']") &&
+               !doc.at_css("#sidebar .lit-brand")
+          raise "Check the Works banner and home link at #{url}"
         end
       end
       unless english
         ui = doc.css("#sidebar, #topbar, footer, .studio-home, .study-back, .study-title, .research-cv h2")
         words = url == root ? ui.text.sub(home_caption, "") : ui.text
-        remaining = words.scan(/[A-Za-z]+/).uniq
+        remaining = words.gsub(names[1], "").scan(/[A-Za-z]+/).uniq
         Jekyll.logger.warn "Translations:", "English in #{url}: #{remaining.join(', ')}" unless remaining.empty?
       end
 

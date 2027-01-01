@@ -231,3 +231,42 @@ export function initHome(drawLit) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); });
   window.addEventListener('pagehide', reset);
 }
+
+// On Works the complete banner is the first frame. Replay cut A on the
+// home link only, without playing sound or delaying navigation.
+export function initWorksBanner(link) {
+  const svg = link.querySelector('.works-logo');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const banner = svg.innerHTML;
+  let frame = null;
+
+  function finish() {
+    if (frame === null) return;
+    cancelAnimationFrame(frame);
+    frame = null;
+    svg.innerHTML = banner;
+  }
+
+  function replay() {
+    if (reduced.matches || frame !== null) return;
+    const start = performance.now();
+    function render(now) {
+      const t = Math.max(0, (now - start) / 1000);
+      if (t >= 3.2) return finish();
+      // Keep the raised arm inside the header, then fill the full width.
+      const scale = .68 + .32 * ease(t, .6, 2.9);
+      svg.innerHTML = group('translate(960 540) scale(' + scale + ') translate(-960 -540)', slate(t));
+      frame = requestAnimationFrame(render);
+    }
+    frame = requestAnimationFrame(render);
+  }
+
+  link.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') replay();
+  });
+  link.addEventListener('focus', () => {
+    if (link.matches(':focus-visible')) replay();
+  });
+  reduced.addEventListener?.('change', finish);
+  window.addEventListener('pagehide', finish);
+}

@@ -2,6 +2,12 @@
    The theme anchor keeps its localized href. No audio, video player, CDN or web font. */
 (() => {
   'use strict';
+  const loadMotion = () => import('./lit-home.js?v=162a8318c0');
+  const works = document.querySelector('#sidebar .works-brand');
+  if (works) {
+    loadMotion().then(({ initWorksBanner }) => initWorksBanner(works));
+    return;
+  }
   const exhibit = document.querySelector('.lit-split [data-panel="study"] .split-art');
   const link = exhibit || document.querySelector('#sidebar .lit-brand');
   if (!link || link.querySelector('.lit-logo')) return;
@@ -167,7 +173,7 @@
   if (exhibit) {
     draw(.575);
     exhibit.replaceChildren(logo);
-    import('./lit-home.js?v=55f17eb607').then(({ initHome }) => initHome(draw));
+    loadMotion().then(({ initHome }) => initHome(draw));
     return;
   }
 
