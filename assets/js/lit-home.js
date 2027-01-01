@@ -233,17 +233,16 @@ export function initHome(drawLit) {
   window.addEventListener('pagehide', reset);
 }
 
-// On Works the complete banner is the first frame. Replay cut A on the
-// home link only, without playing sound or delaying navigation.
+// Both menu entry and hover use the home slate, including its last frame.
 export function initWorksBanner(link) {
   const svg = link.querySelector('.works-logo');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const banner = svg.innerHTML;
+  const end = 3.2;
+  const banner = slate(end);
   let frame = null;
 
   function finish() {
-    if (frame === null) return;
-    cancelAnimationFrame(frame);
+    if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
     svg.innerHTML = banner;
   }
@@ -253,14 +252,17 @@ export function initWorksBanner(link) {
     const start = performance.now();
     function render(now) {
       const t = Math.max(0, (now - start) / 1000);
-      if (t >= 3.2) return finish();
+      if (t >= end) return finish();
       // Keep the raised arm inside the header, then fill the full width.
       const scale = .68 + .32 * ease(t, .6, 2.9);
       svg.innerHTML = group('translate(960 540) scale(' + scale + ') translate(-960 -540)', slate(t));
       frame = requestAnimationFrame(render);
     }
-    frame = requestAnimationFrame(render);
+    render(start);
   }
+
+  if (svg.querySelector('[data-intro]') && !reduced.matches) replay();
+  else finish();
 
   link.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse') replay();

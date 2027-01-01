@@ -64,3 +64,17 @@
     </g>
   </g>
 </svg>
+{% if page.url == '/works/' or page.url == '/en/works/' %}
+  {% comment %}Show the same opening pose as Home while the animation module loads.{% endcomment %}
+  <script>
+    if (location.search === '?intro=slate') {
+      history.replaceState(history.state, '', location.pathname + location.hash);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const logo = document.querySelector('#topbar-title .works-logo');
+        logo.innerHTML = `<g data-intro transform="translate(960 540) scale(.68) translate(-960 -540)">
+          {% include works-mark.html %}
+        </g>`;
+      }
+    }
+  </script>
+{% endif %}

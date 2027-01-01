@@ -2,7 +2,11 @@
    The theme anchor keeps its localized href. No audio, video player, CDN or web font. */
 (() => {
   'use strict';
-  const loadMotion = () => import('./lit-home.js?v=965ef6341f');
+  const loadMotion = () => import('./lit-home.js?v=18565566d0');
+  // Keep direct visits and subpages still. A separate URL for the menu
+  // also avoids reusing an older cached copy of the Works index.
+  const menu = document.querySelector('#sidebar nav a[href$="/works/"]');
+  if (menu) menu.search = '?intro=slate';
   const works = document.querySelector('#sidebar .works-brand');
   if (works) {
     loadMotion().then(({ initWorksBanner }) => initWorksBanner(works));
